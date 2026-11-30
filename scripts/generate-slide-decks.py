@@ -71,6 +71,14 @@ SOURCES = {
     "fda_mrsd": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers",
     "fda_oligo": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-safety-assessment-oligonucleotide-based-therapeutics",
     "fda_phase0": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies",
+    "fda_software": "https://www.fda.gov/media/161196/download",
+    "rsubmissions": "https://rconsortium.github.io/submissions-wg/",
+    "pharmaverse": "https://pharmaverse.org/",
+    "cytel2024": "https://cytel.com/perspectives/sas-vs-r-in-clinical-development/",
+    "fda_rwe": "https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence",
+    "fda_prograf": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-use-transplant-drug-based-real-world-evidence",
+    "fda_sentinel": "https://www.fda.gov/safety/fdas-sentinel-initiative",
+    "hsieh2019": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6509937/",
     "nhgri_dogma": "https://www.genome.gov/genetics-glossary/Central-Dogma",
     "nhgri_snp": "https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs",
     "nhgri_seq": "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet",
@@ -83,6 +91,7 @@ SOURCES = {
     "maurano2012": "https://doi.org/10.1126/science.1222794",
     "nhgri_promoter": "https://www.genome.gov/genetics-glossary/Promoter",
     "santos2017": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6314433/",
+    "hughes2011": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3058157/",
     "nicholls2023": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463176/",
 }
 SOURCE_LABELS = {
@@ -114,6 +123,12 @@ SOURCE_LABELS = {
     "kronenberg2022": "Kronenberg et al. · Eur Heart J 2022", "maurano2012": "Maurano et al. · Science 2012",
     "nhgri_promoter": "NHGRI · promoter", "santos2017": "Santos et al. · Nat Rev Drug Discov 2017",
     "nicholls2023": "Nicholls et al. · JAMA 2023",
+    "hughes2011": "Hughes et al. · Br J Pharmacol 2011",
+    "fda_software": "FDA · statistical software statement 2015",
+    "rsubmissions": "R Consortium · R Submissions WG", "pharmaverse": "pharmaverse",
+    "cytel2024": "Cytel · SAS vs. R 2024",
+    "fda_rwe": "FDA · real-world evidence", "fda_prograf": "FDA · Prograf RWE approval 2021",
+    "fda_sentinel": "FDA · Sentinel", "hsieh2019": "Hsieh et al. · Clin Epidemiol 2019",
 }
 
 def rgb(hex_value):
@@ -679,7 +694,7 @@ def mr_slide(prs, title, points, section, number, total, notes="", source=""):
 
 def session2(figure):
     prs = make_prs()
-    total = 31
+    total = 33
     counter = iter(range(2, total + 1))
     n = lambda: next(counter)
     section_cover(prs, "Roles, biology\n& clinical data", "Who turns biology and observations into evidence, from the first target to the first patient?",
@@ -688,10 +703,10 @@ def session2(figure):
     agenda_slide(prs, "A map for the next two hours", [
         ("00–10", "Student talks", "Why trials stop · brief"),
         ("10–20", "Roles", "Pipeline map + early-stage roles"),
-        ("20–75", "Before the trial", "Biology, bioinformatics, preclinical"),
-        ("75–85", "Break", "Ten minutes"),
-        ("85–100", "Clinical roles", "Four roles + handoffs"),
-        ("100–117", "Data → TFL + RWD", "Walkthrough; feasibility"),
+        ("20–68", "Before the trial", "Biology, bioinformatics, preclinical"),
+        ("68–78", "Break", "Ten minutes"),
+        ("78–98", "Clinical roles", "Four roles, tools + handoffs"),
+        ("100–117", "Data → TFL + RWD", "CDISC; walkthrough; RWD"),
         ("117–120", "Synthesis", "Checks and topic choices"),
     ], "Session 2", n(), total, "Pick one or two students to present the ClinicalTrials.gov take-home exercise briefly, at most five slides. The Why Stopped field is real messy, partly missing data, which leads into today's data roles. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.")
     two_column_slide(prs, "Roles along the pipeline", [
@@ -728,7 +743,7 @@ def session2(figure):
         ("RNA", "A working copy of one gene"),
         ("Protein", "Built from the RNA; does the work in the cell"),
     ], "Before the trial · bioinformatics primer", n(), total,
-       "This slide exists so the next five make sense to students with no biology background. Analogy: DNA is the book, a gene is one recipe, RNA is a photocopy taken to the kitchen, the protein is the dish. A SNP is a one-letter spelling difference; most do nothing, some change the recipe or how often it is photocopied. Same book in every cell, but the liver and the brain read different pages: this sets up RNA-seq and eQTL. For Lp(a): the LPA gene is read mainly in the liver, and people's LPA spelling largely determines their Lp(a) level.",
+       "This slide exists so the biology slides that follow make sense to students with no biology background. Analogy: DNA is the book, a gene is one recipe, RNA is a photocopy taken to the kitchen, the protein is the dish. A SNP is a one-letter spelling difference; most do nothing, some change the recipe or how often it is photocopied. Same book in every cell, but the liver and the brain read different pages: this sets up eQTL. For Lp(a): the LPA gene is read mainly in the liver, and people's LPA spelling largely determines their Lp(a) level.",
        "nhgri_dogma,nhgri_snp",
        tagline="EVERY CELL HAS THE SAME DNA; EACH TISSUE SWITCHES ON DIFFERENT GENES.",
        summary=("SNP", "A one-letter difference in DNA between people: the unit of genetic variation"))
@@ -740,15 +755,6 @@ def session2(figure):
     ], "Before the trial · biology", n(), total,
        "Apo(a) is the protein made from the LPA gene, exclusively in hepatocytes. Lp(a) carries oxidized phospholipids and has pro-inflammatory, pro-atherosclerotic properties. Lifestyle has minimal impact (one diet pattern shifts levels ~10-15%). Its resemblance to plasminogen once suggested a clotting role, but the 2022 consensus found no meaningful support for venous thrombosis; do not teach that. Statistical hook: a biomarker fixed at birth is ideal for genetic study. Source: Kronenberg et al., Eur Heart J 2022 (EAS consensus).",
        "kronenberg2022", cols=2)
-    bullets_slide(prs, "The LPA gene · why levels differ so much", [
-        "LPA contains a repeated segment, kringle IV type 2 (KIV-2); the number of copies differs between people.",
-        "Fewer repeats → a smaller apo(a) protein → more Lp(a) in the blood.",
-        "Larger apo(a) proteins are more often broken down in the liver cell before release.",
-        "Repeat number explains roughly 30–70% of the variation, depending on ancestry.",
-    ], "Before the trial · biology", n(), total,
-       "A 'size' difference in the gene plus single-letter SNPs determine most of a person's level. Even with the same apo(a) size, levels can differ up to 200-fold between unrelated people, so other regulatory variants matter too. Data points: copy number of a segment matters, not just single letters; and the gene behaves differently across ancestries, which affects how results transfer between populations. Source: Kronenberg et al., 2022.",
-       "kronenberg2022",
-       callout="Same isoform size, still up to 200-fold differences: other regulatory variants matter too.")
     primer_slide(prs, "NGS · reading DNA and RNA",
        "How do we read someone's DNA, or which RNA a tissue is making?",
        "Millions of short \"reads\" (text such as ACGTTGCA…) matched to a reference genome.",
@@ -758,33 +764,13 @@ def session2(figure):
        example_caption="Three of four reads show G where the reference has A → probably a real A/G SNP in this person, not a sequencing error.",
        notes="Next-generation sequencing reads millions of short fragments in parallel and made sequencing cheap enough for large studies (NHGRI). The output is text that must be aligned and checked before anything else: the bioinformatician's first job, and every later analysis inherits its quality. The same machines produce data for genotyping (DNA) and RNA-seq (RNA). Large GWAS often use cheaper genotyping arrays; mention only if asked.",
        source="nhgri_seq")
-    primer_slide(prs, "GWAS · which variants go with disease?",
-       "Which SNPs are more common in people with the disease, or with a higher biomarker?",
-       "A table of people × SNPs (0, 1, or 2 copies of a letter) plus the trait.",
-       "One regression per SNP, millions of times, with a very strict significance bar.",
-       "Before the trial · bioinformatics primer", n(), total,
-       example_headers=["Person", "SNP 1", "SNP 2", "…", "Lp(a) mg/dL"],
-       example_rows=[("P001", 0, 2, "…", 12), ("P002", 1, 0, "…", 85), ("P003", 2, 1, "…", 140)],
-       example_caption="Results are shared as summary statistics: one effect size and standard error per SNP.",
-       notes="A GWAS tests hundreds of thousands to millions of SNPs one at a time (NHGRI; Uffelmann et al., Nat Rev Methods Primers 2021). Statistically it is ordinary regression; the scale is what is special. Optional question: 1 million SNPs at p < 0.05 and none truly matter, how many hits? About 50,000, hence the genome-wide threshold of about 5e-8. A hit is an association, not a cause, and the nearest gene is not always responsible. Public summary statistics (e.g. GWAS Catalog) are what make MR possible.",
-       source="nhgri_gwas,uffelmann2021")
-    primer_slide(prs, "RNA-seq · which genes are switched on?",
-       "Which genes are more or less active in diseased tissue than in healthy tissue?",
-       "A count table: genes × samples, each cell the number of RNA reads from that gene.",
-       "Compare two groups for ~20,000 genes at once while controlling false discoveries.",
-       "Before the trial · bioinformatics primer", n(), total,
-       example_headers=["Gene", "Healthy 1", "Healthy 2", "Disease 1", "Disease 2"],
-       example_rows=[("Gene A", 520, 480, "1,950", "2,100"), ("Gene B", 30, 35, 28, 33)],
-       example_caption="Gene A looks switched on in disease; Gene B does not. Still association, not proof.",
-       notes="RNA-seq is NGS on RNA, so it measures activity rather than inherited spelling. The data-type considerations matter more than the test: values are counts, samples are sequenced to different depths and must be normalized, and batch effects arise from processing days. Thousands of genes are tested, so results use false-discovery-rate control (Conesa et al., Genome Biology 2016). GTEx shows where each gene is normally active.",
-       source="conesa2016,gtex")
     flow_slide(prs, "Gene regulation · from SNP to expression", [
         ("Transcription factor", "A protein that turns genes up or down"),
         ("Promoter / enhancer", "DNA 'switch' regions near or far from the gene"),
         ("SNP in the switch", "Changes how well the factor binds"),
         ("Expression", "The gene makes more or less RNA"),
     ], "Before the trial · bioinformatics primer", n(), total,
-       "Explains why the eQTL slide is needed. Students assume a disease variant breaks a protein; usually it does not. About 93% of disease-associated GWAS variants are non-coding, concentrated in regulatory DNA (Maurano et al., Science 2012). They plausibly change how much of a gene is made, and in which tissue. Analogy: the SNP turns the volume knob rather than changing the song, perhaps in only one room. Consequence: linking a non-coding hit to a gene needs expression data from the right tissue, which is what an eQTL study provides.",
+       "Explains why the eQTL slide is needed. A genome-wide association study (GWAS) tests millions of SNPs, one at a time, for association with a disease or biomarker; a GWAS hit passes a very strict significance bar. It is an association, not a cause, and the nearest gene is not always responsible. Students assume a disease variant breaks a protein; usually it does not. About 93% of disease-associated GWAS variants are non-coding, concentrated in regulatory DNA (Maurano et al., Science 2012). They plausibly change how much of a gene is made, and in which tissue. Analogy: the SNP turns the volume knob rather than changing the song, perhaps in only one room. Consequence: linking a non-coding hit to a gene needs expression data from the right tissue, which is what an eQTL study provides.",
        "maurano2012,nhgri_promoter",
        tagline="A DISEASE VARIANT USUALLY CHANGES HOW MUCH OF A GENE IS MADE, NOT WHAT IS MADE.",
        summary=("~93%", "of disease-associated GWAS variants lie outside protein-coding DNA"))
@@ -796,7 +782,7 @@ def session2(figure):
        example_headers=["Genotype", "People", "Gene X reads (mean)"],
        example_rows=[("AA", 40, 210), ("AG", 45, 480), ("GG", 15, 760)],
        example_caption="More G copies, more Gene X activity → the SNP is an eQTL for Gene X. A GWAS hit that is also an eQTL points to which gene to target.",
-       notes="An eQTL joins genotype (GWAS-style data) and expression (RNA-seq). Its practical value: it answers which gene a GWAS hit acts through. If a disease-associated SNP is also an eQTL for a nearby gene in a relevant tissue, that gene becomes a stronger target candidate. GTEx mapped eQTLs across dozens of tissues (GTEx Consortium, Science 2020); effects differ by tissue, so tissue choice is a data consideration. The same idea applies to proteins (pQTL). Keep it to the picture.",
+       notes="An eQTL joins genotype (the same SNP data a GWAS uses) and gene expression measured by RNA-seq, which is NGS applied to RNA, counting how many reads come from each gene. Its practical value: it answers which gene a GWAS hit acts through. If a disease-associated SNP is also an eQTL for a nearby gene in a relevant tissue, that gene becomes a stronger target candidate. GTEx mapped eQTLs across dozens of tissues (GTEx Consortium, Science 2020); effects differ by tissue, so tissue choice is a data consideration. The same idea applies to proteins (pQTL). Keep it to the picture.",
        source="gtex2020")
     mr_slide(prs, "Mendelian randomization · from association to cause", [
         "Genes are allocated at conception, like a natural randomized trial.",
@@ -814,7 +800,7 @@ def session2(figure):
         ("CRISPR / RNAi screens", "Hit calling, false-discovery control", "What happens when the gene is switched off?"),
         ("Literature, patents, pipelines", "Text mining, curated databases", "Is the target new, and who else works on it?"),
     ], "Before the trial · stage 1", n(), total,
-       "Recap of the primer: each row is one of the data types just introduced, plus literature. The bioinformatician's main territory. Name public resources: GWAS Catalog (genetic associations), GTEx (normal-tissue expression), Open Targets Platform (integrated target-disease evidence). Core statistical problems students already know: multiple testing across ~20,000 genes, batch effects, confounding, association versus cause. Why it is worth it: mechanisms with human genetic support had about 2.6 times the probability of clinical success (Minikel et al., Nature 2024), building on an earlier estimate of about 2x (Nelson et al., 2015). Retrospective and observational, not a guarantee for one target.",
+       "Recap of the primer: the first two rows build on the genetics and expression slides just shown; the others add proteins, cell screens, and literature. The bioinformatician's main territory. Name public resources: GWAS Catalog (genetic associations), GTEx (normal-tissue expression), Open Targets Platform (integrated target-disease evidence). Core statistical problems students already know: multiple testing across ~20,000 genes, batch effects, confounding, association versus cause. Why it is worth it: mechanisms with human genetic support had about 2.6 times the probability of clinical success (Minikel et al., Nature 2024), building on an earlier estimate of about 2x (Nelson et al., 2015). Retrospective and observational, not a guarantee for one target.",
        "gwascat,gtex,opentargets,minikel2024", widths=[3.3, 4.4, 4.13])
     flow_slide(prs, "Validating a real target · Lp(a)", [
         ("Observation", "High Lp(a), more heart attacks: cause or correlation?"),
@@ -834,6 +820,23 @@ def session2(figure):
     ], "Before the trial · stage 2", n(), total,
        "Approved drugs act on about 667 human proteins in one comprehensive map, and about 70% of small-molecule drugs act through GPCRs, ion channels, kinases, and nuclear receptors (Santos et al., Nat Rev Drug Discov 2017). Lp(a) does not fit these classic shapes: it is a large particle in the blood. Two strategies followed: reduce how much apo(a) the liver makes (RNA medicines such as SLN360), or stop the particle assembling. Oral muvalaplin blocks the first contact between apo(a) and apoB-100 and lowered Lp(a) in an early randomized trial (Nicholls et al., JAMA 2023). 'Hard to drug' describes chemistry at a point in time, not a law of biology.",
        "santos2017,nicholls2023", widths=[3.1, 4.4, 4.33])
+    two_column_slide(prs, "What is a lead, and why optimize it?", [
+        ("What earns the name lead", "A starting point, not a medicine", [
+            ("Real", "Activity confirmed in more than one assay"),
+            ("Improvable", "Small structure changes shift activity predictably (SAR)"),
+            ("No fatal flaw", "Nothing known that cannot be fixed"),
+            ("Lead optimization", "Repeated rounds that fix weak properties without losing strong ones"),
+        ]),
+        ("Invented example", "Lead → after optimization (candidate)", [
+            ("Potency (IC50)", "200 nM → 5 nM (lower is stronger)"),
+            ("Selectivity", "30× → > 1,000× over a related protein"),
+            ("Half-life in rat", "1 h → 6 h"),
+            ("hERG signal", "Moderate → none at relevant exposure"),
+        ]),
+    ], "Before the trial · stage 2", n(), total,
+       "Define the word before the methods: a lead is a molecule or chemical series that acts on the target and is judged worth months of chemistry to improve. The word is about a decision, not a fixed threshold (Hughes et al., Br J Pharmacol 2011): screening finds hits; hit-to-lead work narrows them to a few promising series (leads); lead optimization improves them until one meets the profile for preclinical development, the candidate. Criteria differ by company, target, and disease; the numbers are invented to show the direction of travel. Why a hit is not yet a lead: many hits are false positives or impossible to improve, so ask whether activity is real, whether there is a usable structure-activity relationship, and whether there is a known reason it would fail anyway. Why optimize: a typical lead is too weak, hits related proteins, is broken down too fast, or blocks hERG (dangerous heart rhythms). Each unfixed property becomes a reason to stop later, in animals or patients, which links back to Session 1's failure reasons. The statistical point: properties trade off (stronger binding often means more lipophilic, worse solubility and toxicity), so this is a multi-objective problem. Ask: if you could only improve one row, which would you choose, and what might you lose? For siRNA, the lead is an RNA sequence that silences the target; optimization adjusts sequence and chemistry for stability, liver delivery, and no off-target silencing. SLN360's own optimization history is not public.",
+       "hughes2011",
+       footer="Hit (showed activity in a screen) → Lead (real, improvable, worth investing in) → Candidate (chosen for preclinical development)")
     bullets_slide(prs, "Designing the molecule · from hit to lead", [
         "Virtual screening: rank millions of compounds by predicted binding before making any.",
         "QSAR models: predict activity and properties from molecular structure.",
@@ -883,6 +886,15 @@ def session2(figure):
         ("Data science", "Explore linked, observational, or multimodal data; estimate feasibility or develop hypotheses.", "Exploratory"),
         ("Shared work", "Either role can contribute to either task; agree the evidence standard and intended decision.", "Collaboration"),
     ], "Professional roles", n(), total, "Avoid the shorthand 'SAS versus Python.' The role describes the problem and responsibility, not the programming language.", cols=3)
+    table_slide(prs, "The programmer's tools · SAS and R", ["", "SAS · proprietary, closed source", "R · open source"], [
+        ("Cost", "Licence fees", "Free to use"),
+        ("Support", "Vendor support, training, documentation", "Community forums, packages, in-house expertise"),
+        ("Strengths", "Long regulatory track record, built-in clinical procedures, audit trails", "Flexible for new methods and graphics, large package ecosystem"),
+        ("Watch-outs", "Less flexible for non-standard analyses", "Each package version must be validated and documented by the user"),
+        ("Regulator", "FDA requires no specific software; document it and show it is reliable", "Many teams now use both"),
+    ], "Professional roles · tools", n(), total,
+       "Spend three to four minutes; these are the statistical programmer's everyday tools. Start with the myth 'FDA requires SAS.' It does not: FDA's 2015 statement says it does not require any specific software for statistical analyses. The submission must document the package, version, and build, and the software should be reliable, with its testing documented. SAS became the default through decades of use, validated company processes, and trained staff, not through a rule. Closed versus open source: with SAS the sponsor buys a licence and one vendor supports, tests, and documents the software. With R the code is free and readable, but the sponsor takes on more validation work: which packages and versions, and who checked them. Industry shares that burden: pharmaverse collects open-source R packages for clinical reporting, and in R Consortium Pilot 1 an industry working group sent FDA an R-based test submission in November 2021 and received FDA's final response in March 2022. Balanced view (Cytel, 2024): SAS offers proven reliability and formal support, R flexibility and lower cost, and many organizations combine them. The tool does not define the role; traceability and documented checks matter in either language. Ask: 'If your company switched from SAS to R tomorrow, what would QA ask you to show?' Expected: versions used, how they were validated, and that outputs can be reproduced.",
+       "fda_software,rsubmissions,pharmaverse,cytel2024", widths=[1.9, 4.96, 4.97])
     cards_slide(prs, "What is CDISC?", [
         ("CDISC", "A global nonprofit that writes shared standards for clinical-research data.", "Who"),
         ("Why standards", "Same names and structures across studies and sponsors, so a reviewer can find data without learning each study.", "Purpose"),
@@ -928,6 +940,41 @@ def session2(figure):
         ("Biomarker figure", "What pattern appears over time—and with what denominator?", "See trajectory"),
         ("Patient listing", "Which individual record needs review? Is the value missing?", "Inspect detail"),
     ], "TFLs", n(), total, "Use tfl/examples.md. The event table distinguishes participants from records. The listing is selected illustration, not full study output.", cols=2)
+    cards_slide(prs, "What counts as real-world data?", [
+        ("Health records (EHR)", "Diagnoses, lab results, and notes from routine hospital care.", "Clinical detail"),
+        ("Claims / insurance", "Billed diagnoses, procedures, and prescriptions, e.g. Taiwan's NHI database.", "Whole-population"),
+        ("Registries", "Disease or product registries, e.g. cancer or transplant registries.", "Defined cohorts"),
+        ("Digital health", "Wearables, apps, and home devices used in daily life.", "Patient-generated"),
+        ("Not RWD", "Data collected under a trial protocol: CRFs, protocol visits, central labs.", "Trial data"),
+        ("RWD → RWE", "Evidence comes from analysing RWD for a question, not from the data alone.", "Evidence"),
+    ], "Real-world data", n(), total,
+       "Spend two minutes. FDA defines RWD as data on patient health status or the delivery of health care, routinely collected from a variety of sources: electronic health records, medical claims, product or disease registries, and digital health technologies. RWE is the clinical evidence about the use and potential benefits or risks of a medical product derived from analysis of RWD. The key word is routinely: the data were collected for care, billing, or monitoring, not to answer our study question. That is why trial CRF data are not RWD. Ask: 'Which of these sources would record an Lp(a) result?' Expected: the EHR or lab system; a claims database records that the test was billed, not its value.",
+       "fda_rwe", cols=3)
+    two_column_slide(prs, "Taiwan's NHI database · a national RWD source", [
+        ("Strengths", "Why researchers use it", [
+            ("Almost everyone", "Single-payer NHI since 1995; up to 99.99% of residents enrolled."),
+            ("Long follow-up", "Outpatient, inpatient, and pharmacy claims over many years."),
+            ("Linkable", "Can be linked to other MOHW data, e.g. death and cancer registries."),
+            ("Real practice", "Shows how drugs are actually prescribed and used."),
+        ]),
+        ("Limits", "What claims cannot tell you", [
+            ("Billing codes", "A diagnosis code is recorded for payment, not verified for research."),
+            ("No values", "No lab results, BMI, or smoking in the claims themselves."),
+            ("Code changes", "ICD-9-CM before 2016, ICD-10 after: definitions must bridge."),
+            ("Controlled access", "De-identified, on-site analysis at HWDC, after an approved application."),
+        ]),
+    ], "Real-world data · Taiwan", n(), total,
+       "Answer the question 'Is Taiwan's national health record RWD?' Yes. The National Health Insurance Research Database (NHIRD) is claims data, one of the RWD sources in FDA's definition. Taiwan launched single-payer, mandatory National Health Insurance on 1 March 1995, and up to 99.99% of the population is enrolled, so the database covers almost the whole country. It holds beneficiary registries, ambulatory and inpatient claims and orders, and prescriptions dispensed at pharmacies. The patient-facing view of the same NHI records (My Health Bank) is RWD too, but research uses the de-identified research database. Limits: codes are recorded for reimbursement, so a diagnosis code needs validation; lab values, BMI, and smoking are not in the claims and need linkage to other Ministry of Health and Welfare data; coding switched from ICD-9-CM to ICD-10 in 2016. Since November 2015, researchers analyse the data on site at a Health and Welfare Data Center, cannot take out individual-level data, and have results reviewed before release. For our case: the NHIRD could count patients with a cardiovascular diagnosis, but not who has high Lp(a).",
+       "hsieh2019,fda_rwe")
+    table_slide(prs, "How RWD relates to clinical trials", ["When", "What RWD can do", "Example"], [
+        ("Before the trial", "Count potentially eligible patients, describe natural history, set realistic recruitment and event-rate assumptions", "How many patients with prior heart attack had an Lp(a) test?"),
+        ("During the trial", "Supply data in pragmatic trials; in rare diseases, an external comparison when randomizing is not feasible", "Trial outcomes collected from routine health records"),
+        ("After approval", "Monitor safety in many more patients, over longer time, than the trial included", "FDA Sentinel: national post-market safety system"),
+        ("New indication", "Support a regulatory decision when the evidence is fit for purpose", "Prograf (tacrolimus) in lung transplant, 2021, using the SRTR transplant registry"),
+        ("The limit", "No randomization: confounding and missing data can bias comparisons", "RWD complements the RCT; it does not automatically replace it"),
+    ], "Real-world data · trials", n(), total,
+       "Spend three minutes. The randomized trial answers whether the treatment causes the effect under controlled conditions. RWD shows what happens in routine care, before, during, and after the trial. Before: feasibility and design assumptions, which the next slide develops. During: pragmatic trials can collect outcomes from routine records; external controls built from RWD are mainly considered when randomization is not feasible, such as rare diseases, and need careful comparability. After approval: FDA's Sentinel system monitors the safety of FDA-regulated medical products, including drugs, vaccines, biologics, and devices, across a large distributed database. Regulatory example: in 2021 FDA approved Prograf (tacrolimus) to prevent organ rejection in lung transplant patients, supported by a non-interventional study using the US Scientific Registry of Transplant Recipients, supplemented by death data. Ask: 'Why could the registry be enough here, but not for a new drug like SLN360?' Expected: tacrolimus was already widely used in lung transplant care with outcomes recorded in a national registry; a new drug has no routine-care use to observe yet.",
+       "fda_prograf,fda_sentinel,fda_rwe", widths=[2.2, 5.0, 4.63])
     flow_slide(prs, "RWD can inform recruitment feasibility", [
         ("Eligibility", "State the clinical criteria"),
         ("Data source", "Check coding + coverage"),

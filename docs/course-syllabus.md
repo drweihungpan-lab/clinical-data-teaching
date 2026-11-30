@@ -27,7 +27,7 @@ By the end of the course, students should be able to:
 2. Explain how Pharma, Biotech, CRO, and CMO organizations contribute to the biopharma value chain.
 3. Compare the responsibilities, outputs, and handoffs of Biostatisticians, Data Scientists, Statistical Programmers, and Data Managers, with brief awareness of Data Governance, QA, RA, and clinical teams.
 4. Describe the data processing work in each preclinical stage, from target identification and lead optimization to preclinical development and the IND/CTA gate, and which roles (bioinformatician, data scientist, nonclinical statistician) perform it.
-5. Explain how real-world data can inform trial feasibility.
+5. Give examples of real-world data, such as Taiwan's NHI claims database, and explain how they relate to clinical trials, including feasibility.
 6. Explain what CDISC is and the purpose of SDTM, ADaM (analysis-ready data), and TFLs without building them.
 7. Recognize the different evidence, privacy, information-security, and data-access questions raised by an EU diagnostic product, with high-level IVDR, GDPR, ISMS, and EU Data Act context.
 
@@ -91,7 +91,7 @@ Taught before the break, after a one-slide overview of roles along the pipeline,
 | **Statistical Programmer** | Reproducible implementation and output checks | Standardized/analysis datasets and TFLs | Implements agreed specifications with statistical and data-management teams |
 | **Data Manager** | Usable collected observations | Collection specifications, queries, reconciled database | Works with sites, CRAs, laboratories, statisticians, and programmers |
 
-Discuss overlap rather than defining professions by software. Introduce Data Governance, QA, RA, investigators, CRAs, and Clinical Operations briefly through handoffs. Use one instructor-led missing-lab-result scenario.
+Discuss overlap rather than defining professions by software. Compare SAS (proprietary) and R (open source) as the statistical programmer's tools: cost, support, validation, and the fact that FDA does not require any specific software. Introduce Data Governance, QA, RA, investigators, CRAs, and Clinical Operations briefly through handoffs. Use one instructor-led missing-lab-result scenario.
 
 #### Conceptual Clinical-Data Workflow
 
