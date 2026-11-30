@@ -41,8 +41,8 @@ The instructor gives one strength and one correction or next question. Feedback 
 | Topic | Question to answer | Suggested starting point |
 | --- | --- | --- |
 | Missing laboratory result | Who investigates the observation, who assesses its analysis impact, and how is missingness communicated? | [Role demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) and [synthetic-data guide](../../data/synthetic/README.md) |
-| AI headline | Rewrite one claim about rentosertib or DSP-1181 so it is supported by the public evidence. | [AI primary-source note](../research/ai-drug-development.md) |
-| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-22--rwd-informs-trial-feasibility); use a hypothetical example |
+| Genes as evidence | How did human genetics (GWAS and Mendelian randomization) support Lp(a) as a drug target, and what is one way genetic evidence can still mislead (pleiotropy, the wrong gene, a different tissue)? | [Session 2](session-2.md#slide-14--validating-a-real-target-lpa) and [Burgess et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6481553/) |
+| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-26--rwd-informs-trial-feasibility); use a hypothetical example |
 
 ## After session 3
 

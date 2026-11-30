@@ -20,6 +20,8 @@ Stage names follow Angelini Pharma's preclinical-research overview (see [referen
 - **GWAS (genome-wide association study)**: tests many SNPs one at a time for association with a trait. Results are shared as **summary statistics** (effect size and standard error per SNP). A GWAS hit is an association, not a cause.
 - **RNA-seq**: NGS applied to RNA; measures how strongly each gene is switched on, as a count table (genes × samples).
 - **eQTL (expression quantitative trait locus)**: a SNP associated with how strongly a gene is expressed, usually in a particular tissue. Links a GWAS hit to a likely gene.
+- **Lp(a) (lipoprotein(a))**: an LDL-like particle carrying apolipoprotein(a), the protein made from the *LPA* gene in liver cells. Levels are more than 90% genetically determined, largely by the number of **KIV-2** repeats in *LPA*.
+- **Promoter / enhancer**: DNA "switch" regions that control how strongly a gene is expressed; most disease-associated GWAS variants are non-coding and many sit in such regions.
 - **Mendelian randomization (MR)**: instrumental-variable analysis using genetic variants as instruments to test whether an exposure causes an outcome. **Drug-target MR** uses variants in the gene a drug would target (e.g. *LPA*).
 
 ## Roles
@@ -28,7 +30,7 @@ See [roles.md](docs/teaching/roles.md) for responsibilities and outputs.
 
 - **Biostatistician**: clinical-trial design and planned inference. Use for clinical work only; for laboratory and animal work, use *nonclinical statistician*.
 - **Nonclinical statistician**: design and analysis of laboratory, animal, toxicology, and CMC studies. Avoid calling this role a "biostatistician" in course materials.
-- **Data scientist**: exploration, modelling, and integration of additional data, in both discovery (molecules, screens) and clinical development (RWD, feasibility). In discovery the same role is often titled *AI/ML scientist*, *computational chemist*, or *cheminformatician*; the course uses **data scientist** and mentions those titles, rather than treating "AI scientist" as a separate role.
+- **Data scientist**: exploration, modelling, and integration of additional data, in both discovery (molecules, screens) and clinical development (RWD, feasibility). In discovery the same role is often titled *computational chemist* or *cheminformatician*; the course uses **data scientist** and mentions those titles.
 - **Bioinformatician**: processing and interpretation of genetic and omics data, mainly for target identification and validation.
 - **Statistical programmer**: reproducible implementation of agreed clinical data and analysis specifications.
 - **Data manager**: complete, consistent, usable clinical observations.

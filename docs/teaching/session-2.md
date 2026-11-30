@@ -1,16 +1,17 @@
-# Session 2 — Professional roles, clinical data, and AI
+# Session 2 — Professional roles, biology, and clinical data
 
-**Duration:** 120 minutes, including presentations and a ten-minute break. **Outcome:** explain the data roles along the development pipeline, what data processing each stage from target identification to first-in-human needs, and how clinical data and evidence move through development.
+**Duration:** 120 minutes, including presentations and a ten-minute break. **Outcome:** explain the data roles along the development pipeline, the biology and data behind each stage from target identification to first-in-human, and how clinical data and evidence move through development.
 
 | Minutes | Content |
 | --- | --- |
 | 0–10 | Take-home presentations: why did these trials stop? |
-| 10–30 | Roles along the pipeline: early-stage and clinical roles, shared workflow |
-| 30–55 | Before the trial: a bioinformatics primer, then data work from target identification to first-in-human |
-| 55–75 | Conceptual SDTM/analysis/TFL demonstration |
+| 10–20 | Roles along the pipeline and the early-stage roles |
+| 20–75 | Before the trial: biology, bioinformatics, and the path to first-in-human |
 | 75–85 | Break |
-| 85–115 | RWD feasibility and two AI cases |
-| 115–120 | Recap, checks, and next topic choices |
+| 85–100 | Clinical roles and handoffs |
+| 100–110 | Conceptual SDTM/analysis/TFL demonstration |
+| 110–117 | RWD feasibility |
+| 117–120 | Recap, checks, and next topic choices |
 
 **Opening presentations (0–10).** Pick one or two students to present the [session-1 take-home exercise](presentations.md#after-session-1-take-home-exercise--why-did-these-trials-stop) very briefly, at most five slides. Use any remaining minute for one question: did operations reasons outnumber science reasons, and what denominator did each person use? Bridge to today: the "Why Stopped" field is a real example of messy, partly missing data, which is what the data roles in this session handle. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.
 
@@ -29,7 +30,7 @@
 
 **Instructor notes**
 
-Use the [role reference](roles.md) as a handout. State that these are typical responsibilities, not impermeable boundaries. Software preferences differ by team; neither SAS nor Python defines a profession. Students should recognize the task and output before they recognize the tool. The data scientist appears in both columns on purpose: the same skills apply to molecules in discovery and to patient records in clinical development. The next slide covers the left column; the four clinical roles follow.
+Use the [role reference](roles.md) as a handout. State that these are typical responsibilities, not impermeable boundaries. Software preferences differ by team; neither SAS nor Python defines a profession. Students should recognize the task and output before they recognize the tool. The data scientist appears in both columns on purpose: the same skills apply to molecules in discovery and to patient records in clinical development. The next slide covers the left column. The four clinical roles return after the break, once the story reaches the trial.
 
 ## Slide 2 — Early-stage roles
 
@@ -38,81 +39,21 @@ Use the [role reference](roles.md) as a handout. State that these are typical re
 | Role | Main question | Typical outputs |
 | --- | --- | --- |
 | Bioinformatician | Which genes or pathways drive the disease? | Processed omics data, target evidence, enrichment and network analyses |
-| Data scientist (in discovery, often titled AI/ML scientist or computational chemist) | Which molecules should we make and test next? | Screening rankings, property and ADMET predictions, generative designs |
+| Data scientist (in discovery, often titled computational chemist) | Which molecules should we make and test next? | Screening rankings, property and ADMET predictions |
 | Nonclinical statistician | Is this lab or animal result real, and what dose is safe to start with? | Study designs, dose-response and toxicity analyses, assay validation, first-dose rationale input |
 
 **Instructor notes**
 
-Titles vary more in discovery than in clinical development: the same work may sit under bioinformatics, computational biology, cheminformatics, or an "AI" team. Teach the task, not the title. The nonclinical statistician is distinct from the clinical biostatistician: the units are animals, wells, plates, and batches rather than patients, and the main regulatory frameworks are GLP and ICH safety and quality guidelines rather than GCP. Many statistics graduates start in exactly these roles, so it is worth naming them. Most early-stage roles hand off before the first patient is dosed; the clinical roles take over from there.
+Titles vary more in discovery than in clinical development: the same work may sit under bioinformatics, computational biology, or cheminformatics. Teach the task, not the title. The nonclinical statistician is distinct from the clinical biostatistician: the units are animals, wells, plates, and batches rather than patients, and the main regulatory frameworks are GLP and ICH safety and quality guidelines rather than GCP. Many statistics graduates start in exactly these roles, so it is worth naming them. Most early-stage roles hand off before the first patient is dosed; the clinical roles take over from there.
 
-## Slide 3 — Biostatistician
-
-**Slide text**
-
-- Responsibility: align design and analysis with the clinical question.
-- Outputs: design rationale, analysis plan, interpretation.
-- Collaborators: clinicians, data management, programmers, RA.
-
-**Instructor notes**
-
-Explain why endpoint timing, population, comparator, and missing-data considerations should enter before data collection. Point back to the public study's clinical question. Describe a statistician's contribution without claiming knowledge of specific SLN360 job assignments. The point is translating a medical question into evidence, not teaching the sample-size formula.
-
-## Slide 4 — Data scientist
-
-**Slide text**
-
-- Responsibility: explore patterns and evaluate useful predictive/integrative approaches.
-- Outputs: exploration, models, RWD feasibility estimates.
-- Collaborators: clinical experts, statisticians, governance and engineers.
-
-**Instructor notes**
-
-Use a hospital dataset to ask whether enough potentially eligible patients exist for a proposed trial. A coding-based count is only a first estimate: eligibility details, geography, consent, and competing studies influence recruitability. A model predicting risk does not by itself estimate a treatment effect. RWD can inform design without automatically replacing a randomized comparison.
-
-## Slide 5 — Statistical programmer
-
-**Slide text**
-
-- Responsibility: implement and check agreed data/analysis specifications.
-- Outputs: standardized data, analysis-ready data, TFLs.
-- Collaborators: biostatistician, data manager, standards specialists.
-
-**Instructor notes**
-
-Explain traceability: another person should be able to understand where an output came from and reproduce it. This is domain-aware work, not simply pressing “run.” Distinguish programmed output checks from QA's broader process responsibilities. Do not teach derivation code.
-
-## Slide 6 — Data manager
-
-**Slide text**
-
-- Responsibility: support complete, consistent, usable observations.
-- Outputs: collection specifications, queries, reconciled database.
-- Collaborators: sites, CRAs, laboratories, statisticians and programmers.
-
-**Instructor notes**
-
-Give examples: a date before enrollment, incompatible units, or a missing scheduled lab. A database can be syntactically tidy while clinically questionable. The data manager coordinates resolution with the people who generated the observations; unresolvable missing values remain missing.
-
-## Slide 7 — Handoffs and supporting roles
-
-**Slide text**
-
-- Show the [shared workflow](roles.md#shared-workflow).
-- Governance: appropriate access and use.
-- QA: reliable processes; RA: regulatory strategy and evidence expectations.
-
-**Instructor notes**
-
-Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) in two or three minutes. Ask one question: “Who investigates the source, and who assesses the analysis impact?” Give the answer immediately after a few responses. Keep this a demonstration rather than a lengthy exercise or audit scenario.
-
-## Slide 8 — Before the trial: the stage map
+## Slide 3 — Before the trial: the stage map
 
 **Slide text**
 
 | Stage | Main activities | Milestone at the end | Data roles most involved |
 | --- | --- | --- | --- |
 | Target identification and validation | Disease associations, in vitro/in vivo evidence, literature and competitor analysis | Validated target | Bioinformatician, statistician |
-| Hit identification to lead optimization | In silico/in vitro screening, compound design and synthesis, efficacy, DMPK and safety assays | Preclinical candidate | Data scientist (AI/ML), bioinformatician |
+| Hit identification to lead optimization | In silico/in vitro screening, compound design and synthesis, efficacy, DMPK and safety assays | Preclinical candidate | Data scientist, bioinformatician |
 | Preclinical development | Non-GLP/GLP safety and toxicity studies, advanced DMPK, CMC | Clinical candidate → IND/CTA | Nonclinical statistician |
 
 - Ask the room: which row would you want to work in, and why?
@@ -121,7 +62,7 @@ Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instruc
 
 The stages are adapted from Angelini Pharma's [What is preclinical research?](https://www.angelinipharma.com/media/snoplmrm/what-is-preclinical-research.pdf) infographic. Our slide is redrawn, not a copy of their graphic. Each milestone is a decision gate: the program stops unless the evidence supports the next, more expensive stage. Take a quick show of hands on the question and note that each row needs a different kind of statistics. This connects to Session 1's opening: Dr. Lin's mouse result sits somewhere inside the first row, and everything in this table still has to happen before the first patient. Then follow one real target, Lp(a), through the rows.
 
-## Slide 9 — Biology in one slide
+## Slide 4 — Biology in one slide
 
 **Slide text**
 
@@ -134,7 +75,34 @@ The stages are adapted from Angelini Pharma's [What is preclinical research?](ht
 
 This slide exists so that the next five make sense to students with no biology background. Use the "instruction book" analogy: DNA is the book, a gene is one recipe, RNA is a photocopy of the recipe taken to the kitchen, and the protein is the dish. A SNP is a one-letter spelling difference in the book. Most SNPs do nothing; some change the recipe or how often it gets photocopied. The last bullet sets up RNA-seq and eQTL: the liver and the brain carry the same book but read different pages. For Lp(a): the *LPA* gene is read mainly in the liver, and people's *LPA* spelling largely determines their Lp(a) level. Plain-language references: [NHGRI central dogma](https://www.genome.gov/genetics-glossary/Central-Dogma), [NHGRI SNPs](https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs).
 
-## Slide 10 — NGS: reading DNA and RNA
+## Slide 5 — Lp(a): the particle
+
+**Slide text**
+
+- Lp(a) is an LDL-like cholesterol particle with an extra protein, **apolipoprotein(a)**, attached.
+- Apo(a) is made only in liver cells.
+- High Lp(a) is a cause of atherosclerotic heart disease and aortic valve stenosis.
+- About 1.4 billion people have elevated levels.
+- Lp(a) is more than 90% genetically determined; lifestyle changes it very little.
+
+**Instructor notes**
+
+Build on "Biology in one slide": apo(a) is the protein made from the *LPA* gene, and it is made exclusively in liver cells (hepatocytes). Lp(a) carries oxidized phospholipids and has pro-inflammatory and pro-atherosclerotic properties. Lifestyle interventions have minimal impact; one diet pattern shifts levels by only about 10–15%. Its resemblance to plasminogen once suggested a role in blood clots, but the 2022 consensus found human data do not support a meaningful link to venous thrombosis, so do not teach that. The statistical hook: a biomarker mostly fixed at birth is ideal for genetic study, because genes act like a natural randomization. All facts on this slide come from the [European Atherosclerosis Society consensus statement (Kronenberg et al., Eur Heart J, 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/).
+
+## Slide 6 — The LPA gene: why levels differ so much
+
+**Slide text**
+
+- The *LPA* gene contains a repeated segment, **kringle IV type 2 (KIV-2)**; the number of copies differs between people.
+- Fewer repeats → a smaller apo(a) protein → more Lp(a) in the blood.
+- Larger apo(a) proteins are more often broken down inside the liver cell before release.
+- Repeat number explains roughly 30–70% of the variation, depending on ancestry; other variants explain more.
+
+**Instructor notes**
+
+This is the biology behind the statistics: a "size" difference in the gene plus single-letter SNPs determine most of a person's level. Even among people with the same apo(a) size, levels can differ up to 200-fold between unrelated individuals, so other regulatory variants must also matter. Two data points for the room: here the *number of copies* of a DNA segment matters, not just single letters; and the gene behaves differently across ancestries, which affects how well results from one population transfer to another. Source: [Kronenberg et al., 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/).
+
+## Slide 7 — NGS: reading DNA and RNA
 
 **Slide text**
 
@@ -149,7 +117,7 @@ This slide exists so that the next five make sense to students with no biology b
 
 Next-generation sequencing (NGS) reads millions of short DNA or RNA fragments in parallel and has made sequencing cheap enough for large studies ([NHGRI DNA sequencing fact sheet](https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet)). The output is not a tidy table: it is text that must be aligned and checked before anything else. This is the bioinformatician's first job, and the message for statisticians is that every later analysis inherits the quality of this step. The same machines produce the data for genotyping (DNA) and RNA-seq (RNA). Large GWAS often use cheaper genotyping arrays instead of full sequencing; mention only if asked.
 
-## Slide 11 — GWAS: which variants go with disease?
+## Slide 8 — GWAS: which variants go with disease?
 
 **Slide text**
 
@@ -170,7 +138,7 @@ Next-generation sequencing (NGS) reads millions of short DNA or RNA fragments in
 
 A genome-wide association study (GWAS) tests hundreds of thousands to millions of SNPs, one at a time, for association with a trait ([NHGRI GWAS fact sheet](https://www.genome.gov/about-genomics/fact-sheets/Genome-Wide-Association-Studies-Fact-Sheet); [Uffelmann et al., Nature Reviews Methods Primers, 2021](https://www.nature.com/articles/s43586-021-00056-9)). Statistically it is ordinary regression; what is special is the scale. Optional question: "If we test 1 million SNPs at p < 0.05 and none truly matter, how many hits do we expect?" About 50,000, which is why GWAS uses a genome-wide threshold of about 5 × 10⁻⁸. Two real-world points: a GWAS hit is an association, not a cause, and the nearest gene is not always the gene responsible. Results are shared publicly as summary statistics (effect size and standard error per SNP), for example in the [GWAS Catalog](https://www.ebi.ac.uk/gwas/); that sharing is what makes the MR slide possible.
 
-## Slide 12 — RNA-seq: which genes are switched on?
+## Slide 9 — RNA-seq: which genes are switched on?
 
 **Slide text**
 
@@ -190,7 +158,20 @@ A genome-wide association study (GWAS) tests hundreds of thousands to millions o
 
 RNA-seq uses NGS on RNA instead of DNA, so it measures activity rather than inherited spelling. Data-type considerations matter more than the test itself: values are counts, samples are sequenced to different depths and must be normalized, and samples processed on different days can differ for technical reasons (batch effects). Because thousands of genes are tested, results are reported with false-discovery-rate control rather than raw p-values ([Conesa et al., Genome Biology, 2016](https://doi.org/10.1186/s13059-016-0881-8)). For target identification, a gene switched on in diseased tissue is a candidate, but again association, not proof. Public atlases such as [GTEx](https://gtexportal.org/home/) show where each gene is normally active.
 
-## Slide 13 — eQTL: linking a SNP to a gene's activity
+## Slide 10 — Gene regulation: from SNP to expression
+
+**Slide text**
+
+- Genes have "switch" regions in DNA: **promoters** next to the gene and **enhancers** further away.
+- Proteins called **transcription factors** bind these switches to turn a gene up or down.
+- A SNP inside a switch can change how well the factor binds, so the gene makes more or less RNA.
+- About 93% of disease-associated GWAS variants lie outside the protein-coding parts of genes.
+
+**Instructor notes**
+
+This slide explains why the next one (eQTL) is needed. Students often assume a disease variant breaks a protein; usually it does not. Most GWAS hits sit in non-coding DNA, often in regulatory regions ([Maurano et al., Science, 2012](https://doi.org/10.1126/science.1222794)), where they plausibly change *how much* of a gene is made, and in which tissue, rather than *what* is made. Analogy: the SNP does not change the song, it turns the volume knob, perhaps in only one room of the house. A promoter is the region where reading of a gene starts ([NHGRI](https://www.genome.gov/genetics-glossary/Promoter)). Consequence for data work: linking a non-coding GWAS hit to a gene needs expression data from the right tissue, which is what an eQTL study provides.
+
+## Slide 11 — eQTL: linking a SNP to a gene's activity
 
 **Slide text**
 
@@ -205,7 +186,7 @@ RNA-seq uses NGS on RNA instead of DNA, so it measures activity rather than inhe
 
 An eQTL joins the two previous slides: genotype (from GWAS-style data) and expression (from RNA-seq). Its practical value is that it answers the question a GWAS cannot: which gene is the hit acting through? If a disease-associated SNP is also an eQTL for a nearby gene in a relevant tissue, that gene becomes a much stronger target candidate. The GTEx Consortium mapped eQTLs across dozens of human tissues ([GTEx Consortium, Science, 2020](https://doi.org/10.1126/science.aaz1776)); effects can differ by tissue, which is why tissue choice is a data consideration. Similar ideas apply to proteins (pQTL). Keep it to the picture: three genotype groups, three expression levels.
 
-## Slide 14 — Mendelian randomization: from association to cause
+## Slide 12 — Mendelian randomization: from association to cause
 
 **Slide text**
 
@@ -225,7 +206,7 @@ flowchart LR
 
 Mendelian randomization (MR) is instrumental-variable analysis with genetic variants as instruments; students who know IV from econometrics will recognize it. The main reference is [Boehm and Zhou, Comput Struct Biotechnol J, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9123217/), a review of MR methods; our diagram is redrawn, not copied from it. Keep the slide conceptual. If students ask for more: with one SNP, the causal estimate is the ratio of the SNP–outcome effect to the SNP–exposure effect (the Wald ratio); with many SNPs, these ratios are combined by inverse-variance weighting (IVW). The second and third conditions cannot be tested directly; the main threat is pleiotropy (the variant affects the outcome through another route), so analysts run sensitivity methods such as MR-Egger and the weighted median, which stay valid under different kinds of violation. Most MR today is "two-sample": exposure and outcome effects come from different published GWAS, which is why sharing summary statistics matters. When the variants sit inside the gene that a drug would target, as with *LPA*, this is called drug-target MR. The next two slides summarize the data types and then show the Lp(a) result.
 
-## Slide 15 — Target identification: the data
+## Slide 13 — Target identification: the data
 
 **Slide text**
 
@@ -241,7 +222,7 @@ Mendelian randomization (MR) is instrumental-variable analysis with genetic vari
 
 Use this as the recap of the primer: each row is one of the data types just introduced, plus literature. This is the bioinformatician's main territory. Name public resources rather than tools: the [GWAS Catalog](https://www.ebi.ac.uk/gwas/) for published genetic associations, [GTEx](https://gtexportal.org/home/) for normal-tissue expression, and the [Open Targets Platform](https://platform.opentargets.org/), which integrates genetics, expression, literature, and drug evidence into target–disease scores. Statistics students already know the core problems: multiple testing across 20,000 genes, batch effects, confounding, and the difference between association and cause. Why the investment is worth it: drug mechanisms with human genetic support had about 2.6 times the probability of clinical success of those without it ([Minikel et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07316-0)), building on an earlier estimate of roughly double ([Nelson et al., Nature Genetics, 2015](https://www.nature.com/articles/ng.3314)). This is a retrospective, observational estimate across programs, not a guarantee for any one target.
 
-## Slide 16 — Validating a real target: Lp(a)
+## Slide 14 — Validating a real target: Lp(a)
 
 **Slide text**
 
@@ -255,21 +236,38 @@ Use this as the recap of the primer: each row is one of the data types just intr
 
 This is the statistician's moment in discovery. Observational studies linked Lp(a) to cardiovascular disease, but confounding could not be excluded. Genetic studies showed that *LPA* variants associated with higher Lp(a) were also associated with coronary disease ([Clarke et al., NEJM, 2009](https://doi.org/10.1056/NEJMoa0902604); [Kamstrup et al., JAMA, 2009](https://doi.org/10.1001/jama.2009.801)). Because alleles are allocated at conception, they are less exposed to lifestyle confounding and reverse causation; that is the logic of Mendelian randomization, with its own assumptions (the variant must affect disease only through Lp(a)). [Burgess et al., JAMA Cardiology, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6481553/) estimated the 5.8% figure and concluded that reductions of approximately 100 mg/dL might be needed to match the benefit of lowering LDL-C by 1 mmol/L. That last sentence is a trial-design input: it tells developers that modest lowering is unlikely to be enough, which is one reason potent approaches such as siRNA attracted interest. SLN360, the course's Phase 1 example, measured exactly this biomarker. Do not claim knowledge of Silence Therapeutics' internal target-selection process; the genetic evidence is public, the company's decision-making is not.
 
-## Slide 17 — From hit to lead: where AI and data science help most
+## Slide 15 — What is a drug target, biologically?
+
+**Slide text**
+
+| Target type | What a medicine does | Example of the idea |
+| --- | --- | --- |
+| Enzyme | Blocks a protein that carries out a chemical reaction | Statins block an enzyme that makes cholesterol |
+| Receptor or ion channel | Blocks or activates a protein on the cell surface | Many common tablets work this way |
+| Circulating protein or particle | Stops it forming or helps remove it | Lp(a) in the blood |
+| The gene's RNA message | Reduces how much protein is made | RNA medicines aimed at *LPA* |
+
+- The type of target shapes the type of medicine: tablet (small molecule), antibody, or RNA medicine.
+
+**Instructor notes**
+
+Approved drugs act on a surprisingly small set of human proteins, about 667 in one comprehensive map, and about 70% of small-molecule drugs act through a few protein families: receptors (GPCRs), ion channels, kinases, and nuclear receptors ([Santos et al., Nature Reviews Drug Discovery, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6314433/)). Lp(a) does not fit these classic shapes: it is a large particle in the blood. Two strategies followed: reduce how much apo(a) the liver makes (RNA medicines such as SLN360), or stop the particle assembling. The oral small molecule muvalaplin blocks the first contact between apo(a) and apoB-100 and lowered Lp(a) in an early randomized trial ([Nicholls et al., JAMA, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10463176/)). The lesson: "hard to drug" describes chemistry at a point in time, not a law of biology.
+
+## Slide 16 — Designing the molecule: from hit to lead
 
 **Slide text**
 
 - Virtual screening: rank millions of compounds by predicted binding before buying or making any.
-- QSAR and machine learning: predict activity and properties from molecular structure.
-- Structure prediction and generative design: propose new molecules that fit the target.
+- QSAR models: predict activity and properties from molecular structure.
+- Structure prediction: model the target's 3D shape to see where a molecule could fit.
 - ADMET prediction: flag likely absorption, metabolism, and toxicity problems early.
 - For Lp(a), the modality was siRNA: design means choosing target sequences on the *LPA* mRNA and screening the transcriptome for off-target matches.
 
 **Instructor notes**
 
-This is where the data scientist, often titled AI/ML scientist or computational chemist, contributes most. Each cycle of "lead optimization" changes a molecule to improve potency, selectivity, and drug-like properties at the same time, which is a multi-objective prediction problem. Structure prediction became far more accessible with AlphaFold; AlphaFold 3 extended it to complexes with ligands and nucleic acids ([Abramson et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07487-w)). Emphasize that the right methods depend on the modality: the list above is mostly about small molecules. For an siRNA, the "molecule" is a short RNA sequence, so lead optimization looks like bioinformatics: picking sequences that silence the target and checking that partial "seed" matches do not silence other genes, a known source of off-target effects ([Jackson et al., Nature Biotechnology, 2003](https://www.nature.com/articles/nbt831)). Do not describe how SLN360 itself was designed; that is not public. The AI block later in this session returns to rentosertib, a published example where AI supported target prioritization and molecule design.
+This is where the data scientist, often titled computational chemist, contributes most. Each cycle of "lead optimization" changes a molecule to improve potency, selectivity, and drug-like properties at the same time, which is a multi-objective prediction problem. Structure prediction became far more accessible with AlphaFold; AlphaFold 3 extended it to complexes with ligands and nucleic acids ([Abramson et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07487-w)). Emphasize that the right methods depend on the modality: the list above is mostly about small molecules. For an siRNA, the "molecule" is a short RNA sequence, so lead optimization looks like bioinformatics: picking sequences that silence the target and checking that partial "seed" matches do not silence other genes, a known source of off-target effects ([Jackson et al., Nature Biotechnology, 2003](https://www.nature.com/articles/nbt831)). Do not describe how SLN360 itself was designed; that is not public.
 
-## Slide 18 — From in silico to in vivo: keeping AI honest
+## Slide 17 — From in silico to in vivo: testing predictions in the lab
 
 **Slide text**
 
@@ -286,9 +284,9 @@ This is where the data scientist, often titled AI/ML scientist or computational 
 
 **Instructor notes**
 
-The framing is adapted from Sygnature Discovery's [From in silico to in vivo: keeping AI honest in drug development](https://www.sygnaturediscovery.com/blog/from-in-silico-to-in-vivo-keeping-ai-honest-in-drug-development/), a contract research organization's view of the design–make–test–learn (DMTL) cycle. Its warnings are statistical problems the students already know. Selective publication of active compounds is selection bias; lab-to-lab variability is a batch effect; over-represented chemical series make the training data non-representative, so models generalize poorly to new chemistry; and models that fit spurious patterns are overfitted. Assay interference compounds that look active in many screens are a classic false-positive source ([Baell and Holloway, J Med Chem, 2010](https://doi.org/10.1021/jm901137j)), which is why a hit must be reproduced in an independent, orthogonal assay. Ask: "What is the test set for an AI model that designs new molecules?" The honest answer is the next round of lab experiments.
+The framing is adapted from a Sygnature Discovery [article on moving from in silico to in vivo](https://www.sygnaturediscovery.com/blog/from-in-silico-to-in-vivo-keeping-ai-honest-in-drug-development/), a contract research organization's view of the design–make–test–learn (DMTL) cycle. Its warnings are statistical problems the students already know. Selective publication of active compounds is selection bias; lab-to-lab variability is a batch effect; over-represented chemical series make the training data non-representative, so models generalize poorly to new chemistry; and models that fit spurious patterns are overfitted. Assay interference compounds that look active in many screens are a classic false-positive source ([Baell and Holloway, J Med Chem, 2010](https://doi.org/10.1021/jm901137j)), which is why a hit must be reproduced in an independent, orthogonal assay. Ask: "What is the test set for a model that proposes new molecules?" The honest answer is the next round of lab experiments.
 
-## Slide 19 — Preclinical development: the nonclinical statistician
+## Slide 18 — Preclinical development: the nonclinical statistician
 
 **Slide text**
 
@@ -305,7 +303,67 @@ The framing is adapted from Sygnature Discovery's [From in silico to in vivo: ke
 
 Session 1 covered this stage from the business side (CROs, CDMOs, CMC). Here we look at its data. For a typical small molecule, repeated-dose toxicity studies in two species support early clinical trials, and safety pharmacology checks vital functions ([ICH M3(R2)](https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf), [ICH S7A](https://database.ich.org/sites/default/files/S7A_Guideline.pdf)). These studies follow Good Laboratory Practice: prespecified protocols, traceable raw data, and quality assurance, much like GCP later. One classical route to the first human dose converts the animal NOAEL to a human-equivalent dose and divides by a safety factor ([FDA starting-dose guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers)). Ask a statistics question: is a NOAEL a good estimate, given that it depends on which doses were chosen and how many animals were in each group? Oligonucleotides such as siRNA have class-specific nonclinical safety considerations ([FDA draft guidance, 2024](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-safety-assessment-oligonucleotide-based-therapeutics)). Phase 0 is an optional exploratory study: very small, non-therapeutic doses in a few people to check human pharmacokinetics or target binding early, with a reduced preclinical package ([FDA Exploratory IND Studies](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies)). Most programs, SLN360 included, go straight to Phase I. Close the section with the handoff: from here, the clinical roles from the start of the session take over.
 
-## Slide 20 — Four forms of the same evidence journey
+## Slide 19 — Biostatistician
+
+**Slide text**
+
+- Responsibility: align design and analysis with the clinical question.
+- Outputs: design rationale, analysis plan, interpretation.
+- Collaborators: clinicians, data management, programmers, RA.
+
+**Instructor notes**
+
+After the break we reach the trial itself, and the four clinical roles take over. Explain why endpoint timing, population, comparator, and missing-data considerations should enter before data collection. Point back to the public study's clinical question. Describe a statistician's contribution without claiming knowledge of specific SLN360 job assignments. The point is translating a medical question into evidence, not teaching the sample-size formula.
+
+## Slide 20 — Data scientist
+
+**Slide text**
+
+- Responsibility: explore patterns and evaluate useful predictive/integrative approaches.
+- Outputs: exploration, models, RWD feasibility estimates.
+- Collaborators: clinical experts, statisticians, governance and engineers.
+
+**Instructor notes**
+
+Use a hospital dataset to ask whether enough potentially eligible patients exist for a proposed trial. A coding-based count is only a first estimate: eligibility details, geography, consent, and competing studies influence recruitability. A model predicting risk does not by itself estimate a treatment effect. RWD can inform design without automatically replacing a randomized comparison.
+
+## Slide 21 — Statistical programmer
+
+**Slide text**
+
+- Responsibility: implement and check agreed data/analysis specifications.
+- Outputs: standardized data, analysis-ready data, TFLs.
+- Collaborators: biostatistician, data manager, standards specialists.
+
+**Instructor notes**
+
+Explain traceability: another person should be able to understand where an output came from and reproduce it. This is domain-aware work, not simply pressing “run.” Distinguish programmed output checks from QA's broader process responsibilities. Do not teach derivation code.
+
+## Slide 22 — Data manager
+
+**Slide text**
+
+- Responsibility: support complete, consistent, usable observations.
+- Outputs: collection specifications, queries, reconciled database.
+- Collaborators: sites, CRAs, laboratories, statisticians and programmers.
+
+**Instructor notes**
+
+Give examples: a date before enrollment, incompatible units, or a missing scheduled lab. A database can be syntactically tidy while clinically questionable. The data manager coordinates resolution with the people who generated the observations; unresolvable missing values remain missing.
+
+## Slide 23 — Handoffs and supporting roles
+
+**Slide text**
+
+- Show the [shared workflow](roles.md#shared-workflow).
+- Governance: appropriate access and use.
+- QA: reliable processes; RA: regulatory strategy and evidence expectations.
+
+**Instructor notes**
+
+Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) in two or three minutes. Ask one question: “Who investigates the source, and who assesses the analysis impact?” Give the answer immediately after a few responses. Keep this a demonstration rather than a lengthy exercise or audit scenario.
+
+## Slide 24 — Four forms of the same evidence journey
 
 **Slide text**
 
@@ -320,7 +378,7 @@ Session 1 covered this stage from the business side (CROs, CDMOs, CMC). Here we 
 
 Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or three rows only: DM for participants, AE for events, VS for vital signs, LB for lab results. Follow the participant identifier across domains. Then show the small analysis layer and one TFL without teaching column derivations. CDISC describes SDTM and ADaM as different standards with different purposes. Our educational CSVs are simplified examples, not certified standard datasets. [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm), [CDISC ADaM](https://www.cdisc.org/standards/foundational/adam)
 
-## Slide 21 — Read a table, a figure, and a listing
+## Slide 25 — Read a table, a figure, and a listing
 
 **Slide text**
 
@@ -332,7 +390,7 @@ Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or 
 
 Use the [TFL collection](../../tfl/README.md). Ask students to find the denominator in the safety table and the number observed at each figure visit. Explain why counting event records is different from counting participants with events. A listing is not a replacement for a summary. Label the invented study clearly before opening its outputs; do not call the invented arms SLN360 doses.
 
-## Slide 22 — RWD informs trial feasibility
+## Slide 26 — RWD informs trial feasibility
 
 **Slide text**
 
@@ -344,48 +402,12 @@ Use the [TFL collection](../../tfl/README.md). Ask students to find the denomina
 
 Invent a simple scenario verbally: a hospital code identifies 500 candidates, but only some have a recent Lp(a) measurement and satisfy the study criteria. Do not present invented numbers as research results. Ask what the data scientist can estimate and what requires clinical/site input. Mention access and permitted-use review before linking data. The lesson is appropriate use, not building a recruitment model.
 
-## Slide 23 — AI can help discovery; human evidence remains necessary
-
-**Slide text**
-
-- Target hypotheses and molecule proposals are inputs to experiments.
-- Experimental and clinical studies address different questions.
-- Discovery speed and patient benefit require different evidence.
-
-**Instructor notes**
-
-Use the two [source-checked case cards](../research/ai-drug-development.md). SLN360 remains our trial-workflow example; we are not claiming it was discovered by AI. Point back to Slide 18: these cases show what happens after the design–make–test–learn loop hands a candidate to clinical development. In the next slides, compare evidence levels and limitations rather than algorithms or marketing language.
-
-## Slide 24 — Milestone: rentosertib
-
-**Slide text**
-
-- AI supported target prioritization and molecular design.
-- The program reached a published randomized phase 2a study.
-- Encouraging results are a reason to investigate further, not proof of approval.
-
-**Instructor notes**
-
-Keep clinical details in the optional research note. Explain that a randomized drug comparison does not randomize the discovery process: it cannot establish that AI discovers better drugs than conventional research. Small, short studies leave efficacy durability and safety questions. [Discovery paper](https://www.nature.com/articles/s41587-024-02143-0), [phase 2a report](https://www.nature.com/articles/s41591-025-03743-2)
-
-## Slide 25 — Setback: DSP-1181
-
-**Slide text**
-
-- An AI-assisted discovery collaboration reached phase I.
-- The sponsor subsequently disclosed discontinuation.
-- The public disclosure does not identify which expected criteria were unmet.
-
-**Instructor notes**
-
-Teach the boundary of public evidence. Do not state that the candidate failed to improve OCD symptoms, that toxicity caused the stop, or that AI caused failure. The selected historical disclosure supports a narrower statement about development stopping after phase I results. [Initial announcement](https://www.sumitomo-pharma.com/news/20200130.html), [January 2022 presentation, slide 15](https://www.sumitomo-pharma.com/ir/library/presentation/assets/pdf/eir20220131.pdf)
-
 ## Recap and student topics
 
-Four oral checks: (1) Can the data manager replace a missing measurement with zero? (2) Does one progressing and one discontinued AI program establish an industry-wide success rate? (3) Why does the observed association between high Lp(a) and heart disease not by itself validate Lp(a) as a target, and what did genetic evidence and Mendelian randomization add? (4) What does an eQTL tell you that a GWAS hit alone does not? See [answers](answers.md).
+Three oral checks: (1) Can the data manager replace a missing measurement with zero? (2) Why does the observed association between high Lp(a) and heart disease not by itself validate Lp(a) as a target, and what did genetic evidence and Mendelian randomization add? (3) What does an eQTL tell you that a GWAS hit alone does not? See [answers](answers.md).
 
 Assign the three [session-2 topics](presentations.md#after-session-2). If presentations were shorter than planned, use the recovered time for role questions or reading outputs rather than additional technical material.
 
 ## References for this session
 
-Use the linked [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/standards/foundational/adam) pages, the [public-study card](case-study.md), the primary sources in [the AI research note](../research/ai-drug-development.md), and the preclinical-stage sources listed in the [source register](references.md). Professional-role examples are an illustrative teaching model, not claims about named employees.
+Use the linked [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/standards/foundational/adam) pages, the [public-study card](case-study.md), and the preclinical-stage sources listed in the [source register](references.md). Professional-role examples are an illustrative teaching model, not claims about named employees.
