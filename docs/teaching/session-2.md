@@ -9,8 +9,8 @@
 | 20–68 | Before the trial: biology, bioinformatics, and the path to first-in-human |
 | 68–78 | Break |
 | 78–98 | Clinical roles, tools (SAS and R), and handoffs |
-| 98–110 | Conceptual SDTM/analysis/TFL demonstration |
-| 110–117 | RWD feasibility |
+| 98–106 | Conceptual SDTM/analysis/TFL demonstration |
+| 106–117 | Real-world data: examples, Taiwan's NHI database, RWD and trials, feasibility |
 | 117–120 | Recap, checks, and next topic choices |
 
 **Opening presentations (0–10).** Pick one or two students to present the [session-1 take-home exercise](presentations.md#after-session-1-take-home-exercise--why-did-these-trials-stop) very briefly, at most five slides. Use any remaining minute for one question: did operations reasons outnumber science reasons, and what denominator did each person use? Bridge to today: the "Why Stopped" field is a real example of messy, partly missing data, which is what the data roles in this session handle. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.
@@ -398,7 +398,53 @@ Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or 
 
 Use the [TFL collection](../../tfl/README.md). Ask students to find the denominator in the safety table and the number observed at each figure visit. Explain why counting event records is different from counting participants with events. A listing is not a replacement for a summary. Label the invented study clearly before opening its outputs; do not call the invented arms SLN360 doses.
 
-## Slide 25 — RWD informs trial feasibility
+## Slide 25 — What counts as real-world data?
+
+**Slide text**
+
+| Source | Example |
+| --- | --- |
+| Health records (EHR) | Diagnoses, lab results, and notes from routine hospital care |
+| Claims / insurance | Billed diagnoses, procedures, and prescriptions, e.g. Taiwan's NHI database |
+| Registries | Disease or product registries, e.g. cancer or transplant registries |
+| Digital health | Wearables, apps, and home devices |
+| Not RWD | Data collected under a trial protocol |
+| RWD → RWE | Evidence comes from analysing RWD for a question |
+
+**Instructor notes**
+
+[FDA](https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence) defines real-world data as "data relating to patient health status and/or the delivery of health care routinely collected from a variety of sources", and lists electronic health records, medical claims, product or disease registries, and digital health technologies. Real-world evidence is the clinical evidence about the use and potential benefits or risks of a medical product derived from analysing RWD. The key word is *routinely*: the data were collected for care, billing, or monitoring, not for our study question, which is why trial CRF data are not RWD. Ask which source would record an Lp(a) result. Expected: the EHR or laboratory system; a claims database records that the test was billed, not its value.
+
+## Slide 26 — Taiwan's NHI database: a national RWD source
+
+**Slide text**
+
+- Strengths: almost everyone (single-payer NHI since 1995, up to 99.99% enrolled), long follow-up, linkable to other national data, real prescribing practice.
+- Limits: billing codes are not verified diagnoses, no lab values, BMI, or smoking in the claims, ICD-9-CM to ICD-10 change in 2016, controlled on-site access.
+
+**Instructor notes**
+
+Students often ask whether Taiwan's national health record is RWD. It is: the National Health Insurance Research Database (NHIRD) is claims data, one of the RWD sources in FDA's definition. Taiwan launched single-payer, mandatory National Health Insurance on 1 March 1995, and up to 99.99% of the population is enrolled ([Hsieh et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6509937/)). The database holds beneficiary registries, ambulatory and inpatient claims and orders, and prescriptions dispensed at pharmacies. The patient-facing view of the same NHI records (My Health Bank) is also RWD, but research uses the de-identified research data.
+
+The limits follow from the purpose. Codes are recorded for reimbursement, so a diagnosis definition needs validation. Lab values, BMI, and smoking are not in the claims and need linkage to other Ministry of Health and Welfare databases. Coding changed from ICD-9-CM to ICD-10 in 2016, so definitions spanning that year must map both. Since November 2015, approved researchers analyse the data on site at a Health and Welfare Data Center, cannot take individual-level data out, and have results reviewed before release. For the case: the NHIRD could count patients with a cardiovascular diagnosis, but not who has high Lp(a).
+
+## Slide 27 — How RWD relates to clinical trials
+
+**Slide text**
+
+| When | What RWD can do | Example |
+| --- | --- | --- |
+| Before the trial | Feasibility, natural history, recruitment and event-rate assumptions | How many patients with a prior heart attack had an Lp(a) test? |
+| During the trial | Pragmatic trials; external comparison when randomizing is not feasible | Outcomes collected from routine health records |
+| After approval | Safety monitoring in more patients over longer time | FDA Sentinel |
+| New indication | Support a regulatory decision when fit for purpose | Prograf (tacrolimus) in lung transplant, 2021 |
+| The limit | No randomization: confounding and missing data | RWD complements the RCT |
+
+**Instructor notes**
+
+The randomized trial asks whether the treatment causes the effect under controlled conditions; RWD shows what happens in routine care before, during, and after the trial. External controls built from RWD are mainly considered when randomization is not feasible, such as in rare diseases, and need careful comparability. [FDA's Sentinel system](https://www.fda.gov/safety/fdas-sentinel-initiative) monitors the safety of FDA-regulated medical products across a large distributed database. In 2021 FDA approved [Prograf (tacrolimus)](https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-use-transplant-drug-based-real-world-evidence) to prevent organ rejection in lung transplant patients, supported by a non-interventional study using the US Scientific Registry of Transplant Recipients. Ask why a registry could be enough there but not for a new drug like SLN360. Expected: tacrolimus was already used in lung transplant care with outcomes recorded in a national registry; a new drug has no routine-care use to observe yet.
+
+## Slide 28 — RWD informs trial feasibility
 
 **Slide text**
 

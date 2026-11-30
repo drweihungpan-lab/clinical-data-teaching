@@ -23,12 +23,12 @@ The clinical-data backbone is clinical question → trial design → collected o
 
 ## Delivery and pacing
 
-Each slot is 120 minutes, including a ten-minute break. Session 2 reserves 10 minutes for brief take-home-exercise presentations, then covers the early-stage roles and the biology and data work from target identification to first-in-human before the break, and the clinical roles, data demonstration, and RWD after it; session 3 reserves the maximum 30 minutes for three 5–10-minute presentations. Shorter presentations release time for explanation, not extra required content.
+Each slot is 120 minutes, including a ten-minute break. Session 2 reserves 10 minutes for brief take-home-exercise presentations, then covers the early-stage roles and the biology and data work from target identification to first-in-human before the break, and the clinical roles, data demonstration, and RWD (examples, Taiwan's NHI database, links to trials) after it; session 3 reserves the maximum 30 minutes for three 5–10-minute presentations. Shorter presentations release time for explanation, not extra required content.
 
 | Session | Blocks in minutes | Total |
 | --- | --- | --- |
 | 1 | Welcome 3; opening scenario 10; trial foundations 17; phases, success rates, and development decisions 25; break 10; industry journey 20; SLN360 discussion 20; recap and topic choices 15 | 120 |
-| 2 | Presentations 10; roles along the pipeline 10; before the trial (biology, bioinformatics, preclinical) 55; break 10; clinical roles and handoffs 15; data/TFL demonstration 10; RWD 7; recap and topic choices 3 | 120 |
+| 2 | Presentations 10; roles along the pipeline 10; before the trial (biology, bioinformatics, preclinical) 55; break 10; clinical roles and handoffs 15; data/TFL demonstration 8; RWD examples and trials 9; recap and topic choices 3 | 120 |
 | 3 | Presentations 30; diagnostic-product contrast 20; break 10; four-framework map 25; cross-team scenario 15; synthesis, survey, and optional topics 20 | 120 |
 
 Feedback is brief and embedded in transitions: offer one strength and one evidence/interpretation correction. Do not add a separate 15-minute feedback block. If a presentation runs toward ten minutes, shorten examples, not the break or the final recap.

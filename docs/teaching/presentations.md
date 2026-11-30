@@ -42,7 +42,7 @@ The instructor gives one strength and one correction or next question. Feedback 
 | --- | --- | --- |
 | Missing laboratory result | Who investigates the observation, who assesses its analysis impact, and how is missingness communicated? | [Role demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) and [synthetic-data guide](../../data/synthetic/README.md) |
 | Genes as evidence | How did human genetics (GWAS and Mendelian randomization) support Lp(a) as a drug target, and what is one way genetic evidence can still mislead (pleiotropy, the wrong gene, a different tissue)? | [Session 2](session-2.md#slide-11--validating-a-real-target-lpa) and [Burgess et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6481553/) |
-| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-25--rwd-informs-trial-feasibility); use a hypothetical example |
+| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-28--rwd-informs-trial-feasibility); use a hypothetical example |
 
 ## After session 3
 
