@@ -253,7 +253,39 @@ This is the statistician's moment in discovery. Observational studies linked Lp(
 
 Approved drugs act on a surprisingly small set of human proteins, about 667 in one comprehensive map, and about 70% of small-molecule drugs act through a few protein families: receptors (GPCRs), ion channels, kinases, and nuclear receptors ([Santos et al., Nature Reviews Drug Discovery, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6314433/)). Lp(a) does not fit these classic shapes: it is a large particle in the blood. Two strategies followed: reduce how much apo(a) the liver makes (RNA medicines such as SLN360), or stop the particle assembling. The oral small molecule muvalaplin blocks the first contact between apo(a) and apoB-100 and lowered Lp(a) in an early randomized trial ([Nicholls et al., JAMA, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10463176/)). The lesson: "hard to drug" describes chemistry at a point in time, not a law of biology.
 
-## Slide 16 — Designing the molecule: from hit to lead
+## Slide 16 — Hit, lead, candidate: why a lead must be optimized
+
+**Slide text**
+
+| Term | What it is | Typical state |
+| --- | --- | --- |
+| **Hit** | A molecule that showed activity against the target in a screen, confirmed on retesting | Weak, often with poor properties |
+| **Lead** | A hit, or a chemical series, judged worth investing in | Active and improvable, but not yet a medicine |
+| **Candidate** | The optimized lead chosen for preclinical development | Meets the target product profile on every property at once |
+
+- Binding the target is not enough: a medicine must also reach the right tissue, stay long enough, avoid other proteins, be safe, and be manufacturable.
+- **Lead optimization** is repeated rounds of changing the molecule to fix the weak properties without losing the strong ones.
+
+*Invented example:*
+
+| Property | Hit | Lead | Candidate |
+| --- | --- | --- | --- |
+| Potency (IC50; lower is stronger) | 5 µM | 200 nM | 5 nM |
+| Selectivity over a related protein | 3× | 30× | > 1,000× |
+| Half-life in rat | 15 min | 1 h | 6 h |
+| hERG signal (heart-rhythm risk) | Strong | Moderate | None at relevant exposure |
+
+**Instructor notes**
+
+Students hear "lead" on the stage map and in the next slide's title, so define the words before the methods. The definitions follow [Hughes et al., Principles of early drug discovery, Br J Pharmacol, 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3058157/): screening finds hits; hit-to-lead work narrows them to a few promising chemical series (leads); lead optimization then improves those leads until one meets the profile needed to enter preclinical development. Exact thresholds differ by company, target, and disease; the numbers in the table are invented to show the direction of travel, not standards.
+
+Why optimization is needed: a screen asks one question ("does it bind?"), but a medicine must pass many. A typical hit is too weak, so the dose would be too large; it may hit related proteins and cause side effects; it may be broken down by the liver in minutes or never absorbed; and it may block the hERG potassium channel, a known cause of dangerous heart rhythms. Early fixing is cheap: every property that is not fixed now becomes a reason to stop later, in animals or in patients, which links back to Session 1's failure reasons (lack of efficacy and toxicity).
+
+The statistical point: properties trade off. A change that makes a molecule bind more strongly often makes it more fat-loving (lipophilic), which can worsen solubility, metabolism, and toxicity. So lead optimization is a multi-objective problem, not "maximize potency", which is why the data scientist's prediction models on the next slide predict several properties together. Ask the room: "If you could only improve one row of the table, which would you choose, and what might you lose?"
+
+For the Lp(a) story, the same idea applies to a different modality. For an siRNA, the "hit" is an RNA sequence that silences *LPA* in cells; optimization then adjusts the sequence and its chemical modifications so it is stable in the body, reaches the liver, and does not silence other genes. Keep this general; SLN360's own optimization history is not public.
+
+## Slide 17 — Designing the molecule: from hit to lead
 
 **Slide text**
 
@@ -265,9 +297,9 @@ Approved drugs act on a surprisingly small set of human proteins, about 667 in o
 
 **Instructor notes**
 
-This is where the data scientist, often titled computational chemist, contributes most. Each cycle of "lead optimization" changes a molecule to improve potency, selectivity, and drug-like properties at the same time, which is a multi-objective prediction problem. Structure prediction became far more accessible with AlphaFold; AlphaFold 3 extended it to complexes with ligands and nucleic acids ([Abramson et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07487-w)). Emphasize that the right methods depend on the modality: the list above is mostly about small molecules. For an siRNA, the "molecule" is a short RNA sequence, so lead optimization looks like bioinformatics: picking sequences that silence the target and checking that partial "seed" matches do not silence other genes, a known source of off-target effects ([Jackson et al., Nature Biotechnology, 2003](https://www.nature.com/articles/nbt831)). Do not describe how SLN360 itself was designed; that is not public.
+This is where the data scientist, often titled computational chemist, contributes most. Each cycle of lead optimization (previous slide) changes a molecule to improve potency, selectivity, and drug-like properties at the same time, which is a multi-objective prediction problem. Structure prediction became far more accessible with AlphaFold; AlphaFold 3 extended it to complexes with ligands and nucleic acids ([Abramson et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07487-w)). Emphasize that the right methods depend on the modality: the list above is mostly about small molecules. For an siRNA, the "molecule" is a short RNA sequence, so lead optimization looks like bioinformatics: picking sequences that silence the target and checking that partial "seed" matches do not silence other genes, a known source of off-target effects ([Jackson et al., Nature Biotechnology, 2003](https://www.nature.com/articles/nbt831)). Do not describe how SLN360 itself was designed; that is not public.
 
-## Slide 17 — From in silico to in vivo: testing predictions in the lab
+## Slide 18 — From in silico to in vivo: testing predictions in the lab
 
 **Slide text**
 
@@ -286,7 +318,7 @@ This is where the data scientist, often titled computational chemist, contribute
 
 The framing is adapted from a Sygnature Discovery [article on moving from in silico to in vivo](https://www.sygnaturediscovery.com/blog/from-in-silico-to-in-vivo-keeping-ai-honest-in-drug-development/), a contract research organization's view of the design–make–test–learn (DMTL) cycle. Its warnings are statistical problems the students already know. Selective publication of active compounds is selection bias; lab-to-lab variability is a batch effect; over-represented chemical series make the training data non-representative, so models generalize poorly to new chemistry; and models that fit spurious patterns are overfitted. Assay interference compounds that look active in many screens are a classic false-positive source ([Baell and Holloway, J Med Chem, 2010](https://doi.org/10.1021/jm901137j)), which is why a hit must be reproduced in an independent, orthogonal assay. Ask: "What is the test set for a model that proposes new molecules?" The honest answer is the next round of lab experiments.
 
-## Slide 18 — Preclinical development: the nonclinical statistician
+## Slide 19 — Preclinical development: the nonclinical statistician
 
 **Slide text**
 
@@ -303,7 +335,7 @@ The framing is adapted from a Sygnature Discovery [article on moving from in sil
 
 Session 1 covered this stage from the business side (CROs, CDMOs, CMC). Here we look at its data. For a typical small molecule, repeated-dose toxicity studies in two species support early clinical trials, and safety pharmacology checks vital functions ([ICH M3(R2)](https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf), [ICH S7A](https://database.ich.org/sites/default/files/S7A_Guideline.pdf)). These studies follow Good Laboratory Practice: prespecified protocols, traceable raw data, and quality assurance, much like GCP later. One classical route to the first human dose converts the animal NOAEL to a human-equivalent dose and divides by a safety factor ([FDA starting-dose guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers)). Ask a statistics question: is a NOAEL a good estimate, given that it depends on which doses were chosen and how many animals were in each group? Oligonucleotides such as siRNA have class-specific nonclinical safety considerations ([FDA draft guidance, 2024](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-safety-assessment-oligonucleotide-based-therapeutics)). Phase 0 is an optional exploratory study: very small, non-therapeutic doses in a few people to check human pharmacokinetics or target binding early, with a reduced preclinical package ([FDA Exploratory IND Studies](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies)). Most programs, SLN360 included, go straight to Phase I. Close the section with the handoff: from here, the clinical roles from the start of the session take over.
 
-## Slide 19 — Biostatistician
+## Slide 20 — Biostatistician
 
 **Slide text**
 
@@ -315,7 +347,7 @@ Session 1 covered this stage from the business side (CROs, CDMOs, CMC). Here we 
 
 After the break we reach the trial itself, and the four clinical roles take over. Explain why endpoint timing, population, comparator, and missing-data considerations should enter before data collection. Point back to the public study's clinical question. Describe a statistician's contribution without claiming knowledge of specific SLN360 job assignments. The point is translating a medical question into evidence, not teaching the sample-size formula.
 
-## Slide 20 — Data scientist
+## Slide 21 — Data scientist
 
 **Slide text**
 
@@ -327,7 +359,7 @@ After the break we reach the trial itself, and the four clinical roles take over
 
 Use a hospital dataset to ask whether enough potentially eligible patients exist for a proposed trial. A coding-based count is only a first estimate: eligibility details, geography, consent, and competing studies influence recruitability. A model predicting risk does not by itself estimate a treatment effect. RWD can inform design without automatically replacing a randomized comparison.
 
-## Slide 21 — Statistical programmer
+## Slide 22 — Statistical programmer
 
 **Slide text**
 
@@ -339,7 +371,7 @@ Use a hospital dataset to ask whether enough potentially eligible patients exist
 
 Explain traceability: another person should be able to understand where an output came from and reproduce it. This is domain-aware work, not simply pressing “run.” Distinguish programmed output checks from QA's broader process responsibilities. Do not teach derivation code.
 
-## Slide 22 — Data manager
+## Slide 23 — Data manager
 
 **Slide text**
 
@@ -351,7 +383,7 @@ Explain traceability: another person should be able to understand where an outpu
 
 Give examples: a date before enrollment, incompatible units, or a missing scheduled lab. A database can be syntactically tidy while clinically questionable. The data manager coordinates resolution with the people who generated the observations; unresolvable missing values remain missing.
 
-## Slide 23 — Handoffs and supporting roles
+## Slide 24 — Handoffs and supporting roles
 
 **Slide text**
 
@@ -363,7 +395,7 @@ Give examples: a date before enrollment, incompatible units, or a missing schedu
 
 Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) in two or three minutes. Ask one question: “Who investigates the source, and who assesses the analysis impact?” Give the answer immediately after a few responses. Keep this a demonstration rather than a lengthy exercise or audit scenario.
 
-## Slide 24 — Four forms of the same evidence journey
+## Slide 25 — Four forms of the same evidence journey
 
 **Slide text**
 
@@ -378,7 +410,7 @@ Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instruc
 
 Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or three rows only: DM for participants, AE for events, VS for vital signs, LB for lab results. Follow the participant identifier across domains. Then show the small analysis layer and one TFL without teaching column derivations. CDISC describes SDTM and ADaM as different standards with different purposes. Our educational CSVs are simplified examples, not certified standard datasets. [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm), [CDISC ADaM](https://www.cdisc.org/standards/foundational/adam)
 
-## Slide 25 — Read a table, a figure, and a listing
+## Slide 26 — Read a table, a figure, and a listing
 
 **Slide text**
 
@@ -390,7 +422,7 @@ Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or 
 
 Use the [TFL collection](../../tfl/README.md). Ask students to find the denominator in the safety table and the number observed at each figure visit. Explain why counting event records is different from counting participants with events. A listing is not a replacement for a summary. Label the invented study clearly before opening its outputs; do not call the invented arms SLN360 doses.
 
-## Slide 26 — RWD informs trial feasibility
+## Slide 27 — RWD informs trial feasibility
 
 **Slide text**
 

@@ -79,7 +79,7 @@ Taught before the break, after a one-slide overview of roles along the pipeline,
 - **Early-stage roles:** Bioinformatician, Data Scientist (in discovery often titled computational chemist), and Nonclinical Statistician, and how they hand off to the clinical roles.
 - **Biology and bioinformatics primer, for students with no biology background:** DNA → RNA → protein and SNPs; Lp(a) as a particle and the *LPA* gene; NGS, GWAS, RNA-seq, gene regulation, eQTL, and Mendelian randomization. Each is presented as a question, a data type, and one familiar statistical method used in practice, without formulas.
 - **Target identification and validation:** genetic, omics, screening, and literature data and their processing; Lp(a) as a case of genetic evidence and Mendelian randomization turning an association into a validated target.
-- **Hit identification to lead optimization:** what a drug target is biologically and how it shapes the type of medicine; virtual screening, QSAR, structure prediction, and ADMET prediction; and testing predictions in the lab through the design–make–test–learn loop.
+- **Hit identification to lead optimization:** what a drug target is biologically and how it shapes the type of medicine; what hits, leads, and candidates are and why leads must be optimized; virtual screening, QSAR, structure prediction, and ADMET prediction; and testing predictions in the lab through the design–make–test–learn loop.
 - **Preclinical development:** GLP toxicity, safety pharmacology, DMPK, and CMC from the nonclinical statistician's perspective, ending at the IND/CTA gate and first-in-human (optional Phase 0, usually Phase I).
 
 #### Clinical Roles and Handoffs (after the break)
