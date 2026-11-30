@@ -6,10 +6,10 @@
 | --- | --- |
 | 0–10 | Take-home presentations: why did these trials stop? |
 | 10–20 | Roles along the pipeline and the early-stage roles |
-| 20–75 | Before the trial: biology, bioinformatics, and the path to first-in-human |
-| 75–85 | Break |
-| 85–100 | Clinical roles and handoffs |
-| 100–110 | Conceptual SDTM/analysis/TFL demonstration |
+| 20–68 | Before the trial: biology, bioinformatics, and the path to first-in-human |
+| 68–78 | Break |
+| 78–98 | Clinical roles and handoffs |
+| 98–110 | Conceptual SDTM/analysis/TFL demonstration |
 | 110–117 | RWD feasibility |
 | 117–120 | Recap, checks, and next topic choices |
 
