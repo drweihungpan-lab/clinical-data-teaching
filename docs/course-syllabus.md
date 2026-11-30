@@ -91,7 +91,7 @@ Taught before the break, after a one-slide overview of roles along the pipeline,
 | **Statistical Programmer** | Reproducible implementation and output checks | Standardized/analysis datasets and TFLs | Implements agreed specifications with statistical and data-management teams |
 | **Data Manager** | Usable collected observations | Collection specifications, queries, reconciled database | Works with sites, CRAs, laboratories, statisticians, and programmers |
 
-Discuss overlap rather than defining professions by software. Introduce Data Governance, QA, RA, investigators, CRAs, and Clinical Operations briefly through handoffs. Use one instructor-led missing-lab-result scenario.
+Discuss overlap rather than defining professions by software. Compare SAS (proprietary) and R (open source) as the statistical programmer's tools: cost, support, validation, and the fact that FDA does not require any specific software. Introduce Data Governance, QA, RA, investigators, CRAs, and Clinical Operations briefly through handoffs. Use one instructor-led missing-lab-result scenario.
 
 #### Conceptual Clinical-Data Workflow
 

@@ -8,7 +8,7 @@
 | 10–20 | Roles along the pipeline and the early-stage roles |
 | 20–68 | Before the trial: biology, bioinformatics, and the path to first-in-human |
 | 68–78 | Break |
-| 78–98 | Clinical roles and handoffs |
+| 78–98 | Clinical roles, tools (SAS and R), and handoffs |
 | 98–110 | Conceptual SDTM/analysis/TFL demonstration |
 | 110–117 | RWD feasibility |
 | 117–120 | Recap, checks, and next topic choices |
@@ -325,7 +325,29 @@ Use a hospital dataset to ask whether enough potentially eligible patients exist
 
 Explain traceability: another person should be able to understand where an output came from and reproduce it. This is domain-aware work, not simply pressing “run.” Distinguish programmed output checks from QA's broader process responsibilities. Do not teach derivation code.
 
-## Slide 20 — Data manager
+## Slide 20 — The programmer's tools: SAS and R
+
+**Slide text**
+
+| | SAS (proprietary, closed source) | R (open source) |
+| --- | --- | --- |
+| Cost | Licence fees | Free to use |
+| Support | Vendor support, training, documentation | Community forums, packages, in-house expertise |
+| Strengths | Long regulatory track record, built-in clinical procedures, audit trails | Flexible for new methods and graphics, large package ecosystem |
+| Watch-outs | Less flexible for non-standard analyses | Each package version must be validated and documented by the user |
+
+- FDA does not require any specific statistical software; it asks that the software be documented and reliable.
+- Many teams now use both.
+
+**Instructor notes**
+
+Spend three to four minutes here; it follows the statistical programmer because these are that role's everyday tools. Start with the common myth: "FDA requires SAS." It does not. FDA's 2015 statement says it does not require any specific software for statistical analyses. The submission must document the package, version, and build, and the software should be reliable, with its testing documented ([FDA Statistical Software Clarifying Statement](https://www.fda.gov/media/161196/download)). SAS became the default through decades of use, validated company processes, and staff trained in it, not through a rule.
+
+Frame the choice as closed versus open source. With SAS, the sponsor buys a licence and gets a single vendor who supports, tests, and documents the software. With R, the code is free and anyone can read it, but the sponsor takes on more of the validation work: which packages and versions were used, and who checked them. Industry groups share that burden. Pharmaverse collects open-source R packages for clinical reporting ([pharmaverse](https://pharmaverse.org/)). In the R Consortium's first pilot, an industry working group sent FDA an R-based test submission in November 2021 and received FDA's final response in March 2022 ([R Submissions Working Group](https://rconsortium.github.io/submissions-wg/)).
+
+Close with a balanced view from an industry article: SAS offers proven reliability and formal support, R offers flexibility and lower cost, and many organizations combine them ([Cytel, SAS vs. R in Clinical Development, 2024](https://cytel.com/perspectives/sas-vs-r-in-clinical-development/)). Tie back to Slide 1: the tool does not define the role. Traceability and documented checks matter in either language. Ask one question: "If your company switched from SAS to R tomorrow, what would QA ask you to show?" Expected answer: which versions were used, how they were validated, and that the outputs can be reproduced.
+
+## Slide 21 — Data manager
 
 **Slide text**
 
@@ -337,7 +359,7 @@ Explain traceability: another person should be able to understand where an outpu
 
 Give examples: a date before enrollment, incompatible units, or a missing scheduled lab. A database can be syntactically tidy while clinically questionable. The data manager coordinates resolution with the people who generated the observations; unresolvable missing values remain missing.
 
-## Slide 21 — Handoffs and supporting roles
+## Slide 22 — Handoffs and supporting roles
 
 **Slide text**
 
@@ -349,7 +371,7 @@ Give examples: a date before enrollment, incompatible units, or a missing schedu
 
 Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) in two or three minutes. Ask one question: “Who investigates the source, and who assesses the analysis impact?” Give the answer immediately after a few responses. Keep this a demonstration rather than a lengthy exercise or audit scenario.
 
-## Slide 22 — Four forms of the same evidence journey
+## Slide 23 — Four forms of the same evidence journey
 
 **Slide text**
 
@@ -364,7 +386,7 @@ Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instruc
 
 Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or three rows only: DM for participants, AE for events, VS for vital signs, LB for lab results. Follow the participant identifier across domains. Then show the small analysis layer and one TFL without teaching column derivations. CDISC describes SDTM and ADaM as different standards with different purposes. Our educational CSVs are simplified examples, not certified standard datasets. [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm), [CDISC ADaM](https://www.cdisc.org/standards/foundational/adam)
 
-## Slide 23 — Read a table, a figure, and a listing
+## Slide 24 — Read a table, a figure, and a listing
 
 **Slide text**
 
@@ -376,7 +398,7 @@ Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or 
 
 Use the [TFL collection](../../tfl/README.md). Ask students to find the denominator in the safety table and the number observed at each figure visit. Explain why counting event records is different from counting participants with events. A listing is not a replacement for a summary. Label the invented study clearly before opening its outputs; do not call the invented arms SLN360 doses.
 
-## Slide 24 — RWD informs trial feasibility
+## Slide 25 — RWD informs trial feasibility
 
 **Slide text**
 
