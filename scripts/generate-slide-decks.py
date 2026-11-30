@@ -9,6 +9,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +68,14 @@ SOURCES = {
     "fda_mrsd": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers",
     "fda_oligo": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-safety-assessment-oligonucleotide-based-therapeutics",
     "fda_phase0": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies",
+    "nhgri_dogma": "https://www.genome.gov/genetics-glossary/Central-Dogma",
+    "nhgri_snp": "https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs",
+    "nhgri_seq": "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet",
+    "nhgri_gwas": "https://www.genome.gov/about-genomics/fact-sheets/Genome-Wide-Association-Studies-Fact-Sheet",
+    "uffelmann2021": "https://www.nature.com/articles/s43586-021-00056-9",
+    "conesa2016": "https://doi.org/10.1186/s13059-016-0881-8",
+    "gtex2020": "https://doi.org/10.1126/science.aaz1776",
+    "boehm2022": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123217/",
 }
 SOURCE_LABELS = {
     "fda_phases": "FDA · drug development", "fda_gcp": "FDA · Good Clinical Practice",
@@ -88,6 +97,10 @@ SOURCE_LABELS = {
     "sygnature": "Sygnature Discovery", "baell2010": "Baell & Holloway · J Med Chem 2010",
     "ich_s7a": "ICH S7A", "fda_mrsd": "FDA · starting-dose guidance",
     "fda_oligo": "FDA · oligonucleotide draft guidance", "fda_phase0": "FDA · exploratory IND",
+    "nhgri_dogma": "NHGRI · central dogma", "nhgri_snp": "NHGRI · SNPs", "nhgri_seq": "NHGRI · DNA sequencing",
+    "nhgri_gwas": "NHGRI · GWAS", "uffelmann2021": "Uffelmann et al. · Nat Rev Methods Primers 2021",
+    "conesa2016": "Conesa et al. · Genome Biology 2016", "gtex2020": "GTEx Consortium · Science 2020",
+    "boehm2022": "Boehm & Zhou · CSBJ 2022 (redrawn)",
 }
 
 def rgb(hex_value):
@@ -572,9 +585,88 @@ def stage_map_slide(prs, title, stages, section, number, total, notes="", source
     add_notes(slide, notes, [SOURCES[k] for k in source.split(",") if k in SOURCES])
     return slide
 
+def arrow(slide, x1, y1, x2, y2, color=NAVY, dashed=False):
+    line = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    line.line.color.rgb = rgb(color)
+    line.line.width = Pt(2)
+    ln = line.line._get_or_add_ln()
+    if dashed:
+        ln.append(ln.makeelement(qn("a:prstDash"), {"val": "dash"}))
+    ln.append(ln.makeelement(qn("a:tailEnd"), {"type": "triangle", "w": "med", "len": "med"}))
+    return line
+
+def primer_slide(prs, title, question, data_type, practice, section, number, total,
+                 example_headers=None, example_rows=None, example_text=None, example_caption="",
+                 notes="", source=""):
+    """Bioinformatics primer: question / data type / statistics in practice + an invented example."""
+    slide = new_slide(prs, title, section, number, total, source_caption(source))
+    rows = [("QUESTION", question, TEAL), ("DATA TYPE", data_type, CORAL), ("STATISTICS IN PRACTICE", practice, GOLD)]
+    for i, (label, body, accent) in enumerate(rows):
+        y = 1.80 + i * 1.62
+        shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.72, y, 6.35, 1.45, WHITE)
+        shape(slide, MSO_SHAPE.RECTANGLE, 0.72, y + 0.12, 0.065, 1.21, accent)
+        textbox(slide, label, 0.98, y + 0.18, 5.9, 0.22, 9, accent, True)
+        textbox(slide, body, 0.98, y + 0.48, 5.9, 0.90, 16, NAVY)
+    x, y, w, h = 7.30, 1.80, 5.32, 4.69
+    shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x, y, w, h, MINT)
+    textbox(slide, "INVENTED EXAMPLE · NOT REAL DATA", x + 0.25, y + 0.20, w - 0.5, 0.22, 9, TEAL, True)
+    bottom = y + 0.55
+    if example_rows:
+        tbl_h = 0.42 * (len(example_rows) + 1)
+        table = slide.shapes.add_table(len(example_rows) + 1, len(example_headers), Inches(x + 0.25), Inches(bottom),
+                                       Inches(w - 0.5), Inches(tbl_h)).table
+        for ri in range(len(example_rows) + 1):
+            for ci in range(len(example_headers)):
+                cell = table.cell(ri, ci)
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = rgb(NAVY if ri == 0 else WHITE)
+                cell.margin_left = cell.margin_right = Inches(0.08)
+                cell.text = example_headers[ci] if ri == 0 else str(example_rows[ri - 1][ci])
+                for para in cell.text_frame.paragraphs:
+                    para.font.name = FONT
+                    para.font.size = Pt(12)
+                    para.font.bold = ri == 0
+                    para.font.color.rgb = rgb(WHITE if ri == 0 else INK)
+        bottom += tbl_h + 0.25
+    if example_text:
+        textbox(slide, example_text, x + 0.25, bottom, w - 0.5, 1.9, 13, NAVY, font="Courier New")
+        bottom += 1.95
+    if example_caption:
+        textbox(slide, example_caption, x + 0.25, bottom, w - 0.5, y + h - bottom - 0.15, 13, TEAL, True)
+    add_notes(slide, notes, [SOURCES[k] for k in source.split(",") if k in SOURCES])
+    return slide
+
+def mr_slide(prs, title, points, section, number, total, notes="", source=""):
+    """Mendelian randomization causal diagram (redrawn) with plain-language conditions."""
+    slide = new_slide(prs, title, section, number, total, source_caption(source))
+    shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.72, 1.80, 6.35, 4.69, WHITE)
+    nodes = {
+        "G": (0.95, 3.55, "Gene variant (SNP)", TEAL),
+        "X": (3.05, 3.55, "Exposure: Lp(a) level", CORAL),
+        "Y": (5.15, 3.55, "Outcome: heart disease", NAVY),
+        "U": (4.10, 2.05, "Lifestyle, other confounders", GOLD),
+    }
+    bw, bh = 1.70, 0.95
+    for key, (nx, ny, label, color) in nodes.items():
+        shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, nx, ny, bw, bh, color)
+        textbox(slide, label, nx + 0.08, ny + 0.12, bw - 0.16, bh - 0.24, 13, WHITE, True,
+                align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    arrow(slide, 0.95 + bw, 3.55 + bh / 2, 3.05, 3.55 + bh / 2, TEAL)
+    arrow(slide, 3.05 + bw, 3.55 + bh / 2, 5.15, 3.55 + bh / 2, NAVY)
+    arrow(slide, 4.40, 2.05 + bh, 3.90, 3.55, GOLD)
+    arrow(slide, 5.55, 2.05 + bh, 6.00, 3.55, GOLD)
+    arrow(slide, 4.10, 2.30, 1.80, 3.55, MUTED, dashed=True)
+    textbox(slide, "✕", 2.65, 2.62, 0.4, 0.4, 22, CORAL, True, align=PP_ALIGN.CENTER)
+    textbox(slide, "Confounders cannot reach the gene: alleles are allocated at conception.",
+            0.98, 5.00, 5.85, 0.9, 14, MUTED, True)
+    textbox(slide, "IN PLAIN WORDS", 7.35, 1.85, 5.2, 0.25, 9, CORAL, True)
+    bullet_list(slide, points, x=7.35, y=2.25, w=5.25, size=15, gap=0.86)
+    add_notes(slide, notes, [SOURCES[k] for k in source.split(",") if k in SOURCES])
+    return slide
+
 def session2(figure):
     prs = make_prs()
-    total = 22
+    total = 28
     counter = iter(range(2, total + 1))
     n = lambda: next(counter)
     section_cover(prs, "Roles, clinical data\n& AI", "Who turns observations into evidence, from the first target to the first patient?",
@@ -623,14 +715,71 @@ def session2(figure):
     ], "Before the trial", n(), total,
        "Stages adapted from Angelini Pharma's 'What is preclinical research?' infographic, redrawn. Each milestone is a decision gate: the program stops unless the evidence supports the next, more expensive stage. Take a quick show of hands: which stage would you want to work in, and why? Each needs a different kind of statistics. Connect to Session 1: Dr. Lin's mouse result sits inside stage 1, and everything here still has to happen before the first patient. Then follow one real target, Lp(a), through the stages.",
        "angelini")
-    table_slide(prs, "Target identification · the data", ["Data", "Typical processing", "Question it helps answer"], [
+    flow_slide(prs, "Biology in one slide", [
+        ("DNA", "The instruction book; a gene is one instruction"),
+        ("RNA", "A working copy of one gene"),
+        ("Protein", "Built from the RNA; does the work in the cell"),
+    ], "Before the trial · bioinformatics primer", n(), total,
+       "This slide exists so the next five make sense to students with no biology background. Analogy: DNA is the book, a gene is one recipe, RNA is a photocopy taken to the kitchen, the protein is the dish. A SNP is a one-letter spelling difference; most do nothing, some change the recipe or how often it is photocopied. Same book in every cell, but the liver and the brain read different pages: this sets up RNA-seq and eQTL. For Lp(a): the LPA gene is read mainly in the liver, and people's LPA spelling largely determines their Lp(a) level.",
+       "nhgri_dogma,nhgri_snp",
+       tagline="EVERY CELL HAS THE SAME DNA; EACH TISSUE SWITCHES ON DIFFERENT GENES.",
+       summary=("SNP", "A one-letter difference in DNA between people: the unit of genetic variation"))
+    primer_slide(prs, "NGS · reading DNA and RNA",
+       "How do we read someone's DNA, or which RNA a tissue is making?",
+       "Millions of short \"reads\" (text such as ACGTTGCA…) matched to a reference genome.",
+       "Quality control first: is each letter trustworthy, and is a difference a real SNP or an error?",
+       "Before the trial · bioinformatics primer", n(), total,
+       example_text="Reference  C T A G A C T\nRead 1     C T A G G C\nRead 2         A G G C T\nRead 3     C T A G A C\nRead 4         A G G C T",
+       example_caption="Three of four reads show G where the reference has A → probably a real A/G SNP in this person, not a sequencing error.",
+       notes="Next-generation sequencing reads millions of short fragments in parallel and made sequencing cheap enough for large studies (NHGRI). The output is text that must be aligned and checked before anything else: the bioinformatician's first job, and every later analysis inherits its quality. The same machines produce data for genotyping (DNA) and RNA-seq (RNA). Large GWAS often use cheaper genotyping arrays; mention only if asked.",
+       source="nhgri_seq")
+    primer_slide(prs, "GWAS · which variants go with disease?",
+       "Which SNPs are more common in people with the disease, or with a higher biomarker?",
+       "A table of people × SNPs (0, 1, or 2 copies of a letter) plus the trait.",
+       "One regression per SNP, millions of times, with a very strict significance bar.",
+       "Before the trial · bioinformatics primer", n(), total,
+       example_headers=["Person", "SNP 1", "SNP 2", "…", "Lp(a) mg/dL"],
+       example_rows=[("P001", 0, 2, "…", 12), ("P002", 1, 0, "…", 85), ("P003", 2, 1, "…", 140)],
+       example_caption="Results are shared as summary statistics: one effect size and standard error per SNP.",
+       notes="A GWAS tests hundreds of thousands to millions of SNPs one at a time (NHGRI; Uffelmann et al., Nat Rev Methods Primers 2021). Statistically it is ordinary regression; the scale is what is special. Optional question: 1 million SNPs at p < 0.05 and none truly matter, how many hits? About 50,000, hence the genome-wide threshold of about 5e-8. A hit is an association, not a cause, and the nearest gene is not always responsible. Public summary statistics (e.g. GWAS Catalog) are what make MR possible.",
+       source="nhgri_gwas,uffelmann2021")
+    primer_slide(prs, "RNA-seq · which genes are switched on?",
+       "Which genes are more or less active in diseased tissue than in healthy tissue?",
+       "A count table: genes × samples, each cell the number of RNA reads from that gene.",
+       "Compare two groups for ~20,000 genes at once while controlling false discoveries.",
+       "Before the trial · bioinformatics primer", n(), total,
+       example_headers=["Gene", "Healthy 1", "Healthy 2", "Disease 1", "Disease 2"],
+       example_rows=[("Gene A", 520, 480, "1,950", "2,100"), ("Gene B", 30, 35, 28, 33)],
+       example_caption="Gene A looks switched on in disease; Gene B does not. Still association, not proof.",
+       notes="RNA-seq is NGS on RNA, so it measures activity rather than inherited spelling. The data-type considerations matter more than the test: values are counts, samples are sequenced to different depths and must be normalized, and batch effects arise from processing days. Thousands of genes are tested, so results use false-discovery-rate control (Conesa et al., Genome Biology 2016). GTEx shows where each gene is normally active.",
+       source="conesa2016,gtex")
+    primer_slide(prs, "eQTL · linking a SNP to a gene's activity",
+       "Does this SNP change how strongly a gene is switched on?",
+       "Genotype and RNA-seq from the same people and the same tissue.",
+       "Regress gene expression on genotype (0, 1, 2 copies).",
+       "Before the trial · bioinformatics primer", n(), total,
+       example_headers=["Genotype", "People", "Gene X reads (mean)"],
+       example_rows=[("AA", 40, 210), ("AG", 45, 480), ("GG", 15, 760)],
+       example_caption="More G copies, more Gene X activity → the SNP is an eQTL for Gene X. A GWAS hit that is also an eQTL points to which gene to target.",
+       notes="An eQTL joins genotype (GWAS-style data) and expression (RNA-seq). Its practical value: it answers which gene a GWAS hit acts through. If a disease-associated SNP is also an eQTL for a nearby gene in a relevant tissue, that gene becomes a stronger target candidate. GTEx mapped eQTLs across dozens of tissues (GTEx Consortium, Science 2020); effects differ by tissue, so tissue choice is a data consideration. The same idea applies to proteins (pQTL). Keep it to the picture.",
+       source="gtex2020")
+    mr_slide(prs, "Mendelian randomization · from association to cause", [
+        "Genes are allocated at conception, like a natural randomized trial.",
+        "The variant must change the exposure.",
+        "It must affect the outcome only through the exposure.",
+        "It must not be linked to the confounders.",
+        "Uses published GWAS results for exposure and outcome: no new patients needed.",
+    ], "Before the trial · bioinformatics primer", n(), total,
+       "MR is instrumental-variable analysis with genetic variants as instruments (Boehm and Zhou, CSBJ 2022; diagram redrawn, the review is CC BY-NC-ND). Keep it conceptual. If asked: with one SNP the estimate is the SNP-outcome effect divided by the SNP-exposure effect (Wald ratio); with many SNPs, ratios are combined by inverse-variance weighting (IVW). The 'only through the exposure' and 'no link to confounders' conditions cannot be tested directly; the main threat is pleiotropy, so analysts run sensitivity methods such as MR-Egger and weighted median. Most MR is two-sample, using different published GWAS. Variants inside the drug target's gene, as with LPA, make this drug-target MR. Next: a recap of data types, then the Lp(a) result.",
+       "boehm2022")
+    table_slide(prs, "Recap · target-identification data", ["Data", "Typical processing", "Question it helps answer"], [
         ("Human genetics (GWAS, biobanks)", "QC, association testing, fine-mapping, Mendelian randomization", "Does variation in this gene change disease risk?"),
         ("Expression atlases, RNA-seq", "Normalization, differential expression, tissue specificity", "Where and when is the gene expressed?"),
         ("Proteomics, metabolomics", "Batch correction, differential abundance, pathway/network analysis", "Is the protein or pathway altered in disease?"),
         ("CRISPR / RNAi screens", "Hit calling, false-discovery control", "What happens when the gene is switched off?"),
         ("Literature, patents, pipelines", "Text mining, curated databases", "Is the target new, and who else works on it?"),
     ], "Before the trial · stage 1", n(), total,
-       "The bioinformatician's main territory. Name public resources: GWAS Catalog (genetic associations), GTEx (normal-tissue expression), Open Targets Platform (integrated target-disease evidence). Core statistical problems students already know: multiple testing across ~20,000 genes, batch effects, confounding, association versus cause. Why it is worth it: mechanisms with human genetic support had about 2.6 times the probability of clinical success (Minikel et al., Nature 2024), building on an earlier estimate of about 2x (Nelson et al., 2015). Retrospective and observational, not a guarantee for one target.",
+       "Recap of the primer: each row is one of the data types just introduced, plus literature. The bioinformatician's main territory. Name public resources: GWAS Catalog (genetic associations), GTEx (normal-tissue expression), Open Targets Platform (integrated target-disease evidence). Core statistical problems students already know: multiple testing across ~20,000 genes, batch effects, confounding, association versus cause. Why it is worth it: mechanisms with human genetic support had about 2.6 times the probability of clinical success (Minikel et al., Nature 2024), building on an earlier estimate of about 2x (Nelson et al., 2015). Retrospective and observational, not a guarantee for one target.",
        "gwascat,gtex,opentargets,minikel2024", widths=[3.3, 4.4, 4.13])
     flow_slide(prs, "Validating a real target · Lp(a)", [
         ("Observation", "High Lp(a), more heart attacks: cause or correlation?"),
@@ -638,7 +787,7 @@ def session2(figure):
         ("Mendelian randomization", "Genes allocated at conception: a natural trial"),
         ("Design input", "How much lowering would matter?"),
     ], "Before the trial · stage 1", n(), total,
-       "The statistician's moment in discovery. Observational studies could not exclude confounding. LPA variants associated with higher Lp(a) were also associated with coronary disease (Clarke et al., NEJM 2009; Kamstrup et al., JAMA 2009). Alleles are allocated at conception, so they are less exposed to lifestyle confounding and reverse causation; key assumption: the variant affects disease only through Lp(a). Burgess et al. (JAMA Cardiology 2018): 10 mg/dL lower genetically predicted Lp(a) was associated with 5.8% lower CHD risk; reductions of about 100 mg/dL may be needed to match lowering LDL-C by 1 mmol/L. That is a trial-design input and one reason potent approaches such as siRNA attracted interest. SLN360 measured exactly this biomarker. Do not claim knowledge of Silence Therapeutics' internal target selection.",
+       "The worked example of drug-target MR, and the statistician's moment in discovery. Observational studies could not exclude confounding. LPA variants associated with higher Lp(a) were also associated with coronary disease (Clarke et al., NEJM 2009; Kamstrup et al., JAMA 2009). Alleles are allocated at conception, so they are less exposed to lifestyle confounding and reverse causation; key assumption: the variant affects disease only through Lp(a). Burgess et al. (JAMA Cardiology 2018): 10 mg/dL lower genetically predicted Lp(a) was associated with 5.8% lower CHD risk; reductions of about 100 mg/dL may be needed to match lowering LDL-C by 1 mmol/L. That is a trial-design input and one reason potent approaches such as siRNA attracted interest. SLN360 measured exactly this biomarker. Do not claim knowledge of Silence Therapeutics' internal target selection.",
        "clarke2009,burgess2018",
        tagline="A VALIDATED TARGET IS A CAUSAL CLAIM: GENETICS GAVE IT A NATURAL RANDOMIZED COMPARISON.",
        summary=("−5.8%", "CHD risk per 10 mg/dL lower genetically predicted Lp(a) · ~100 mg/dL lowering may be needed"))

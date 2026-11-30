@@ -88,6 +88,7 @@ Discuss overlap rather than defining professions by software. Introduce Data Gov
 Taught after the roles, following the stages in Angelini Pharma's preclinical-research overview and the real Lp(a) target behind SLN360.
 
 - **Early-stage roles:** Bioinformatician, Data Scientist (in discovery often titled AI/ML scientist or computational chemist), and Nonclinical Statistician, and how they hand off to the clinical roles.
+- **Bioinformatics primer, for students with no biology background:** DNA → RNA → protein and SNPs, then NGS, GWAS, RNA-seq, eQTL, and Mendelian randomization. Each is presented as a question, a data type, and one familiar statistical method used in practice, without formulas.
 - **Target identification and validation:** genetic, omics, screening, and literature data and their processing; Lp(a) as a case of genetic evidence and Mendelian randomization turning an association into a validated target.
 - **Hit identification to lead optimization:** virtual screening, QSAR/ML, structure prediction, generative design, and ADMET prediction, with the design–make–test–learn loop and the experimental validation that keeps AI honest. Contrast small molecules with siRNA design.
 - **Preclinical development:** GLP toxicity, safety pharmacology, DMPK, and CMC from the nonclinical statistician's perspective, ending at the IND/CTA gate and first-in-human (optional Phase 0, usually Phase I).

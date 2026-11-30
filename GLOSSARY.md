@@ -13,6 +13,15 @@ Stage names follow Angelini Pharma's preclinical-research overview (see [referen
 - **Phase 0**: an optional exploratory human study with very small, non-therapeutic doses, run under a reduced preclinical package. Most programs, including SLN360, start at Phase I. Not part of the course's Phase I–IV table.
 - **Design–make–test–learn (DMTL) loop**: the iterative cycle in lead optimization: models propose molecules, chemists make them, assays test them, and results update the models.
 
+## Bioinformatics primer (Session 2)
+
+- **SNP (single-nucleotide polymorphism)**: a one-letter difference in DNA between people. Used as the unit of genetic variation in GWAS, eQTL, and MR.
+- **NGS (next-generation sequencing)**: technology that reads millions of short DNA or RNA fragments ("reads") in parallel. Produces the raw data for genotyping and RNA-seq.
+- **GWAS (genome-wide association study)**: tests many SNPs one at a time for association with a trait. Results are shared as **summary statistics** (effect size and standard error per SNP). A GWAS hit is an association, not a cause.
+- **RNA-seq**: NGS applied to RNA; measures how strongly each gene is switched on, as a count table (genes × samples).
+- **eQTL (expression quantitative trait locus)**: a SNP associated with how strongly a gene is expressed, usually in a particular tissue. Links a GWAS hit to a likely gene.
+- **Mendelian randomization (MR)**: instrumental-variable analysis using genetic variants as instruments to test whether an exposure causes an outcome. **Drug-target MR** uses variants in the gene a drug would target (e.g. *LPA*).
+
 ## Roles
 
 See [roles.md](docs/teaching/roles.md) for responsibilities and outputs.

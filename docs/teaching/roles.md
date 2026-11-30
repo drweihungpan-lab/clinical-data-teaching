@@ -15,7 +15,7 @@ Biostatisticians work on trial design and planned inference; data scientists oft
 
 ## Early-stage roles: discovery to first-in-human
 
-These roles do most of their work before the first participant is dosed (see [Session 2, slides 8–13](session-2.md#slide-8--before-the-trial-the-stage-map)). Titles vary more than in clinical development; recognize the task, not the title.
+These roles do most of their work before the first participant is dosed (see [Session 2, slides 8–19](session-2.md#slide-8--before-the-trial-the-stage-map)). Titles vary more than in clinical development; recognize the task, not the title.
 
 | Role | Main question | Typical outputs | Main collaborators |
 | --- | --- | --- | --- |
