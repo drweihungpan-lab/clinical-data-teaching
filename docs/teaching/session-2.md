@@ -73,7 +73,7 @@ The stages are adapted from Angelini Pharma's [What is preclinical research?](ht
 
 **Instructor notes**
 
-This slide exists so that the next five make sense to students with no biology background. Use the "instruction book" analogy: DNA is the book, a gene is one recipe, RNA is a photocopy of the recipe taken to the kitchen, and the protein is the dish. A SNP is a one-letter spelling difference in the book. Most SNPs do nothing; some change the recipe or how often it gets photocopied. The last bullet sets up RNA-seq and eQTL: the liver and the brain carry the same book but read different pages. For Lp(a): the *LPA* gene is read mainly in the liver, and people's *LPA* spelling largely determines their Lp(a) level. Plain-language references: [NHGRI central dogma](https://www.genome.gov/genetics-glossary/Central-Dogma), [NHGRI SNPs](https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs).
+This slide exists so that the biology slides that follow make sense to students with no biology background. Use the "instruction book" analogy: DNA is the book, a gene is one recipe, RNA is a photocopy of the recipe taken to the kitchen, and the protein is the dish. A SNP is a one-letter spelling difference in the book. Most SNPs do nothing; some change the recipe or how often it gets photocopied. The last bullet sets up RNA-seq and eQTL: the liver and the brain carry the same book but read different pages. For Lp(a): the *LPA* gene is read mainly in the liver, and people's *LPA* spelling largely determines their Lp(a) level. Plain-language references: [NHGRI central dogma](https://www.genome.gov/genetics-glossary/Central-Dogma), [NHGRI SNPs](https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs).
 
 ## Slide 5 — Lp(a): the particle
 
@@ -89,20 +89,7 @@ This slide exists so that the next five make sense to students with no biology b
 
 Build on "Biology in one slide": apo(a) is the protein made from the *LPA* gene, and it is made exclusively in liver cells (hepatocytes). Lp(a) carries oxidized phospholipids and has pro-inflammatory and pro-atherosclerotic properties. Lifestyle interventions have minimal impact; one diet pattern shifts levels by only about 10–15%. Its resemblance to plasminogen once suggested a role in blood clots, but the 2022 consensus found human data do not support a meaningful link to venous thrombosis, so do not teach that. The statistical hook: a biomarker mostly fixed at birth is ideal for genetic study, because genes act like a natural randomization. All facts on this slide come from the [European Atherosclerosis Society consensus statement (Kronenberg et al., Eur Heart J, 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/).
 
-## Slide 6 — The LPA gene: why levels differ so much
-
-**Slide text**
-
-- The *LPA* gene contains a repeated segment, **kringle IV type 2 (KIV-2)**; the number of copies differs between people.
-- Fewer repeats → a smaller apo(a) protein → more Lp(a) in the blood.
-- Larger apo(a) proteins are more often broken down inside the liver cell before release.
-- Repeat number explains roughly 30–70% of the variation, depending on ancestry; other variants explain more.
-
-**Instructor notes**
-
-This is the biology behind the statistics: a "size" difference in the gene plus single-letter SNPs determine most of a person's level. Even among people with the same apo(a) size, levels can differ up to 200-fold between unrelated individuals, so other regulatory variants must also matter. Two data points for the room: here the *number of copies* of a DNA segment matters, not just single letters; and the gene behaves differently across ancestries, which affects how well results from one population transfer to another. Source: [Kronenberg et al., 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/).
-
-## Slide 7 — NGS: reading DNA and RNA
+## Slide 6 — NGS: reading DNA and RNA
 
 **Slide text**
 
@@ -117,7 +104,7 @@ This is the biology behind the statistics: a "size" difference in the gene plus 
 
 Next-generation sequencing (NGS) reads millions of short DNA or RNA fragments in parallel and has made sequencing cheap enough for large studies ([NHGRI DNA sequencing fact sheet](https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet)). The output is not a tidy table: it is text that must be aligned and checked before anything else. This is the bioinformatician's first job, and the message for statisticians is that every later analysis inherits the quality of this step. The same machines produce the data for genotyping (DNA) and RNA-seq (RNA). Large GWAS often use cheaper genotyping arrays instead of full sequencing; mention only if asked.
 
-## Slide 8 — GWAS: which variants go with disease?
+## Slide 7 — GWAS: which variants go with disease?
 
 **Slide text**
 
@@ -138,7 +125,7 @@ Next-generation sequencing (NGS) reads millions of short DNA or RNA fragments in
 
 A genome-wide association study (GWAS) tests hundreds of thousands to millions of SNPs, one at a time, for association with a trait ([NHGRI GWAS fact sheet](https://www.genome.gov/about-genomics/fact-sheets/Genome-Wide-Association-Studies-Fact-Sheet); [Uffelmann et al., Nature Reviews Methods Primers, 2021](https://www.nature.com/articles/s43586-021-00056-9)). Statistically it is ordinary regression; what is special is the scale. Optional question: "If we test 1 million SNPs at p < 0.05 and none truly matter, how many hits do we expect?" About 50,000, which is why GWAS uses a genome-wide threshold of about 5 × 10⁻⁸. Two real-world points: a GWAS hit is an association, not a cause, and the nearest gene is not always the gene responsible. Results are shared publicly as summary statistics (effect size and standard error per SNP), for example in the [GWAS Catalog](https://www.ebi.ac.uk/gwas/); that sharing is what makes the MR slide possible.
 
-## Slide 9 — RNA-seq: which genes are switched on?
+## Slide 8 — RNA-seq: which genes are switched on?
 
 **Slide text**
 
@@ -158,7 +145,7 @@ A genome-wide association study (GWAS) tests hundreds of thousands to millions o
 
 RNA-seq uses NGS on RNA instead of DNA, so it measures activity rather than inherited spelling. Data-type considerations matter more than the test itself: values are counts, samples are sequenced to different depths and must be normalized, and samples processed on different days can differ for technical reasons (batch effects). Because thousands of genes are tested, results are reported with false-discovery-rate control rather than raw p-values ([Conesa et al., Genome Biology, 2016](https://doi.org/10.1186/s13059-016-0881-8)). For target identification, a gene switched on in diseased tissue is a candidate, but again association, not proof. Public atlases such as [GTEx](https://gtexportal.org/home/) show where each gene is normally active.
 
-## Slide 10 — Gene regulation: from SNP to expression
+## Slide 9 — Gene regulation: from SNP to expression
 
 **Slide text**
 
@@ -171,7 +158,7 @@ RNA-seq uses NGS on RNA instead of DNA, so it measures activity rather than inhe
 
 This slide explains why the next one (eQTL) is needed. Students often assume a disease variant breaks a protein; usually it does not. Most GWAS hits sit in non-coding DNA, often in regulatory regions ([Maurano et al., Science, 2012](https://doi.org/10.1126/science.1222794)), where they plausibly change *how much* of a gene is made, and in which tissue, rather than *what* is made. Analogy: the SNP does not change the song, it turns the volume knob, perhaps in only one room of the house. A promoter is the region where reading of a gene starts ([NHGRI](https://www.genome.gov/genetics-glossary/Promoter)). Consequence for data work: linking a non-coding GWAS hit to a gene needs expression data from the right tissue, which is what an eQTL study provides.
 
-## Slide 11 — eQTL: linking a SNP to a gene's activity
+## Slide 10 — eQTL: linking a SNP to a gene's activity
 
 **Slide text**
 
@@ -186,7 +173,7 @@ This slide explains why the next one (eQTL) is needed. Students often assume a d
 
 An eQTL joins the two previous slides: genotype (from GWAS-style data) and expression (from RNA-seq). Its practical value is that it answers the question a GWAS cannot: which gene is the hit acting through? If a disease-associated SNP is also an eQTL for a nearby gene in a relevant tissue, that gene becomes a much stronger target candidate. The GTEx Consortium mapped eQTLs across dozens of human tissues ([GTEx Consortium, Science, 2020](https://doi.org/10.1126/science.aaz1776)); effects can differ by tissue, which is why tissue choice is a data consideration. Similar ideas apply to proteins (pQTL). Keep it to the picture: three genotype groups, three expression levels.
 
-## Slide 12 — Mendelian randomization: from association to cause
+## Slide 11 — Mendelian randomization: from association to cause
 
 **Slide text**
 
@@ -206,7 +193,7 @@ flowchart LR
 
 Mendelian randomization (MR) is instrumental-variable analysis with genetic variants as instruments; students who know IV from econometrics will recognize it. The main reference is [Boehm and Zhou, Comput Struct Biotechnol J, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9123217/), a review of MR methods; our diagram is redrawn, not copied from it. Keep the slide conceptual. If students ask for more: with one SNP, the causal estimate is the ratio of the SNP–outcome effect to the SNP–exposure effect (the Wald ratio); with many SNPs, these ratios are combined by inverse-variance weighting (IVW). The second and third conditions cannot be tested directly; the main threat is pleiotropy (the variant affects the outcome through another route), so analysts run sensitivity methods such as MR-Egger and the weighted median, which stay valid under different kinds of violation. Most MR today is "two-sample": exposure and outcome effects come from different published GWAS, which is why sharing summary statistics matters. When the variants sit inside the gene that a drug would target, as with *LPA*, this is called drug-target MR. The next two slides summarize the data types and then show the Lp(a) result.
 
-## Slide 13 — Target identification: the data
+## Slide 12 — Target identification: the data
 
 **Slide text**
 
@@ -222,7 +209,7 @@ Mendelian randomization (MR) is instrumental-variable analysis with genetic vari
 
 Use this as the recap of the primer: each row is one of the data types just introduced, plus literature. This is the bioinformatician's main territory. Name public resources rather than tools: the [GWAS Catalog](https://www.ebi.ac.uk/gwas/) for published genetic associations, [GTEx](https://gtexportal.org/home/) for normal-tissue expression, and the [Open Targets Platform](https://platform.opentargets.org/), which integrates genetics, expression, literature, and drug evidence into target–disease scores. Statistics students already know the core problems: multiple testing across 20,000 genes, batch effects, confounding, and the difference between association and cause. Why the investment is worth it: drug mechanisms with human genetic support had about 2.6 times the probability of clinical success of those without it ([Minikel et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07316-0)), building on an earlier estimate of roughly double ([Nelson et al., Nature Genetics, 2015](https://www.nature.com/articles/ng.3314)). This is a retrospective, observational estimate across programs, not a guarantee for any one target.
 
-## Slide 14 — Validating a real target: Lp(a)
+## Slide 13 — Validating a real target: Lp(a)
 
 **Slide text**
 
@@ -236,7 +223,7 @@ Use this as the recap of the primer: each row is one of the data types just intr
 
 This is the statistician's moment in discovery. Observational studies linked Lp(a) to cardiovascular disease, but confounding could not be excluded. Genetic studies showed that *LPA* variants associated with higher Lp(a) were also associated with coronary disease ([Clarke et al., NEJM, 2009](https://doi.org/10.1056/NEJMoa0902604); [Kamstrup et al., JAMA, 2009](https://doi.org/10.1001/jama.2009.801)). Because alleles are allocated at conception, they are less exposed to lifestyle confounding and reverse causation; that is the logic of Mendelian randomization, with its own assumptions (the variant must affect disease only through Lp(a)). [Burgess et al., JAMA Cardiology, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6481553/) estimated the 5.8% figure and concluded that reductions of approximately 100 mg/dL might be needed to match the benefit of lowering LDL-C by 1 mmol/L. That last sentence is a trial-design input: it tells developers that modest lowering is unlikely to be enough, which is one reason potent approaches such as siRNA attracted interest. SLN360, the course's Phase 1 example, measured exactly this biomarker. Do not claim knowledge of Silence Therapeutics' internal target-selection process; the genetic evidence is public, the company's decision-making is not.
 
-## Slide 15 — What is a drug target, biologically?
+## Slide 14 — What is a drug target, biologically?
 
 **Slide text**
 
@@ -253,39 +240,47 @@ This is the statistician's moment in discovery. Observational studies linked Lp(
 
 Approved drugs act on a surprisingly small set of human proteins, about 667 in one comprehensive map, and about 70% of small-molecule drugs act through a few protein families: receptors (GPCRs), ion channels, kinases, and nuclear receptors ([Santos et al., Nature Reviews Drug Discovery, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6314433/)). Lp(a) does not fit these classic shapes: it is a large particle in the blood. Two strategies followed: reduce how much apo(a) the liver makes (RNA medicines such as SLN360), or stop the particle assembling. The oral small molecule muvalaplin blocks the first contact between apo(a) and apoB-100 and lowered Lp(a) in an early randomized trial ([Nicholls et al., JAMA, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10463176/)). The lesson: "hard to drug" describes chemistry at a point in time, not a law of biology.
 
-## Slide 16 — Hit, lead, candidate: why a lead must be optimized
+## Slide 15 — What is a lead, and why optimize it?
 
 **Slide text**
 
-| Term | What it is | Typical state |
+- A **lead** is a molecule, or a family of similar molecules (a chemical series), that acts on the target and is judged worth the investment of improving it.
+- A lead is a **starting point, not a medicine**: it works on the target, but not yet well enough, safely enough, or for long enough to give to people.
+- What earns the name "lead":
+  - Its activity is confirmed in more than one assay.
+  - Small changes to its structure change its activity in a predictable way, so chemists can improve it.
+  - It has no fatal flaw that cannot be fixed.
+
+| Stage | Name | One-line meaning |
 | --- | --- | --- |
-| **Hit** | A molecule that showed activity against the target in a screen, confirmed on retesting | Weak, often with poor properties |
-| **Lead** | A hit, or a chemical series, judged worth investing in | Active and improvable, but not yet a medicine |
-| **Candidate** | The optimized lead chosen for preclinical development | Meets the target product profile on every property at once |
+| Before | Hit | Showed activity in a screen; may be weak or misleading |
+| **Now** | **Lead** | **Real, improvable, worth investing in** |
+| After | Candidate | The optimized lead chosen for preclinical development |
 
-- Binding the target is not enough: a medicine must also reach the right tissue, stay long enough, avoid other proteins, be safe, and be manufacturable.
-- **Lead optimization** is repeated rounds of changing the molecule to fix the weak properties without losing the strong ones.
+- **Lead optimization** means repeated rounds of changing the lead to fix its weak properties without losing its strong ones.
 
-*Invented example:*
+*Invented example of one lead being optimized:*
 
-| Property | Hit | Lead | Candidate |
-| --- | --- | --- | --- |
-| Potency (IC50; lower is stronger) | 5 µM | 200 nM | 5 nM |
-| Selectivity over a related protein | 3× | 30× | > 1,000× |
-| Half-life in rat | 15 min | 1 h | 6 h |
-| hERG signal (heart-rhythm risk) | Strong | Moderate | None at relevant exposure |
+| Property | Lead | After optimization (candidate) |
+| --- | --- | --- |
+| Potency (IC50; lower is stronger) | 200 nM | 5 nM |
+| Selectivity over a related protein | 30× | > 1,000× |
+| Half-life in rat | 1 h | 6 h |
+| hERG signal (heart-rhythm risk) | Moderate | None at relevant exposure |
 
 **Instructor notes**
 
-Students hear "lead" on the stage map and in the next slide's title, so define the words before the methods. The definitions follow [Hughes et al., Principles of early drug discovery, Br J Pharmacol, 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3058157/): screening finds hits; hit-to-lead work narrows them to a few promising chemical series (leads); lead optimization then improves those leads until one meets the profile needed to enter preclinical development. Exact thresholds differ by company, target, and disease; the numbers in the table are invented to show the direction of travel, not standards.
+Students hear "lead" on the stage map and in the next slide's title, so define the word before the methods. Start with the plain definition: a lead is the best starting point the team has found, the molecule or series it decides to spend months of chemistry on. The word is about a decision, not a fixed threshold. The definitions follow [Hughes et al., Principles of early drug discovery, Br J Pharmacol, 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3058157/): screening finds hits; hit-to-lead work narrows them to a few promising chemical series (leads); lead optimization improves those leads until one meets the profile needed to enter preclinical development. Exact criteria differ by company, target, and disease. The numbers in the table are invented to show the direction of travel, not standards.
 
-Why optimization is needed: a screen asks one question ("does it bind?"), but a medicine must pass many. A typical hit is too weak, so the dose would be too large; it may hit related proteins and cause side effects; it may be broken down by the liver in minutes or never absorbed; and it may block the hERG potassium channel, a known cause of dangerous heart rhythms. Early fixing is cheap: every property that is not fixed now becomes a reason to stop later, in animals or in patients, which links back to Session 1's failure reasons (lack of efficacy and toxicity).
+Why a hit is not yet a lead: many screening hits are false positives, or they are active but chemically impossible to improve. The three criteria on the slide each answer a statistics-style question. Is the activity real (reproduced in an independent assay)? Is there a usable relationship between structure and activity (a "structure–activity relationship", or SAR)? And is there a known reason it would fail anyway?
+
+Why optimize the lead: a screen asks one question ("does it bind?"), but a medicine must pass many. A typical lead is still too weak, so the dose would be too large; it may act on related proteins and cause side effects; it may be broken down by the liver too quickly or never absorbed; and it may block the hERG potassium channel, a known cause of dangerous heart rhythms. Fixing problems is cheap at this stage. Every property that is not fixed now becomes a reason to stop later, in animals or in patients, which links back to Session 1's failure reasons (lack of efficacy and toxicity).
 
 The statistical point: properties trade off. A change that makes a molecule bind more strongly often makes it more fat-loving (lipophilic), which can worsen solubility, metabolism, and toxicity. So lead optimization is a multi-objective problem, not "maximize potency", which is why the data scientist's prediction models on the next slide predict several properties together. Ask the room: "If you could only improve one row of the table, which would you choose, and what might you lose?"
 
-For the Lp(a) story, the same idea applies to a different modality. For an siRNA, the "hit" is an RNA sequence that silences *LPA* in cells; optimization then adjusts the sequence and its chemical modifications so it is stable in the body, reaches the liver, and does not silence other genes. Keep this general; SLN360's own optimization history is not public.
+For the Lp(a) story, the same idea applies to a different modality. For an siRNA, the lead is an RNA sequence that silences the target gene in cells. Optimization then adjusts the sequence and its chemical modifications so that it is stable in the body, reaches the liver, and does not silence other genes. Keep this general; SLN360's own optimization history is not public.
 
-## Slide 17 — Designing the molecule: from hit to lead
+## Slide 16 — Designing the molecule: from hit to lead
 
 **Slide text**
 
@@ -299,7 +294,7 @@ For the Lp(a) story, the same idea applies to a different modality. For an siRNA
 
 This is where the data scientist, often titled computational chemist, contributes most. Each cycle of lead optimization (previous slide) changes a molecule to improve potency, selectivity, and drug-like properties at the same time, which is a multi-objective prediction problem. Structure prediction became far more accessible with AlphaFold; AlphaFold 3 extended it to complexes with ligands and nucleic acids ([Abramson et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07487-w)). Emphasize that the right methods depend on the modality: the list above is mostly about small molecules. For an siRNA, the "molecule" is a short RNA sequence, so lead optimization looks like bioinformatics: picking sequences that silence the target and checking that partial "seed" matches do not silence other genes, a known source of off-target effects ([Jackson et al., Nature Biotechnology, 2003](https://www.nature.com/articles/nbt831)). Do not describe how SLN360 itself was designed; that is not public.
 
-## Slide 18 — From in silico to in vivo: testing predictions in the lab
+## Slide 17 — From in silico to in vivo: testing predictions in the lab
 
 **Slide text**
 
@@ -318,7 +313,7 @@ This is where the data scientist, often titled computational chemist, contribute
 
 The framing is adapted from a Sygnature Discovery [article on moving from in silico to in vivo](https://www.sygnaturediscovery.com/blog/from-in-silico-to-in-vivo-keeping-ai-honest-in-drug-development/), a contract research organization's view of the design–make–test–learn (DMTL) cycle. Its warnings are statistical problems the students already know. Selective publication of active compounds is selection bias; lab-to-lab variability is a batch effect; over-represented chemical series make the training data non-representative, so models generalize poorly to new chemistry; and models that fit spurious patterns are overfitted. Assay interference compounds that look active in many screens are a classic false-positive source ([Baell and Holloway, J Med Chem, 2010](https://doi.org/10.1021/jm901137j)), which is why a hit must be reproduced in an independent, orthogonal assay. Ask: "What is the test set for a model that proposes new molecules?" The honest answer is the next round of lab experiments.
 
-## Slide 19 — Preclinical development: the nonclinical statistician
+## Slide 18 — Preclinical development: the nonclinical statistician
 
 **Slide text**
 
@@ -335,7 +330,7 @@ The framing is adapted from a Sygnature Discovery [article on moving from in sil
 
 Session 1 covered this stage from the business side (CROs, CDMOs, CMC). Here we look at its data. For a typical small molecule, repeated-dose toxicity studies in two species support early clinical trials, and safety pharmacology checks vital functions ([ICH M3(R2)](https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf), [ICH S7A](https://database.ich.org/sites/default/files/S7A_Guideline.pdf)). These studies follow Good Laboratory Practice: prespecified protocols, traceable raw data, and quality assurance, much like GCP later. One classical route to the first human dose converts the animal NOAEL to a human-equivalent dose and divides by a safety factor ([FDA starting-dose guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers)). Ask a statistics question: is a NOAEL a good estimate, given that it depends on which doses were chosen and how many animals were in each group? Oligonucleotides such as siRNA have class-specific nonclinical safety considerations ([FDA draft guidance, 2024](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-safety-assessment-oligonucleotide-based-therapeutics)). Phase 0 is an optional exploratory study: very small, non-therapeutic doses in a few people to check human pharmacokinetics or target binding early, with a reduced preclinical package ([FDA Exploratory IND Studies](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies)). Most programs, SLN360 included, go straight to Phase I. Close the section with the handoff: from here, the clinical roles from the start of the session take over.
 
-## Slide 20 — Biostatistician
+## Slide 19 — Biostatistician
 
 **Slide text**
 
@@ -347,7 +342,7 @@ Session 1 covered this stage from the business side (CROs, CDMOs, CMC). Here we 
 
 After the break we reach the trial itself, and the four clinical roles take over. Explain why endpoint timing, population, comparator, and missing-data considerations should enter before data collection. Point back to the public study's clinical question. Describe a statistician's contribution without claiming knowledge of specific SLN360 job assignments. The point is translating a medical question into evidence, not teaching the sample-size formula.
 
-## Slide 21 — Data scientist
+## Slide 20 — Data scientist
 
 **Slide text**
 
@@ -359,7 +354,7 @@ After the break we reach the trial itself, and the four clinical roles take over
 
 Use a hospital dataset to ask whether enough potentially eligible patients exist for a proposed trial. A coding-based count is only a first estimate: eligibility details, geography, consent, and competing studies influence recruitability. A model predicting risk does not by itself estimate a treatment effect. RWD can inform design without automatically replacing a randomized comparison.
 
-## Slide 22 — Statistical programmer
+## Slide 21 — Statistical programmer
 
 **Slide text**
 
@@ -371,7 +366,7 @@ Use a hospital dataset to ask whether enough potentially eligible patients exist
 
 Explain traceability: another person should be able to understand where an output came from and reproduce it. This is domain-aware work, not simply pressing “run.” Distinguish programmed output checks from QA's broader process responsibilities. Do not teach derivation code.
 
-## Slide 23 — Data manager
+## Slide 22 — Data manager
 
 **Slide text**
 
@@ -383,7 +378,7 @@ Explain traceability: another person should be able to understand where an outpu
 
 Give examples: a date before enrollment, incompatible units, or a missing scheduled lab. A database can be syntactically tidy while clinically questionable. The data manager coordinates resolution with the people who generated the observations; unresolvable missing values remain missing.
 
-## Slide 24 — Handoffs and supporting roles
+## Slide 23 — Handoffs and supporting roles
 
 **Slide text**
 
@@ -395,7 +390,7 @@ Give examples: a date before enrollment, incompatible units, or a missing schedu
 
 Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) in two or three minutes. Ask one question: “Who investigates the source, and who assesses the analysis impact?” Give the answer immediately after a few responses. Keep this a demonstration rather than a lengthy exercise or audit scenario.
 
-## Slide 25 — Four forms of the same evidence journey
+## Slide 24 — Four forms of the same evidence journey
 
 **Slide text**
 
@@ -410,7 +405,7 @@ Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instruc
 
 Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or three rows only: DM for participants, AE for events, VS for vital signs, LB for lab results. Follow the participant identifier across domains. Then show the small analysis layer and one TFL without teaching column derivations. CDISC describes SDTM and ADaM as different standards with different purposes. Our educational CSVs are simplified examples, not certified standard datasets. [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm), [CDISC ADaM](https://www.cdisc.org/standards/foundational/adam)
 
-## Slide 26 — Read a table, a figure, and a listing
+## Slide 25 — Read a table, a figure, and a listing
 
 **Slide text**
 
@@ -422,7 +417,7 @@ Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or 
 
 Use the [TFL collection](../../tfl/README.md). Ask students to find the denominator in the safety table and the number observed at each figure visit. Explain why counting event records is different from counting participants with events. A listing is not a replacement for a summary. Label the invented study clearly before opening its outputs; do not call the invented arms SLN360 doses.
 
-## Slide 27 — RWD informs trial feasibility
+## Slide 26 — RWD informs trial feasibility
 
 **Slide text**
 
