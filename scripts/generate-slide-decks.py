@@ -52,6 +52,21 @@ SOURCES = {
     "williams2015": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127242",
     "sun2022": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293739/",
     "ich_e6": "https://admin.ich.org/sites/default/files/inline-files/ICH_E6%28R3%29_Step%204_Presentation_2025_0123.pdf",
+    "angelini": "https://www.angelinipharma.com/media/snoplmrm/what-is-preclinical-research.pdf",
+    "gwascat": "https://www.ebi.ac.uk/gwas/",
+    "gtex": "https://gtexportal.org/home/",
+    "opentargets": "https://platform.opentargets.org/",
+    "minikel2024": "https://www.nature.com/articles/s41586-024-07316-0",
+    "clarke2009": "https://doi.org/10.1056/NEJMoa0902604",
+    "burgess2018": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6481553/",
+    "alphafold3": "https://www.nature.com/articles/s41586-024-07487-w",
+    "jackson2003": "https://www.nature.com/articles/nbt831",
+    "sygnature": "https://www.sygnaturediscovery.com/blog/from-in-silico-to-in-vivo-keeping-ai-honest-in-drug-development/",
+    "baell2010": "https://doi.org/10.1021/jm901137j",
+    "ich_s7a": "https://database.ich.org/sites/default/files/S7A_Guideline.pdf",
+    "fda_mrsd": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers",
+    "fda_oligo": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-safety-assessment-oligonucleotide-based-therapeutics",
+    "fda_phase0": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies",
 }
 SOURCE_LABELS = {
     "fda_phases": "FDA · drug development", "fda_gcp": "FDA · Good Clinical Practice",
@@ -66,6 +81,13 @@ SOURCE_LABELS = {
     "fda_preclinical": "FDA · preclinical research", "ich_m3": "ICH M3(R2)",
     "ind": "21 CFR 312.40", "eu_ctr": "EU Clinical Trials Regulation 536/2014",
     "ich_e6": "ICH E6(R3)", "bio_loa": "BIO/Informa/QLS 2021", "sun2022": "Sun et al. · Acta Pharm Sin B 2022", "williams2015": "Williams et al. · PLoS One 2015", "fda_research": "FDA · clinical research",
+    "angelini": "Stages adapted from Angelini Pharma", "gwascat": "GWAS Catalog", "gtex": "GTEx",
+    "opentargets": "Open Targets", "minikel2024": "Minikel et al. · Nature 2024",
+    "clarke2009": "Clarke et al. · NEJM 2009", "burgess2018": "Burgess et al. · JAMA Cardiol 2018",
+    "alphafold3": "Abramson et al. · Nature 2024", "jackson2003": "Jackson et al. · Nat Biotechnol 2003",
+    "sygnature": "Sygnature Discovery", "baell2010": "Baell & Holloway · J Med Chem 2010",
+    "ich_s7a": "ICH S7A", "fda_mrsd": "FDA · starting-dose guidance",
+    "fda_oligo": "FDA · oligonucleotide draft guidance", "fda_phase0": "FDA · exploratory IND",
 }
 
 def rgb(hex_value):
@@ -521,88 +543,202 @@ def session1():
        "williams2015", cols=2)
     prs.save(OUT / "session-1-clinical-trials.pptx")
 
+def stage_map_slide(prs, title, stages, section, number, total, notes="", source=""):
+    """Pipeline diagram: stage boxes, milestone gates between them, and role chips below."""
+    slide = new_slide(prs, title, section, number, total, source_caption(source))
+    count = len(stages)
+    x0, top, gate_w = 0.65, 1.95, 0.62
+    box_w = (12.0 - gate_w * (count - 1)) / count
+    colors = [TEAL, CORAL, GOLD, MUTED]
+    for i, (name, activities, milestone, roles) in enumerate(stages):
+        x = x0 + i * (box_w + gate_w)
+        accent = colors[i % len(colors)]
+        faded = roles is None
+        shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x, top, box_w, 2.55, PALE if faded else WHITE)
+        shape(slide, MSO_SHAPE.RECTANGLE, x, top, box_w, 0.09, accent)
+        textbox(slide, f"STAGE {i + 1}" if not faded else "NEXT", x + 0.18, top + 0.24, box_w - 0.36, 0.22, 9, accent, True)
+        textbox(slide, name, x + 0.18, top + 0.52, box_w - 0.36, 0.62, 16, NAVY, True)
+        textbox(slide, activities, x + 0.18, top + 1.30, box_w - 0.36, 1.15, 11, MUTED)
+        if milestone:
+            gx = x + box_w
+            shape(slide, MSO_SHAPE.CHEVRON, gx + 0.17, top + 1.02, 0.28, 0.42, CORAL)
+            textbox(slide, milestone.upper(), gx + gate_w / 2 - 1.0, top + 2.72, 2.0, 0.45, 9, CORAL, True, align=PP_ALIGN.CENTER)
+        if roles:
+            textbox(slide, "WHO", x + 0.02, top + 3.42, box_w, 0.22, 9, accent, True)
+            for j, role in enumerate(roles):
+                yy = top + 3.72 + j * 0.42
+                shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x, yy, box_w, 0.34, MINT)
+                textbox(slide, role, x + 0.14, yy + 0.05, box_w - 0.28, 0.25, 11, NAVY, True)
+    add_notes(slide, notes, [SOURCES[k] for k in source.split(",") if k in SOURCES])
+    return slide
+
 def session2(figure):
     prs = make_prs()
-    section_cover(prs, "Roles, clinical data\n& AI", "Who turns observations into evidence—and what can we conclude?",
-                  2, "2 HOURS", "Recognize responsibilities, outputs, and handoffs across the data workflow.",
-                  "Start with two take-home presentations on why trials stop. The real clinical example is SLN360; the dataset is invented.")
+    total = 22
+    counter = iter(range(2, total + 1))
+    n = lambda: next(counter)
+    section_cover(prs, "Roles, clinical data\n& AI", "Who turns observations into evidence, from the first target to the first patient?",
+                  2, "2 HOURS", "Recognize the data roles, tasks, and handoffs from target identification to clinical results.",
+                  "Start with brief take-home presentations. Then follow a real target, Lp(a), from genetics to the SLN360 trial; the clinical dataset is invented.")
     agenda_slide(prs, "A map for the next two hours", [
-        ("00–25", "Student talks", "Why trials stop · two students + discussion"),
-        ("25–45", "Core roles", "Outputs and handoffs"),
-        ("45–70", "Data → TFL", "Conceptual walkthrough"),
-        ("70–80", "Break", "Ten minutes"),
-        ("80–110", "RWD + AI", "Feasibility; two evidence cases"),
-        ("110–120", "Synthesis", "Checks and topic choices"),
-    ], "Session 2", 2, 15, "Pick two students to present the ClinicalTrials.gov take-home exercise, at most five slides and about eight minutes each, then a short class discussion: did operations reasons outnumber science reasons, what share was unclear, what denominator? The Why Stopped field is real messy, partly missing data, which leads into today's data roles.")
-    cards_slide(prs, "Four core roles · one evidence chain", [
-        ("Biostatistician", "Shapes design and planned inference.", "Question + analysis"),
-        ("Data scientist", "Explores patterns; uses RWD to inform design.", "Exploration + feasibility"),
-        ("Data manager", "Makes collected observations complete and usable.", "Collection + queries"),
-        ("Statistical programmer", "Implements and checks agreed specifications.", "Datasets + TFLs"),
-    ], "Professional roles", 3, 15, "These are typical responsibilities. Titles and task allocation vary; tool choice does not define a profession.", cols=2)
+        ("00–10", "Student talks", "Why trials stop · brief"),
+        ("10–30", "Roles", "Early-stage + clinical roles"),
+        ("30–55", "Before the trial", "Target → lead → preclinical"),
+        ("55–75", "Data → TFL", "Conceptual walkthrough"),
+        ("75–85", "Break", "Ten minutes"),
+        ("85–115", "RWD + AI", "Feasibility; two evidence cases"),
+        ("115–120", "Synthesis", "Checks and topic choices"),
+    ], "Session 2", n(), total, "Pick one or two students to present the ClinicalTrials.gov take-home exercise briefly, at most five slides. The Why Stopped field is real messy, partly missing data, which leads into today's data roles. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.")
+    two_column_slide(prs, "Roles along the pipeline", [
+        ("Discovery → preclinical", "Genes, cells, molecules, animals", [
+            ("Bioinformatician", "Turns genetic and omics data into target evidence"),
+            ("Data scientist", "Models molecules, screens, and integrated data"),
+            ("Nonclinical statistician", "Designs and analyzes lab and animal studies"),
+        ]),
+        ("Clinical trials", "Participants and patients", [
+            ("Biostatistician", "Shapes the question and planned inference"),
+            ("Data scientist", "Explores additional data and hypotheses"),
+            ("Data manager", "Makes collected observations usable"),
+            ("Statistical programmer", "Makes the analysis reproducible"),
+        ]),
+    ], "Professional roles", n(), total,
+       "These are typical responsibilities, not impermeable boundaries. Titles and task allocation vary; tool choice does not define a profession. The data scientist appears in both columns on purpose: the same skills apply to molecules in discovery and to patient records in clinical development. The next slide covers the left column; the four clinical roles follow.",
+       footer="Same evidence chain, different data: molecules and animals first, then patients.")
+    cards_slide(prs, "Early-stage roles", [
+        ("Bioinformatician", "Which genes or pathways drive the disease?\n\nProcessed omics data, target evidence, enrichment and network analyses.", "Target evidence"),
+        ("Data scientist", "Which molecules should we make and test next?\n\nScreening rankings, property and ADMET predictions, generative designs. Often titled AI/ML scientist or computational chemist.", "Molecules + models"),
+        ("Nonclinical statistician", "Is this lab or animal result real, and what dose is safe to start with?\n\nStudy designs, dose-response and toxicity analyses, assay validation.", "Lab + animal evidence"),
+    ], "Professional roles", n(), total,
+       "Titles vary more in discovery than in clinical development; teach the task, not the title. The nonclinical statistician is distinct from the clinical biostatistician: the units are animals, wells, plates, and batches, and the frameworks are GLP and ICH safety/quality guidelines rather than GCP. Many statistics graduates start in exactly these roles. Most early-stage roles hand off before the first patient is dosed.", cols=3)
     cards_slide(prs, "Design and inference meet exploration", [
         ("Biostatistics", "Start with the clinical question; plan endpoints, comparisons, analysis populations, and interpretation.", "Prespecified"),
         ("Data science", "Explore linked, observational, or multimodal data; estimate feasibility or develop hypotheses.", "Exploratory"),
         ("Shared work", "Either role can contribute to either task; agree the evidence standard and intended decision.", "Collaboration"),
-    ], "Professional roles", 4, 15, "Avoid the shorthand 'SAS versus Python.' The role describes the problem and responsibility, not the programming language.", cols=3)
+    ], "Professional roles", n(), total, "Avoid the shorthand 'SAS versus Python.' The role describes the problem and responsibility, not the programming language.", cols=3)
+    stage_map_slide(prs, "Before the trial · which stage would you work in?", [
+        ("Target ID + validation", "Disease associations, in vitro/in vivo evidence, literature and competitor analysis", "Validated target", ["Bioinformatician", "Statistician"]),
+        ("Hit → lead optimization", "In silico/in vitro screening, compound design and synthesis, efficacy, DMPK and safety assays", "Preclinical candidate", ["Data scientist (AI/ML)", "Bioinformatician"]),
+        ("Preclinical development", "Non-GLP/GLP safety and toxicity studies, advanced DMPK, CMC", "Clinical candidate → IND/CTA", ["Nonclinical statistician"]),
+        ("Clinical development", "Phase I–IV: the clinical roles take over", None, None),
+    ], "Before the trial", n(), total,
+       "Stages adapted from Angelini Pharma's 'What is preclinical research?' infographic, redrawn. Each milestone is a decision gate: the program stops unless the evidence supports the next, more expensive stage. Take a quick show of hands: which stage would you want to work in, and why? Each needs a different kind of statistics. Connect to Session 1: Dr. Lin's mouse result sits inside stage 1, and everything here still has to happen before the first patient. Then follow one real target, Lp(a), through the stages.",
+       "angelini")
+    table_slide(prs, "Target identification · the data", ["Data", "Typical processing", "Question it helps answer"], [
+        ("Human genetics (GWAS, biobanks)", "QC, association testing, fine-mapping, Mendelian randomization", "Does variation in this gene change disease risk?"),
+        ("Expression atlases, RNA-seq", "Normalization, differential expression, tissue specificity", "Where and when is the gene expressed?"),
+        ("Proteomics, metabolomics", "Batch correction, differential abundance, pathway/network analysis", "Is the protein or pathway altered in disease?"),
+        ("CRISPR / RNAi screens", "Hit calling, false-discovery control", "What happens when the gene is switched off?"),
+        ("Literature, patents, pipelines", "Text mining, curated databases", "Is the target new, and who else works on it?"),
+    ], "Before the trial · stage 1", n(), total,
+       "The bioinformatician's main territory. Name public resources: GWAS Catalog (genetic associations), GTEx (normal-tissue expression), Open Targets Platform (integrated target-disease evidence). Core statistical problems students already know: multiple testing across ~20,000 genes, batch effects, confounding, association versus cause. Why it is worth it: mechanisms with human genetic support had about 2.6 times the probability of clinical success (Minikel et al., Nature 2024), building on an earlier estimate of about 2x (Nelson et al., 2015). Retrospective and observational, not a guarantee for one target.",
+       "gwascat,gtex,opentargets,minikel2024", widths=[3.3, 4.4, 4.13])
+    flow_slide(prs, "Validating a real target · Lp(a)", [
+        ("Observation", "High Lp(a), more heart attacks: cause or correlation?"),
+        ("Genetics", "LPA variants raise Lp(a) and coronary risk"),
+        ("Mendelian randomization", "Genes allocated at conception: a natural trial"),
+        ("Design input", "How much lowering would matter?"),
+    ], "Before the trial · stage 1", n(), total,
+       "The statistician's moment in discovery. Observational studies could not exclude confounding. LPA variants associated with higher Lp(a) were also associated with coronary disease (Clarke et al., NEJM 2009; Kamstrup et al., JAMA 2009). Alleles are allocated at conception, so they are less exposed to lifestyle confounding and reverse causation; key assumption: the variant affects disease only through Lp(a). Burgess et al. (JAMA Cardiology 2018): 10 mg/dL lower genetically predicted Lp(a) was associated with 5.8% lower CHD risk; reductions of about 100 mg/dL may be needed to match lowering LDL-C by 1 mmol/L. That is a trial-design input and one reason potent approaches such as siRNA attracted interest. SLN360 measured exactly this biomarker. Do not claim knowledge of Silence Therapeutics' internal target selection.",
+       "clarke2009,burgess2018",
+       tagline="A VALIDATED TARGET IS A CAUSAL CLAIM: GENETICS GAVE IT A NATURAL RANDOMIZED COMPARISON.",
+       summary=("−5.8%", "CHD risk per 10 mg/dL lower genetically predicted Lp(a) · ~100 mg/dL lowering may be needed"))
+    bullets_slide(prs, "Hit → lead · where AI and data science help most", [
+        "Virtual screening: rank millions of compounds by predicted binding before making any.",
+        "QSAR and machine learning: predict activity and properties from structure.",
+        "Structure prediction and generative design: propose molecules that fit the target.",
+        "ADMET prediction: flag absorption, metabolism, and toxicity problems early.",
+    ], "Before the trial · stage 2", n(), total,
+       "Where the data scientist (often titled AI/ML scientist or computational chemist) contributes most. Lead optimization improves potency, selectivity, and drug-like properties at once: a multi-objective prediction problem. AlphaFold 3 extended structure prediction to complexes with ligands and nucleic acids (Abramson et al., Nature 2024). The list is mostly about small molecules; methods depend on modality. For siRNA, design means choosing sequences that silence the target and checking that partial 'seed' matches do not silence other genes (Jackson et al., Nature Biotechnology 2003). Do not describe how SLN360 itself was designed; that is not public. Rentosertib later in this session is a published AI-assisted example.",
+       "alphafold3,jackson2003",
+       callout="For Lp(a), the modality was siRNA: design = choose sequences on the LPA mRNA + screen the transcriptome for off-targets.")
+    flow_slide(prs, "From in silico to in vivo · keeping AI honest", [
+        ("Design", "Models propose + rank"),
+        ("Test in vitro", "Orthogonal assays: real hit?"),
+        ("Structure", "X-ray, cryo-EM, NMR"),
+        ("DMPK + safety", "Stability, permeability, hERG"),
+        ("In vivo", "Exposure, efficacy, tolerability"),
+        ("Learn", "Feed results back"),
+    ], "Before the trial · stage 2", n(), total,
+       "Framing adapted from Sygnature Discovery's blog on the design-make-test-learn (DMTL) cycle, a CRO's view. Its warnings are statistics problems students know: selective publication of actives = selection bias; lab-to-lab variability = batch effect; over-represented chemical series = non-representative training data, poor generalization to new chemistry; spurious patterns = overfitting. Assay-interference compounds are a classic false positive (Baell and Holloway, J Med Chem 2010), so hits must reproduce in an independent, orthogonal assay. Ask: what is the test set for a model that designs new molecules? The honest answer: the next round of lab experiments.",
+       "sygnature,baell2010",
+       tagline="MODELS PRODUCE HYPOTHESES, NOT PROOF.",
+       summary=("Bias", "Selective publication · lab-to-lab variability · over-represented chemistry · overfitting"))
+    two_column_slide(prs, "Preclinical development · the nonclinical statistician", [
+        ("Preclinical work", "Before first-in-human", [
+            ("GLP repeated-dose toxicity", "Usually two species for a typical small molecule"),
+            ("Safety pharmacology", "Heart, lungs, nervous system"),
+            ("DMPK and pharmacokinetics", "What the body does to the drug"),
+            ("CMC", "Manufacturing, assay validation, stability"),
+        ]),
+        ("Nonclinical statistics", "Is it real, and what dose is safe?", [
+            ("Study design", "Randomization of animals, group sizes"),
+            ("Dose-response", "No-observed-adverse-effect level (NOAEL)"),
+            ("Exposure modelling", "Input to the starting human dose"),
+            ("Assay + stability analysis", "Validation, shelf life"),
+        ]),
+    ], "Before the trial · stage 3", n(), total,
+       "Session 1 covered this stage from the business side; here we look at its data. Two-species repeated-dose toxicity and safety pharmacology support early trials (ICH M3(R2), ICH S7A), run under Good Laboratory Practice. One classical route to the first human dose: animal NOAEL → human-equivalent dose ÷ safety factor (FDA starting-dose guidance). Statistics question: is a NOAEL a good estimate, given it depends on the chosen doses and group sizes? Oligonucleotides such as siRNA have class-specific nonclinical considerations (FDA draft guidance, 2024). Phase 0 is optional: tiny non-therapeutic doses in a few people with a reduced preclinical package (FDA Exploratory IND Studies). Most programs, SLN360 included, go straight to Phase I. Handoff: the clinical roles take over from here.",
+       "ich_m3,ich_s7a,fda_mrsd,fda_oligo,fda_phase0",
+       footer="Gate: IND/CTA → first-in-human (optional Phase 0, usually Phase I) → SLN360 Phase 1")
     flow_slide(prs, "The data journey", [
         ("Question", "What must be learned?"), ("Design", "Protocol + collection"),
         ("Observations", "What happened?"), ("SDTM", "Standardized records"),
         ("Analysis data", "Planned inputs"), ("TFLs", "Communicate results"),
         ("Decision", "What next?"),
-    ], "Clinical-data workflow", 5, 15, "This is the purpose chain. The lecture does not teach data mapping or variable derivation.", "sdtm,adam")
+    ], "Clinical-data workflow", n(), total, "This is the purpose chain. The lecture does not teach data mapping or variable derivation.", "sdtm,adam")
     cards_slide(prs, "What do the domains help us recognize?", [
         ("DM", "Who took part?", "Participants"), ("AE", "What events were recorded?", "Safety"),
         ("VS", "What vital signs were measured?", "Observations"),
         ("LB", "What lab results were collected?", "Laboratory"),
-    ], "Conceptual data example", 6, 15, "Open two or three CSV rows. Follow USUBJID across domains. These are simplified SDTM-style teaching files, not standards-conformant submission datasets.", cols=4)
+    ], "Conceptual data example", n(), total, "Open two or three CSV rows. Follow USUBJID across domains. These are simplified SDTM-style teaching files, not standards-conformant submission datasets.", cols=4)
     cards_slide(prs, "One data point · four different jobs", [
         ("Site / lab", "Was the sample collected and processed?", "Find the source"),
         ("Data manager", "Is the observation present and reconciled?", "Coordinate query"),
         ("Programmer", "How is status represented in the agreed output?", "Implement rule"),
         ("Biostatistician", "Could missingness affect the analysis or conclusion?", "Assess impact"),
-    ], "Instructor-led scenario", 7, 15, "Use the unavailable synthetic day-30 result for EDU-LPA-007. A blank is not zero. Leave the record missing if no valid measurement can be recovered. Clinical operations/CRA support site follow-up; QA and RA are not automatically called for every query.", cols=2)
-    slide = image_slide(prs, "An invented teaching figure · not SLN360", figure, "Synthetic TFL · EDU-LPA-001", 8, 15,
+    ], "Instructor-led scenario", n(), total, "Use the unavailable synthetic day-30 result for EDU-LPA-007. A blank is not zero. Leave the record missing if no valid measurement can be recovered. Clinical operations/CRA support site follow-up; QA and RA are not automatically called for every query.", cols=2)
+    image_slide(prs, "An invented teaching figure · not SLN360", figure, "Synthetic TFL · EDU-LPA-001", n(), total,
         "The fictional two-arm study has 24 participants. Values are invented and not calibrated to SLN360. The observed day-30 active-arm denominator is 11 after one unavailable lab result. This descriptive mean uses available observations: no imputation, confidence intervals, or causal treatment-effect claim. Ask students what the changing denominator tells them.")
     cards_slide(prs, "A table, a figure, and a listing answer different needs", [
         ("Baseline table", "Who is represented? Read the columns and summaries.", "Describe"),
         ("Safety table", "How many participants had an event? How many event records?", "Count carefully"),
         ("Biomarker figure", "What pattern appears over time—and with what denominator?", "See trajectory"),
         ("Patient listing", "Which individual record needs review? Is the value missing?", "Inspect detail"),
-    ], "TFLs", 9, 15, "Use tfl/examples.md. The event table distinguishes participants from records. The listing is selected illustration, not full study output.", cols=2)
+    ], "TFLs", n(), total, "Use tfl/examples.md. The event table distinguishes participants from records. The listing is selected illustration, not full study output.", cols=2)
     flow_slide(prs, "RWD can inform recruitment feasibility", [
         ("Eligibility", "State the clinical criteria"),
         ("Data source", "Check coding + coverage"),
         ("Potentially eligible", "Estimate who might qualify"),
         ("Recruitability", "Validate with sites + patients"),
-    ], "Real-world data", 10, 15, "A database count is not a recruitable population. Missing measurements, geography, consent, criteria, and competing studies all matter. The numbers in this classroom example are hypothetical.")
+    ], "Real-world data", n(), total, "A database count is not a recruitable population. Missing measurements, geography, consent, criteria, and competing studies all matter. The numbers in this classroom example are hypothetical.")
     cards_slide(prs, "AI in early drug development", [
         ("Target", "Prioritize biological hypotheses.", "Discovery"),
         ("Molecule", "Propose candidates for synthesis and testing.", "Design"),
         ("Evidence", "Experimental and clinical work test different questions.", "Validation"),
-    ], "AI · framing", 11, 15, "AI can contribute proposals; experiments and clinical trials test them. Do not assume AI accelerated any particular program unless the evidence supports that specific claim.")
+    ], "AI · framing", n(), total, "AI can contribute proposals; experiments and clinical trials test them. Point back to the design-make-test-learn slide: these cases show what happens after the loop hands a candidate to clinical development. Do not assume AI accelerated any particular program unless the evidence supports that specific claim.")
     cards_slide(prs, "Milestone · rentosertib", [
         ("AI contribution", "Reported target prioritization and molecular design.", "Discovery"),
         ("Human evidence", "Published randomized phase 2a study; 71 participants.", "Clinical"),
         ("Interpretation", "A patient-trial milestone and encouraging signal; further evidence needed.", "What it means"),
-    ], "AI · case 1", 12, 15,
+    ], "AI · case 1", n(), total,
        "A treatment trial can address the candidate-versus-placebo question. It does not randomize discovery method, so it cannot establish that AI is superior to conventional discovery. Small, short studies leave efficacy and safety questions.", "rentosertib", cols=3)
     cards_slide(prs, "Setback · DSP-1181", [
         ("AI collaboration", "A discovery collaboration reported entry into phase I.", "Milestone"),
         ("Development stop", "The sponsor later disclosed discontinuation after phase I.", "Setback"),
         ("Evidence boundary", "Public disclosure did not specify which expected criteria were unmet.", "Do not infer cause"),
-    ], "AI · case 2", 13, 15,
+    ], "AI · case 2", n(), total,
        "Do not claim efficacy failure, toxicity, or that AI caused the stop. The public disclosure supports a narrower statement. One selected milestone and one selected stop cannot estimate an industry success rate.", "dsp", cols=3)
     cards_slide(prs, "Three claims · three different evidence needs", [
         ("Did the molecule affect patients?", "Randomized clinical comparison, outcome, uncertainty, and follow-up.", "Candidate evidence"),
         ("Did AI improve discovery?", "Comparable projects, measured from a defined starting point, including abandoned programs.", "Method evidence"),
         ("Why did the sponsor stop?", "The stated decision criterion and public evidence about that criterion.", "Decision evidence"),
-    ], "Session 2 · interpretation", 14, 15, "Two selectively chosen cases do not provide a denominator. Ask: what exactly succeeded or failed, according to which source?", cols=3)
+    ], "Session 2 · interpretation", n(), total, "Two selectively chosen cases do not provide a denominator. Ask: what exactly succeeded or failed, according to which source? Third recap check: why does the observed Lp(a)-heart disease association not by itself validate the target, and what did genetics and Mendelian randomization add?", cols=3)
     cards_slide(prs, "Three open topics for next session", [
         ("01 · MISSING LAB", "Which teams find the source and assess analysis impact?", "Volunteer"),
         ("02 · AI CLAIM", "Rewrite a public claim so it matches the evidence.", "Volunteer"),
         ("03 · RWD", "What separates eligible counts from recruitment feasibility?", "Volunteer"),
-    ], "Session 2 · student topics", 15, 15, "One 5–10-minute speaker per topic. The final session offers optional follow-up topics, not a fourth meeting.", cols=3)
+    ], "Session 2 · student topics", n(), total, "One 5–10-minute speaker per topic. The final session offers optional follow-up topics, not a fourth meeting.", cols=3)
+    assert next(counter, None) is None, "Session 2 slide count does not match total"
     prs.save(OUT / "session-2-roles-data-ai.pptx")
 
 def session3():

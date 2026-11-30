@@ -42,7 +42,7 @@ The instructor gives one strength and one correction or next question. Feedback 
 | --- | --- | --- |
 | Missing laboratory result | Who investigates the observation, who assesses its analysis impact, and how is missingness communicated? | [Role demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) and [synthetic-data guide](../../data/synthetic/README.md) |
 | AI headline | Rewrite one claim about rentosertib or DSP-1181 so it is supported by the public evidence. | [AI primary-source note](../research/ai-drug-development.md) |
-| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-9--rwd-informs-trial-feasibility); use a hypothetical example |
+| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-16--rwd-informs-trial-feasibility); use a hypothetical example |
 
 ## After session 3
 

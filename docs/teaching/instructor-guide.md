@@ -23,7 +23,7 @@ The clinical-data backbone is clinical question → trial design → collected o
 
 ## Delivery and pacing
 
-Each slot is 120 minutes, including a ten-minute break. Session 2 reserves 25 minutes for two take-home-exercise presentations plus class discussion; session 3 reserves the maximum 30 minutes for three 5–10-minute presentations. Shorter presentations release time for explanation, not extra required content.
+Each slot is 120 minutes, including a ten-minute break. Session 2 reserves 10 minutes for brief take-home-exercise presentations, then covers roles along the pipeline and the data work from target identification to first-in-human before the clinical-data demonstration; session 3 reserves the maximum 30 minutes for three 5–10-minute presentations. Shorter presentations release time for explanation, not extra required content.
 
 | Session | Blocks in minutes | Total |
 | --- | --- | --- |

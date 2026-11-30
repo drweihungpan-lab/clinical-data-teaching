@@ -26,9 +26,10 @@ By the end of the course, students should be able to:
 1. Describe the objectives, data, and statistical characteristics of clinical trial Phases I–IV.
 2. Explain how Pharma, Biotech, CRO, and CMO organizations contribute to the biopharma value chain.
 3. Compare the responsibilities, outputs, and handoffs of Biostatisticians, Data Scientists, Statistical Programmers, and Data Managers, with brief awareness of Data Governance, QA, RA, and clinical teams.
-4. Explain how real-world data can inform trial feasibility and distinguish an AI-assisted drug-development milestone from a setback using public evidence.
-5. Explain the purpose of SDTM, analysis-ready data, and TFLs without building them.
-6. Recognize the different evidence, privacy, information-security, and data-access questions raised by an EU diagnostic product, with high-level IVDR, GDPR, ISMS, and EU Data Act context.
+4. Describe the data processing work in each preclinical stage, from target identification and lead optimization to preclinical development and the IND/CTA gate, and which roles (bioinformatician, data scientist, nonclinical statistician) perform it.
+5. Explain how real-world data can inform trial feasibility and distinguish an AI-assisted drug-development milestone from a setback using public evidence.
+6. Explain the purpose of SDTM, analysis-ready data, and TFLs without building them.
+7. Recognize the different evidence, privacy, information-security, and data-access questions raised by an EU diagnostic product, with high-level IVDR, GDPR, ISMS, and EU Data Act context.
 
 ## Shared Examples and Participation
 
@@ -81,6 +82,15 @@ Taught as the invented researcher's journey from paper to first patient: univers
 | **Data Manager** | Usable collected observations | Collection specifications, queries, reconciled database | Works with sites, CRAs, laboratories, statisticians, and programmers |
 
 Discuss overlap rather than defining professions by software. Introduce Data Governance, QA, RA, investigators, CRAs, and Clinical Operations briefly through handoffs. Use one instructor-led missing-lab-result scenario.
+
+#### Before the Trial: Data Work from Target Identification to First-in-Human
+
+Taught after the roles, following the stages in Angelini Pharma's preclinical-research overview and the real Lp(a) target behind SLN360.
+
+- **Early-stage roles:** Bioinformatician, Data Scientist (in discovery often titled AI/ML scientist or computational chemist), and Nonclinical Statistician, and how they hand off to the clinical roles.
+- **Target identification and validation:** genetic, omics, screening, and literature data and their processing; Lp(a) as a case of genetic evidence and Mendelian randomization turning an association into a validated target.
+- **Hit identification to lead optimization:** virtual screening, QSAR/ML, structure prediction, generative design, and ADMET prediction, with the design–make–test–learn loop and the experimental validation that keeps AI honest. Contrast small molecules with siRNA design.
+- **Preclinical development:** GLP toxicity, safety pharmacology, DMPK, and CMC from the nonclinical statistician's perspective, ending at the IND/CTA gate and first-in-human (optional Phase 0, usually Phase I).
 
 #### Conceptual Clinical-Data Workflow
 
