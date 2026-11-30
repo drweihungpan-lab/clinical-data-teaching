@@ -24,6 +24,16 @@ Stage names follow Angelini Pharma's preclinical-research overview (see [referen
 - **Promoter / enhancer**: DNA "switch" regions that control how strongly a gene is expressed; most disease-associated GWAS variants are non-coding and many sit in such regions.
 - **Mendelian randomization (MR)**: instrumental-variable analysis using genetic variants as instruments to test whether an exposure causes an outcome. **Drug-target MR** uses variants in the gene a drug would target (e.g. *LPA*).
 
+## Clinical data standards (Session 2)
+
+- **CDISC (Clinical Data Interchange Standards Consortium)**: the global nonprofit that writes the shared standards for clinical-research data. SDTM and ADaM are required for drug-study data submitted to FDA and PMDA.
+- **CDASH**: the CDISC standard for collecting data on the case report form, designed to map cleanly into SDTM.
+- **SDTM (Study Data Tabulation Model)**: the CDISC standard for organizing collected data into topic **domains** (DM, AE, VS, LB, …). Answers "what was collected?"
+- **SEND**: the nonclinical (animal-study) counterpart of SDTM.
+- **ADaM (Analysis Data Model)**: the CDISC standard for analysis datasets built from SDTM (e.g. **ADSL**, one row per participant), with derived values such as baseline and change from baseline. Answers "what does the analysis need?" In lessons, *analysis-ready data* means ADaM-style data.
+- **Traceability**: being able to follow each analysis value back to SDTM and each SDTM value back to its source.
+- **SDTM-style / ADaM-style**: how this course labels its simplified teaching CSVs. Never call them standards-conformant.
+
 ## Roles
 
 See [roles.md](docs/teaching/roles.md) for responsibilities and outputs.

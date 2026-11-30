@@ -35,6 +35,9 @@ SOURCES = {
     "sln": "https://jamanetwork.com/journals/jama/fullarticle/2790912",
     "sdtm": "https://www.cdisc.org/standards/foundational/sdtm",
     "adam": "https://www.cdisc.org/standards/foundational/adam",
+    "cdash": "https://www.cdisc.org/standards/foundational/cdash",
+    "cdisc_about": "https://www.cdisc.org/about",
+    "allucent_cdisc": "https://www.allucent.com/resources/blog/what-cdisc-and-what-are-cdisc-data-standards",
     "rentosertib": "https://www.nature.com/articles/s41591-025-03743-2",
     "dsp": "https://www.sumitomo-pharma.com/ir/library/presentation/assets/pdf/eir20220131.pdf",
     "ivdr": "https://eur-lex.europa.eu/eli/reg/2017/746/oj/eng",
@@ -95,6 +98,8 @@ SOURCE_LABELS = {
     "fda_phases": "FDA · drug development", "fda_gcp": "FDA · Good Clinical Practice",
     "ema": "EMA · medicine authorization", "sln": "Nissen et al. · JAMA 2022",
     "sdtm": "CDISC · SDTM", "adam": "CDISC · ADaM",
+    "cdash": "CDISC · CDASH", "cdisc_about": "CDISC · about",
+    "allucent_cdisc": "Allucent · CDISC standards guide",
     "rentosertib": "Nature Medicine · rentosertib phase 2a",
     "dsp": "Sumitomo Pharma · public disclosure", "ivdr": "EU In Vitro Diagnostic Regulation",
     "gdpr": "EU General Data Protection Regulation", "iso": "ISO/IEC 27001",
@@ -689,7 +694,7 @@ def mr_slide(prs, title, points, section, number, total, notes="", source=""):
 
 def session2(figure):
     prs = make_prs()
-    total = 31
+    total = 33
     counter = iter(range(2, total + 1))
     n = lambda: next(counter)
     section_cover(prs, "Roles, biology\n& clinical data", "Who turns biology and observations into evidence, from the first target to the first patient?",
@@ -701,7 +706,7 @@ def session2(figure):
         ("20–68", "Before the trial", "Biology, bioinformatics, preclinical"),
         ("68–78", "Break", "Ten minutes"),
         ("78–98", "Clinical roles", "Four roles, tools + handoffs"),
-        ("98–117", "Data → TFL + RWD", "Walkthrough; RWD and trials"),
+        ("98–117", "Data → TFL + RWD", "CDISC; walkthrough; RWD"),
         ("117–120", "Synthesis", "Checks and topic choices"),
     ], "Session 2", n(), total, "Pick one or two students to present the ClinicalTrials.gov take-home exercise briefly, at most five slides. The Why Stopped field is real messy, partly missing data, which leads into today's data roles. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.")
     two_column_slide(prs, "Roles along the pipeline", [
@@ -890,6 +895,26 @@ def session2(figure):
     ], "Professional roles · tools", n(), total,
        "Spend three to four minutes; these are the statistical programmer's everyday tools. Start with the myth 'FDA requires SAS.' It does not: FDA's 2015 statement says it does not require any specific software for statistical analyses. The submission must document the package, version, and build, and the software should be reliable, with its testing documented. SAS became the default through decades of use, validated company processes, and trained staff, not through a rule. Closed versus open source: with SAS the sponsor buys a licence and one vendor supports, tests, and documents the software. With R the code is free and readable, but the sponsor takes on more validation work: which packages and versions, and who checked them. Industry shares that burden: pharmaverse collects open-source R packages for clinical reporting, and in R Consortium Pilot 1 an industry working group sent FDA an R-based test submission in November 2021 and received FDA's final response in March 2022. Balanced view (Cytel, 2024): SAS offers proven reliability and formal support, R flexibility and lower cost, and many organizations combine them. The tool does not define the role; traceability and documented checks matter in either language. Ask: 'If your company switched from SAS to R tomorrow, what would QA ask you to show?' Expected: versions used, how they were validated, and that outputs can be reproduced.",
        "fda_software,rsubmissions,pharmaverse,cytel2024", widths=[1.9, 4.96, 4.97])
+    cards_slide(prs, "What is CDISC?", [
+        ("CDISC", "A global nonprofit that writes shared standards for clinical-research data.", "Who"),
+        ("Why standards", "Same names and structures across studies and sponsors, so a reviewer can find data without learning each study.", "Purpose"),
+        ("Regulators", "SDTM and ADaM are required for drug-study data submitted to FDA (US) and PMDA (Japan).", "Required"),
+        ("CDASH", "Collect: a standard way to record data on the case report form.", "Collection"),
+        ("SDTM", "Organize: collected data arranged into standard domains.", "Tabulation"),
+        ("ADaM", "Analyze: analysis datasets built from SDTM, traceable back to it.", "Analysis"),
+    ], "Data standards · CDISC", n(), total,
+       "Spend two to three minutes. CDISC, the Clinical Data Interchange Standards Consortium, is a global nonprofit (founded 1997) whose mission is to make clinical-research data accessible, interoperable, and reusable. Before shared standards, every sponsor named and structured data its own way, so each submission had to be learned from scratch. A simple example: one study calls body weight 'weight', another 'WT'; a standard gives it one name everywhere. The three standards to remember follow the data: CDASH for collection, SDTM for organizing collected data into domains, ADaM for analysis datasets. CDASH is not mandated but strongly encouraged because it maps cleanly to SDTM. SDTM and ADaM are required standards for submissions to FDA and PMDA (for FDA: NDA, ANDA, and certain BLA submissions). Mention the rest by name only: SEND is the nonclinical (animal study) version of SDTM, so it links back to the preclinical part of today; Define-XML describes the datasets' variables for the reviewer; controlled terminology fixes the allowed values, e.g. how sex or units are coded; therapeutic-area user guides extend the standards for specific diseases. Ask: 'Which role cares most about each standard?' Expected: data manager for CDASH, statistical programmer for SDTM and ADaM, biostatistician for what ADaM must support.",
+       "cdisc_about,cdash,sdtm,adam,allucent_cdisc", cols=3)
+    table_slide(prs, "SDTM and ADaM · two jobs", ["", "SDTM · tabulation", "ADaM · analysis"], [
+        ("Question", "What was collected?", "What does the planned analysis need?"),
+        ("Structure", "Domains by topic: DM, AE, VS, LB; one row per observation", "Analysis datasets: ADSL one row per participant; ADLB one row per lab result per visit"),
+        ("Contents", "Collected values, standard names, controlled terminology; few derivations", "Derived variables: baseline, change from baseline, population flags"),
+        ("Built from", "CRF, lab, and other source data (CDASH helps)", "SDTM, with traceability back to it"),
+        ("Supports", "Reviewing individual records, listings", "Tables and figures in the TFLs"),
+        ("Our files", "dm.csv, ae.csv, vs.csv, lb.csv", "adsl-teaching.csv, adlb-teaching.csv"),
+    ], "Data standards · SDTM vs ADaM", n(), total,
+       "Spend two to three minutes. SDTM answers 'what was collected?': it organizes collected data into domains, each a topic such as demographics (DM), adverse events (AE), vital signs (VS), or lab results (LB). Values stay close to what was recorded, with standard variable names and controlled terminology, so a reviewer can find data with little study-specific knowledge. ADaM answers 'what does the analysis need?': it builds analysis datasets from SDTM, adding derived values such as baseline, change from baseline, and population flags, so that tables and figures can be produced, replicated, and reviewed. ADSL is the one-row-per-participant subject-level dataset; most other ADaM datasets follow the Basic Data Structure (one row per participant, parameter, and time point) or the occurrence structure used for events. Traceability is the key word: every analysis value must be traceable back to SDTM, and SDTM back to the source. Point to our files: the SDTM-style CSVs and the two small analysis files. Example from adlb-teaching.csv: AVAL is the value, BASE the baseline, CHG the change. Ask: 'Where would you add change from baseline in Lp(a), in SDTM LB or in ADaM ADLB?' Expected: ADaM; it is a derivation for the analysis, not a collected value. Our CSVs are simplified teaching files, not standards-conformant datasets.",
+       "sdtm,adam,allucent_cdisc", widths=[1.9, 4.96, 4.97])
     flow_slide(prs, "The data journey", [
         ("Question", "What must be learned?"), ("Design", "Protocol + collection"),
         ("Observations", "What happened?"), ("SDTM", "Standardized records"),
