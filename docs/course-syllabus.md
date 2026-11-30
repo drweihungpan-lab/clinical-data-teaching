@@ -28,7 +28,7 @@ By the end of the course, students should be able to:
 3. Compare the responsibilities, outputs, and handoffs of Biostatisticians, Data Scientists, Statistical Programmers, and Data Managers, with brief awareness of Data Governance, QA, RA, and clinical teams.
 4. Describe the data processing work in each preclinical stage, from target identification and lead optimization to preclinical development and the IND/CTA gate, and which roles (bioinformatician, data scientist, nonclinical statistician) perform it.
 5. Explain how real-world data can inform trial feasibility.
-6. Explain the purpose of SDTM, analysis-ready data, and TFLs without building them.
+6. Explain what CDISC is and the purpose of SDTM, ADaM (analysis-ready data), and TFLs without building them.
 7. Recognize the different evidence, privacy, information-security, and data-access questions raised by an EU diagnostic product, with high-level IVDR, GDPR, ISMS, and EU Data Act context.
 
 ## Shared Examples and Participation
@@ -95,6 +95,7 @@ Discuss overlap rather than defining professions by software. Introduce Data Gov
 
 #### Conceptual Clinical-Data Workflow
 
+- CDISC in brief: CDASH for collection, SDTM for organized domains, ADaM for analysis datasets, and why FDA and PMDA require standardized study data.
 - Clinical question → design → collected observations → SDTM-style domains → analysis-ready data → TFLs → development decision.
 - Show a few DM, AE, VS, and LB records, a small analysis-ready illustration, and representative TFLs.
 - Explain purpose and ownership, not mapping rules, variable derivations, or code.

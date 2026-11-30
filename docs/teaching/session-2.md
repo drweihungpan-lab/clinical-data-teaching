@@ -9,7 +9,7 @@
 | 20–68 | Before the trial: biology, bioinformatics, and the path to first-in-human |
 | 68–78 | Break |
 | 78–98 | Clinical roles and handoffs |
-| 98–110 | Conceptual SDTM/analysis/TFL demonstration |
+| 98–110 | CDISC standards (SDTM, ADaM) and the conceptual data/TFL demonstration |
 | 110–117 | RWD feasibility |
 | 117–120 | Recap, checks, and next topic choices |
 
@@ -349,7 +349,47 @@ Give examples: a date before enrollment, incompatible units, or a missing schedu
 
 Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) in two or three minutes. Ask one question: “Who investigates the source, and who assesses the analysis impact?” Give the answer immediately after a few responses. Keep this a demonstration rather than a lengthy exercise or audit scenario.
 
-## Slide 22 — Four forms of the same evidence journey
+## Slide 22 — What is CDISC?
+
+**Slide text**
+
+| Card | Text |
+| --- | --- |
+| CDISC | A global nonprofit that writes shared standards for clinical-research data |
+| Why standards | Same names and structures across studies and sponsors, so a reviewer can find data without learning each study |
+| Regulators | SDTM and ADaM are required for drug-study data submitted to FDA (US) and PMDA (Japan) |
+| CDASH | Collect: a standard way to record data on the case report form |
+| SDTM | Organize: collected data arranged into standard domains |
+| ADaM | Analyze: analysis datasets built from SDTM, traceable back to it |
+
+**Instructor notes**
+
+Spend two to three minutes. CDISC (Clinical Data Interchange Standards Consortium) is a global nonprofit, founded in 1997, whose mission is to make clinical-research data accessible, interoperable, and reusable. Without shared standards, each sponsor names and structures data its own way: one study calls body weight "weight", another "WT". The three standards to remember follow the data: **CDASH** for collection, **SDTM** for organizing collected data into domains, **ADaM** for analysis datasets. CDASH is not mandated but strongly encouraged, because it maps cleanly to SDTM. SDTM and ADaM are required standards for submissions to FDA and PMDA (for FDA: NDA, ANDA, and certain BLA submissions).
+
+Name the others only: **SEND** is the nonclinical (animal-study) counterpart of SDTM, which links back to the preclinical part of this session; **Define-XML** describes the submitted datasets and variables for the reviewer; **controlled terminology** fixes the allowed values; therapeutic-area user guides extend the standards for specific diseases.
+
+Ask: "Which role cares most about each standard?" Expected: data manager for CDASH, statistical programmer for SDTM and ADaM, biostatistician for what ADaM must support. Sources: [CDISC](https://www.cdisc.org/about), [CDASH](https://www.cdisc.org/standards/foundational/cdash), [SDTM](https://www.cdisc.org/standards/foundational/sdtm), [ADaM](https://www.cdisc.org/standards/foundational/adam), [Allucent overview](https://www.allucent.com/resources/blog/what-cdisc-and-what-are-cdisc-data-standards).
+
+## Slide 23 — SDTM and ADaM: two jobs
+
+**Slide text**
+
+| | SDTM · tabulation | ADaM · analysis |
+| --- | --- | --- |
+| Question | What was collected? | What does the planned analysis need? |
+| Structure | Domains by topic: DM, AE, VS, LB; one row per observation | Analysis datasets: ADSL one row per participant; ADLB one row per lab result per visit |
+| Contents | Collected values, standard names, controlled terminology; few derivations | Derived variables: baseline, change from baseline, population flags |
+| Built from | CRF, lab, and other source data (CDASH helps) | SDTM, with traceability back to it |
+| Supports | Reviewing individual records, listings | Tables and figures in the TFLs |
+| Our files | `dm.csv`, `ae.csv`, `vs.csv`, `lb.csv` | `adsl-teaching.csv`, `adlb-teaching.csv` |
+
+**Instructor notes**
+
+Spend two to three minutes. SDTM organizes collected data into topic domains, close to what was recorded, so a reviewer can find data with little study-specific knowledge. ADaM builds analysis datasets from SDTM and adds the derived values that tables and figures need, so analyses can be produced, replicated, and reviewed. ADSL is the subject-level dataset; most other ADaM datasets follow the Basic Data Structure (one row per participant, parameter, and time point) or the occurrence structure used for events. The key word is **traceability**: each analysis value traces back to SDTM, and SDTM to the source.
+
+Point to [the synthetic files](../../data/synthetic/README.md): in `adlb-teaching.csv`, `AVAL` is the value, `BASE` the baseline, `CHG` the change. Ask: "Where would you add change from baseline in Lp(a): SDTM LB or ADaM ADLB?" Expected: ADaM, because it is a derivation for the analysis, not a collected value. Our CSVs are simplified teaching files, not standards-conformant datasets. Do not teach variable-level mapping or derivation rules.
+
+## Slide 24 — Four forms of the same evidence journey
 
 **Slide text**
 
@@ -364,7 +404,7 @@ Run the [missing-lab demonstration](roles.md#a-missing-laboratory-result-instruc
 
 Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or three rows only: DM for participants, AE for events, VS for vital signs, LB for lab results. Follow the participant identifier across domains. Then show the small analysis layer and one TFL without teaching column derivations. CDISC describes SDTM and ADaM as different standards with different purposes. Our educational CSVs are simplified examples, not certified standard datasets. [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm), [CDISC ADaM](https://www.cdisc.org/standards/foundational/adam)
 
-## Slide 23 — Read a table, a figure, and a listing
+## Slide 25 — Read a table, a figure, and a listing
 
 **Slide text**
 
@@ -376,7 +416,7 @@ Open [the synthetic-data guide](../../data/synthetic/README.md). Display two or 
 
 Use the [TFL collection](../../tfl/README.md). Ask students to find the denominator in the safety table and the number observed at each figure visit. Explain why counting event records is different from counting participants with events. A listing is not a replacement for a summary. Label the invented study clearly before opening its outputs; do not call the invented arms SLN360 doses.
 
-## Slide 24 — RWD informs trial feasibility
+## Slide 26 — RWD informs trial feasibility
 
 **Slide text**
 
@@ -396,4 +436,4 @@ Assign the three [session-2 topics](presentations.md#after-session-2). If presen
 
 ## References for this session
 
-Use the linked [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/standards/foundational/adam) pages, the [public-study card](case-study.md), and the preclinical-stage sources listed in the [source register](references.md). Professional-role examples are an illustrative teaching model, not claims about named employees.
+Use the linked [CDISC](https://www.cdisc.org/about), [CDASH](https://www.cdisc.org/standards/foundational/cdash), [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm) and [ADaM](https://www.cdisc.org/standards/foundational/adam) pages, the [public-study card](case-study.md), and the preclinical-stage sources listed in the [source register](references.md). Professional-role examples are an illustrative teaching model, not claims about named employees.

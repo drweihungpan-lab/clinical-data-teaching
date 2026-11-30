@@ -35,6 +35,7 @@ Checked for this implementation on **2026-10-11**. Historical study findings are
 | GCP and oversight | [ICH E6(R3) overview](https://admin.ich.org/sites/default/files/inline-files/ICH_E6%28R3%29_Step%204_Presentation_2025_0123.pdf) | Participant protection, reliable evidence, clear responsibilities |
 | GCP context | [FDA E6(R3) guidance page](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e6r3-good-clinical-practice-gcp) | Instructor reference; avoid treating guidance as identical law everywhere |
 | SLN360 phase 1 | [Nissen et al., JAMA, 2022](https://jamanetwork.com/journals/jama/fullarticle/2790912) | Public study anchor; Table 1, Table 2, Figure 2 and supplements |
+| Clinical data standards | [CDISC about](https://www.cdisc.org/about), [CDASH](https://www.cdisc.org/standards/foundational/cdash), [Allucent CDISC overview](https://www.allucent.com/resources/blog/what-cdisc-and-what-are-cdisc-data-standards) | What CDISC is; CDASH → SDTM → ADaM; FDA and PMDA requirements. Allucent is a CRO blog, used as a plain-language summary. Checked 2026-11-30 |
 | Standardized data | [CDISC SDTM](https://www.cdisc.org/standards/foundational/sdtm) | Purpose of tabulation domains |
 | Analysis-ready data | [CDISC ADaM](https://www.cdisc.org/standards/foundational/adam) | Analysis organization and traceability |
 | Diagnostic performance | [IVDR](https://eur-lex.europa.eu/eli/reg/2017/746/oj/eng), [MDCG 2022-2](https://health.ec.europa.eu/system/files/2022-01/mdcg_2022-2_en.pdf) | Intended purpose and three performance-evidence components |
