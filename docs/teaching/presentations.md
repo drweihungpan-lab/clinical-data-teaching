@@ -1,6 +1,6 @@
 # Open topics and short presentations
 
-After session 1, **every student** completes one take-home exercise, and the instructor picks two students to present it at the start of session 2. After session 2, choose one student per topic to give a **5–10-minute** presentation at session 3; three topics means three presentations, not three presentations by every student. All presentations are ungraded, with brief constructive feedback. The final session's topics are optional follow-up reflections; no fourth meeting is assumed.
+After session 1, **every student** completes one take-home exercise, and the instructor picks two students to present it at the start of session 2. After session 2, **every student** also completes a second take-home exercise on AI in drug development and presents it over coffee at the instructor's office hour (or at another booked appointment). Also after session 2, choose one student per topic to give a **5–10-minute** presentation at session 3; three topics means three presentations, not three presentations by every student. All presentations are ungraded, with brief constructive feedback. The final session's topics are optional follow-up reflections; no fourth meeting is assumed.
 
 ## Preparation and selection
 
@@ -36,7 +36,25 @@ The instructor gives one strength and one correction or next question. Feedback 
 
 **Instructor notes.** Choose presenters with different conditions if possible, so the class can compare. Spend the remaining minutes asking: did operations reasons outnumber science reasons? What share was unclear? What denominator did each presenter use? A search on 2026-11-25 for terminated phase 3 Alzheimer's disease trials returned 70 records, with reasons ranging from an unfavorable risk–benefit result, to an investigator leaving the site, to "see termination reason in detailed description," to blank. Counts change as the registry updates.
 
-## After session 2
+## After session 2: take-home exercise — where can AI improve drug development?
+
+**Everyone does this exercise.** Read the review by [Zhang et al., "Artificial intelligence in drug development," *Nature Medicine* 31, 45–59 (2025)](https://doi.org/10.1038/s41591-024-03434-4). It surveys AI across the whole pipeline: identifying disease targets, drug discovery, preclinical and clinical studies, and post-market surveillance, and ends with current challenges. If the journal page asks you to sign in, use the university library access or ask the instructor for a copy.
+
+**The task.** Choose **one** part of the pipeline you think AI can improve, and make a **five-slide** presentation arguing your case. You may pick an application the article describes or propose your own, but tie it to the article. No coding is needed.
+
+**Five slides**
+
+1. The problem: which stage you chose, and what is slow, costly, or error-prone there today.
+2. The AI idea: what the AI would do, and what would change if it works.
+3. The data: what data it needs, where the data come from, and whether they are good enough (missing, biased, or messy?).
+4. Limits and risks: what could go wrong, and what still needs an experiment, a trial, or a human check.
+5. Takeaway: which role (bioinformatician, statistician, data manager, clinical operations, regulator) would check or use the output.
+
+**When and where you present.** Present at the instructor's office hour on **Wednesday 2 December 2026, 10:00–12:00**: we will get coffee and you give your short presentation. If you cannot come then, contact the instructor to make another appointment.
+
+**What a good answer notices.** It names a specific step, not "AI for drug discovery" in general. It says what data the model learns from and how that data could mislead, connecting to Session 2's points on genetic evidence, missing data, and RWD. It separates a prediction from evidence: a predicted structure, binder, or patient subgroup still needs confirmation. It names who is accountable for the decision.
+
+## After session 2: topics for session 3
 
 | Topic | Question to answer | Suggested starting point |
 | --- | --- | --- |

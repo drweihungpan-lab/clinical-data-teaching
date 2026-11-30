@@ -92,6 +92,7 @@ SOURCES = {
     "nhgri_promoter": "https://www.genome.gov/genetics-glossary/Promoter",
     "santos2017": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6314433/",
     "hughes2011": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3058157/",
+    "zhang2025": "https://doi.org/10.1038/s41591-024-03434-4",
     "nicholls2023": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10463176/",
 }
 SOURCE_LABELS = {
@@ -124,6 +125,7 @@ SOURCE_LABELS = {
     "nhgri_promoter": "NHGRI · promoter", "santos2017": "Santos et al. · Nat Rev Drug Discov 2017",
     "nicholls2023": "Nicholls et al. · JAMA 2023",
     "hughes2011": "Hughes et al. · Br J Pharmacol 2011",
+    "zhang2025": "Zhang et al. · Nat Med 2025",
     "fda_software": "FDA · statistical software statement 2015",
     "rsubmissions": "R Consortium · R Submissions WG", "pharmaverse": "pharmaverse",
     "cytel2024": "Cytel · SAS vs. R 2024",
@@ -694,7 +696,7 @@ def mr_slide(prs, title, points, section, number, total, notes="", source=""):
 
 def session2(figure):
     prs = make_prs()
-    total = 33
+    total = 34
     counter = iter(range(2, total + 1))
     n = lambda: next(counter)
     section_cover(prs, "Roles, biology\n& clinical data", "Who turns biology and observations into evidence, from the first target to the first patient?",
@@ -986,6 +988,17 @@ def session2(figure):
         ("02 · GENETICS", "How did GWAS and MR support Lp(a), and how can genetic evidence mislead?", "Volunteer"),
         ("03 · RWD", "What separates eligible counts from recruitment feasibility?", "Volunteer"),
     ], "Session 2 · student topics", n(), total, "One 5–10-minute speaker per topic. The final session offers optional follow-up topics, not a fourth meeting.", cols=3)
+    cards_slide(prs, "Take-home: where can AI help drug development?", [
+        ("Read", "Zhang et al., \u201cArtificial intelligence in drug development,\u201d Nature Medicine 2025.", "Step 1"),
+        ("Choose one stage", "Target, discovery, preclinical, clinical trials, or post-market. Pick one problem AI could improve.", "Step 2"),
+        ("Make 5 slides", "Problem today \u00b7 the AI idea \u00b7 data it needs \u00b7 limits and risks \u00b7 who checks it.", "Step 3"),
+        ("Office hour", "Wed 2 Dec, 10:00\u201312:00: coffee and your short presentation. Can't come? Book another time with me.", "Step 4"),
+    ], "Session 2 \u00b7 take-home exercise", n(), total,
+       "Every student completes this. The review covers AI across the whole pipeline: target identification, drug discovery, preclinical and clinical studies, and post-market surveillance, then discusses challenges. "
+       "Students pick one part and argue how AI could improve it, in five slides: (1) the problem in that stage today; (2) the AI idea and what it would change; (3) the data it needs and where that data comes from; (4) limits and risks, such as bias, missing data, or a prediction that still needs an experiment; (5) which role checks or uses the output. "
+       "Link back to today: the bioinformatics, design, and RWD slides all show where data work happens. "
+       "Presentations happen over coffee at the office hour on Wednesday 2 December, 10:00\u201312:00; students who cannot attend arrange another appointment. Full instructions are in presentations.md.",
+       "zhang2025", cols=2)
     assert next(counter, None) is None, "Session 2 slide count does not match total"
     prs.save(OUT / "session-2-roles-biology-data.pptx")
 
