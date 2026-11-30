@@ -8,7 +8,7 @@ Students know statistical inference and regression. They may not know what a tri
 2. Distinguish the main responsibilities and handoffs of biostatisticians, data scientists, statistical programmers, and data managers, with supporting awareness of governance, QA, RA, and clinical teams.
 3. Explain the purpose of SDTM, analysis-ready data, and TFLs without constructing them.
 4. Interpret an early-development result and say what it does not establish.
-5. Compare a documented AI milestone with a documented setback, without treating either as proof about all AI-developed drugs.
+5. Explain, at a basic biological level, how genetic and omics data help choose and validate a drug target, using Lp(a).
 6. Recognize how evidence, privacy, security, and data access interact in an EU diagnostic-product context.
 
 The clinical-data backbone is clinical question → trial design → collected observations → standardized data → analysis-ready data → TFLs → development decision. Statistics informs both the question and the interpretation; it is not a last step appended to data collection.
@@ -23,12 +23,12 @@ The clinical-data backbone is clinical question → trial design → collected o
 
 ## Delivery and pacing
 
-Each slot is 120 minutes, including a ten-minute break. Session 2 reserves 25 minutes for two take-home-exercise presentations plus class discussion; session 3 reserves the maximum 30 minutes for three 5–10-minute presentations. Shorter presentations release time for explanation, not extra required content.
+Each slot is 120 minutes, including a ten-minute break. Session 2 reserves 10 minutes for brief take-home-exercise presentations, then covers the early-stage roles and the biology and data work from target identification to first-in-human before the break, and the clinical roles, data demonstration, and RWD after it; session 3 reserves the maximum 30 minutes for three 5–10-minute presentations. Shorter presentations release time for explanation, not extra required content.
 
 | Session | Blocks in minutes | Total |
 | --- | --- | --- |
 | 1 | Welcome 3; opening scenario 10; trial foundations 17; phases, success rates, and development decisions 25; break 10; industry journey 20; SLN360 discussion 20; recap and topic choices 15 | 120 |
-| 2 | Two exercise presentations and discussion 25; roles and workflow 20; data/TFL demonstration 25; break 10; RWD and AI cases 30; recap and topic choices 10 | 120 |
+| 2 | Presentations 10; roles along the pipeline 10; before the trial (biology, bioinformatics, preclinical) 55; break 10; clinical roles and handoffs 15; data/TFL demonstration 10; RWD 7; recap and topic choices 3 | 120 |
 | 3 | Presentations 30; diagnostic-product contrast 20; break 10; four-framework map 25; cross-team scenario 15; synthesis, survey, and optional topics 20 | 120 |
 
 Feedback is brief and embedded in transitions: offer one strength and one evidence/interpretation correction. Do not add a separate 15-minute feedback block. If a presentation runs toward ten minutes, shorten examples, not the break or the final recap.
@@ -47,4 +47,4 @@ Use your own experience to explain work patterns, but distinguish personal exper
 
 The requested implementation proceeds with these reversible defaults: English material; anonymous surveys bracketing the full course; ungraded presentations with feedback; topics chosen voluntarily with the instructor resolving clashes; final-session topics are optional take-home reflection with no fourth meeting. Session spacing is not assumed. If students have no preparation interval, let them present a short interpretation of the supplied source instead of a new literature search.
 
-Review the selected AI cases, fictional diagnostic intended use, timing, and survey/presentation defaults before delivering the course. These are material choices implemented for review, not claims that every open planning issue has been human-approved and closed.
+Review the Lp(a) biology content, fictional diagnostic intended use, timing, and survey/presentation defaults before delivering the course. These are material choices implemented for review, not claims that every open planning issue has been human-approved and closed.

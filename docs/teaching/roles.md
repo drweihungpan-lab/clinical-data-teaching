@@ -13,6 +13,18 @@ This is a teaching model, not a universal organizational chart. Titles and task 
 
 Biostatisticians work on trial design and planned inference; data scientists often work on exploration or RWD informing design. Both can contribute to either. Statistical programming involves domain reasoning, not merely executing software. Data managers cannot invent values that sites never collected.
 
+## Early-stage roles: discovery to first-in-human
+
+These roles do most of their work before the first participant is dosed (see [Session 2, slides 3–18](session-2.md#slide-3--before-the-trial-the-stage-map)). Titles vary more than in clinical development; recognize the task, not the title.
+
+| Role | Main question | Typical outputs | Main collaborators |
+| --- | --- | --- | --- |
+| Bioinformatician | Which genes, proteins, or pathways drive the disease, and what does the evidence say about this target? | Processed genetic and omics data, differential-expression and enrichment analyses, target evidence summaries | Biologists, geneticists, data scientists, statisticians |
+| Data scientist (in discovery often titled computational chemist or cheminformatician) | Which molecules should be made and tested next? | Virtual-screening rankings, activity and ADMET predictions, models updated after each design–make–test–learn cycle | Medicinal chemists, biologists, structural biologists, bioinformaticians |
+| Nonclinical statistician | Is this laboratory or animal result reliable, and what does it imply for safety and the first human dose? | Animal and assay study designs, dose-response and toxicity analyses, assay validation, stability and shelf-life analyses, input to the starting-dose rationale | Toxicologists, pharmacologists, CMC and analytical scientists, QA |
+
+The data scientist appears in both lists: the same skills apply to molecules in discovery and to patient or real-world data in clinical development. The nonclinical statistician is distinct from the clinical biostatistician. The experimental units are animals, wells, plates, and batches rather than patients, and the work follows Good Laboratory Practice and ICH safety and quality guidelines rather than GCP. Most early-stage roles hand off to the clinical roles at the IND/CTA gate, though bioinformaticians and nonclinical statisticians often continue supporting biomarker and manufacturing questions during trials.
+
 ## Supporting roles: recognize the interface
 
 | Role | Practical responsibility | Example contribution |
