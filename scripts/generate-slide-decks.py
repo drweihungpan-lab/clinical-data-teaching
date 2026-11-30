@@ -706,7 +706,7 @@ def session2(figure):
         ("20–68", "Before the trial", "Biology, bioinformatics, preclinical"),
         ("68–78", "Break", "Ten minutes"),
         ("78–98", "Clinical roles", "Four roles, tools + handoffs"),
-        ("100–117", "Data → TFL + RWD", "CDISC; walkthrough; RWD"),
+        ("98–117", "Data → TFL + RWD", "CDISC; walkthrough; RWD"),
         ("117–120", "Synthesis", "Checks and topic choices"),
     ], "Session 2", n(), total, "Pick one or two students to present the ClinicalTrials.gov take-home exercise briefly, at most five slides. The Why Stopped field is real messy, partly missing data, which leads into today's data roles. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.")
     two_column_slide(prs, "Roles along the pipeline", [
@@ -827,7 +827,7 @@ def session2(figure):
             ("No fatal flaw", "Nothing known that cannot be fixed"),
             ("Lead optimization", "Repeated rounds that fix weak properties without losing strong ones"),
         ]),
-        ("Invented example", "Lead → after optimization (candidate)", [
+        ("Invented example", "Lead → candidate", [
             ("Potency (IC50)", "200 nM → 5 nM (lower is stronger)"),
             ("Selectivity", "30× → > 1,000× over a related protein"),
             ("Half-life in rat", "1 h → 6 h"),
@@ -836,7 +836,7 @@ def session2(figure):
     ], "Before the trial · stage 2", n(), total,
        "Define the word before the methods: a lead is a molecule or chemical series that acts on the target and is judged worth months of chemistry to improve. The word is about a decision, not a fixed threshold (Hughes et al., Br J Pharmacol 2011): screening finds hits; hit-to-lead work narrows them to a few promising series (leads); lead optimization improves them until one meets the profile for preclinical development, the candidate. Criteria differ by company, target, and disease; the numbers are invented to show the direction of travel. Why a hit is not yet a lead: many hits are false positives or impossible to improve, so ask whether activity is real, whether there is a usable structure-activity relationship, and whether there is a known reason it would fail anyway. Why optimize: a typical lead is too weak, hits related proteins, is broken down too fast, or blocks hERG (dangerous heart rhythms). Each unfixed property becomes a reason to stop later, in animals or patients, which links back to Session 1's failure reasons. The statistical point: properties trade off (stronger binding often means more lipophilic, worse solubility and toxicity), so this is a multi-objective problem. Ask: if you could only improve one row, which would you choose, and what might you lose? For siRNA, the lead is an RNA sequence that silences the target; optimization adjusts sequence and chemistry for stability, liver delivery, and no off-target silencing. SLN360's own optimization history is not public.",
        "hughes2011",
-       footer="Hit (showed activity in a screen) → Lead (real, improvable, worth investing in) → Candidate (chosen for preclinical development)")
+       footer="Hit (active in a screen) → Lead (real, improvable) → Candidate (ready for preclinical)")
     bullets_slide(prs, "Designing the molecule · from hit to lead", [
         "Virtual screening: rank millions of compounds by predicted binding before making any.",
         "QSAR models: predict activity and properties from molecular structure.",
