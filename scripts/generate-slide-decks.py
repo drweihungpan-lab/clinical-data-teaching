@@ -68,6 +68,10 @@ SOURCES = {
     "fda_mrsd": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers",
     "fda_oligo": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nonclinical-safety-assessment-oligonucleotide-based-therapeutics",
     "fda_phase0": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies",
+    "fda_software": "https://www.fda.gov/media/161196/download",
+    "rsubmissions": "https://rconsortium.github.io/submissions-wg/",
+    "pharmaverse": "https://pharmaverse.org/",
+    "cytel2024": "https://cytel.com/perspectives/sas-vs-r-in-clinical-development/",
     "nhgri_dogma": "https://www.genome.gov/genetics-glossary/Central-Dogma",
     "nhgri_snp": "https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs",
     "nhgri_seq": "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet",
@@ -109,6 +113,9 @@ SOURCE_LABELS = {
     "kronenberg2022": "Kronenberg et al. · Eur Heart J 2022", "maurano2012": "Maurano et al. · Science 2012",
     "nhgri_promoter": "NHGRI · promoter", "santos2017": "Santos et al. · Nat Rev Drug Discov 2017",
     "nicholls2023": "Nicholls et al. · JAMA 2023",
+    "fda_software": "FDA · statistical software statement 2015",
+    "rsubmissions": "R Consortium · R Submissions WG", "pharmaverse": "pharmaverse",
+    "cytel2024": "Cytel · SAS vs. R 2024",
 }
 
 def rgb(hex_value):
@@ -674,7 +681,7 @@ def mr_slide(prs, title, points, section, number, total, notes="", source=""):
 
 def session2(figure):
     prs = make_prs()
-    total = 29
+    total = 30
     counter = iter(range(2, total + 1))
     n = lambda: next(counter)
     section_cover(prs, "Roles, biology\n& clinical data", "Who turns biology and observations into evidence, from the first target to the first patient?",
@@ -685,7 +692,7 @@ def session2(figure):
         ("10–20", "Roles", "Pipeline map + early-stage roles"),
         ("20–75", "Before the trial", "Biology, bioinformatics, preclinical"),
         ("75–85", "Break", "Ten minutes"),
-        ("85–100", "Clinical roles", "Four roles + handoffs"),
+        ("85–100", "Clinical roles", "Four roles, tools + handoffs"),
         ("100–117", "Data → TFL + RWD", "Walkthrough; feasibility"),
         ("117–120", "Synthesis", "Checks and topic choices"),
     ], "Session 2", n(), total, "Pick one or two students to present the ClinicalTrials.gov take-home exercise briefly, at most five slides. The Why Stopped field is real messy, partly missing data, which leads into today's data roles. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.")
@@ -878,6 +885,15 @@ def session2(figure):
         ("Data science", "Explore linked, observational, or multimodal data; estimate feasibility or develop hypotheses.", "Exploratory"),
         ("Shared work", "Either role can contribute to either task; agree the evidence standard and intended decision.", "Collaboration"),
     ], "Professional roles", n(), total, "Avoid the shorthand 'SAS versus Python.' The role describes the problem and responsibility, not the programming language.", cols=3)
+    table_slide(prs, "The programmer's tools · SAS and R", ["", "SAS · proprietary, closed source", "R · open source"], [
+        ("Cost", "Licence fees", "Free to use"),
+        ("Support", "Vendor support, training, documentation", "Community forums, packages, in-house expertise"),
+        ("Strengths", "Long regulatory track record, built-in clinical procedures, audit trails", "Flexible for new methods and graphics, large package ecosystem"),
+        ("Watch-outs", "Less flexible for non-standard analyses", "Each package version must be validated and documented by the user"),
+        ("Regulator", "FDA requires no specific software; document it and show it is reliable", "Many teams now use both"),
+    ], "Professional roles · tools", n(), total,
+       "Spend three to four minutes; these are the statistical programmer's everyday tools. Start with the myth 'FDA requires SAS.' It does not: FDA's 2015 statement says it does not require any specific software for statistical analyses. The submission must document the package, version, and build, and the software should be reliable, with its testing documented. SAS became the default through decades of use, validated company processes, and trained staff, not through a rule. Closed versus open source: with SAS the sponsor buys a licence and one vendor supports, tests, and documents the software. With R the code is free and readable, but the sponsor takes on more validation work: which packages and versions, and who checked them. Industry shares that burden: pharmaverse collects open-source R packages for clinical reporting, and in R Consortium Pilot 1 an industry working group sent FDA an R-based test submission in November 2021 and received FDA's final response in March 2022. Balanced view (Cytel, 2024): SAS offers proven reliability and formal support, R flexibility and lower cost, and many organizations combine them. The tool does not define the role; traceability and documented checks matter in either language. Ask: 'If your company switched from SAS to R tomorrow, what would QA ask you to show?' Expected: versions used, how they were validated, and that outputs can be reproduced.",
+       "fda_software,rsubmissions,pharmaverse,cytel2024", widths=[1.9, 4.96, 4.97])
     flow_slide(prs, "The data journey", [
         ("Question", "What must be learned?"), ("Design", "Protocol + collection"),
         ("Observations", "What happened?"), ("SDTM", "Standardized records"),
