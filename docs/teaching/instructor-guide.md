@@ -19,7 +19,7 @@ The clinical-data backbone is clinical question → trial design → collected o
 - Send the [pre-class survey](pre-class-survey.md) before session 1. It takes about three minutes; use it to adjust vocabulary and examples, not to grade students.
 - Open the three lessons, [roles](roles.md), [data dictionary](../../data/synthetic/data-dictionary.md), and [TFL collection](../../tfl/README.md). Download CSVs for offline use.
 - Have the published study page ready, including its Table 1, Table 2, and Figure 2. Link to published assets; do not assume you may redistribute journal figures.
-- After session 1, assign the [ClinicalTrials.gov take-home exercise](presentations.md#after-session-1-take-home-exercise--why-did-these-trials-stop) to every student and pick two presenters at the start of session 2. After session 2, use the [presentation guidance](presentations.md): choose one speaker per topic and record the choices before leaving.
+- After session 1, assign the [ClinicalTrials.gov take-home exercise](presentations.md#after-session-1-take-home-exercise--why-did-these-trials-stop) to every student and pick two presenters at the start of session 2. After session 2, use the [presentation guidance](presentations.md): choose one speaker per topic and record the choices before leaving. Also assign the [AI take-home exercise](presentations.md#after-session-2-take-home-exercise--where-can-ai-improve-drug-development) to every student; they present it at the office hour on Wednesday 2 December 2026, 10:00–12:00, or at another appointment.
 
 ## Delivery and pacing
 

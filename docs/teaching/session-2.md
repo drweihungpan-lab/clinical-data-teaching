@@ -11,7 +11,7 @@
 | 78–98 | Clinical roles, tools (SAS and R), and handoffs |
 | 98–108 | CDISC standards (SDTM, ADaM) and the conceptual data/TFL demonstration |
 | 108–117 | Real-world data: examples, Taiwan's NHI database, RWD and trials, feasibility |
-| 117–120 | Recap, checks, and next topic choices |
+| 117–120 | Recap, checks, next topic choices, and AI take-home |
 
 **Opening presentations (0–10).** Pick one or two students to present the [session-1 take-home exercise](presentations.md#after-session-1-take-home-exercise--why-did-these-trials-stop) very briefly, at most five slides. Use any remaining minute for one question: did operations reasons outnumber science reasons, and what denominator did each person use? Bridge to today: the "Why Stopped" field is a real example of messy, partly missing data, which is what the data roles in this session handle. Today we also go back one step: before any trial can stop, someone had to choose the target and the molecule, and that work is data work too.
 
@@ -500,7 +500,9 @@ Invent a simple scenario verbally: a hospital code identifies 500 candidates, bu
 
 Three oral checks: (1) Can the data manager replace a missing measurement with zero? (2) Why does the observed association between high Lp(a) and heart disease not by itself validate Lp(a) as a target, and what did genetic evidence and Mendelian randomization add? (3) What does an eQTL tell you that a GWAS hit alone does not? See [answers](answers.md).
 
-Assign the three [session-2 topics](presentations.md#after-session-2). If presentations were shorter than planned, use the recovered time for role questions or reading outputs rather than additional technical material.
+Assign the three [session-2 topics](presentations.md#after-session-2-topics-for-session-3). If presentations were shorter than planned, use the recovered time for role questions or reading outputs rather than additional technical material.
+
+Then assign the [AI take-home exercise](presentations.md#after-session-2-take-home-exercise--where-can-ai-improve-drug-development) (last slide) to every student: read [Zhang et al., *Nature Medicine*, 2025](https://doi.org/10.1038/s41591-024-03434-4), choose one part of the pipeline AI could improve, and prepare five slides (problem, AI idea, data, limits and risks, which role checks it). Students present over coffee at the office hour on **Wednesday 2 December 2026, 10:00–12:00**, or book another appointment with the instructor. If presentations were shorter than planned, use the recovered time for role questions or reading outputs rather than additional technical material.
 
 ## References for this session
 

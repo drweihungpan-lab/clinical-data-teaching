@@ -37,6 +37,7 @@ By the end of the course, students should be able to:
 - A separate invented **EDU-LPA-001** dataset demonstrates the shape and purpose of SDTM-style domains, analysis-ready data, and TFLs. Its design and results are not those of SLN360.
 - A separate fictional **CardioLab Connect** Lp(a) blood-test product and portal anchor session 3. It is not a Silence Therapeutics product or a SLN360 companion diagnostic.
 - Each session includes a ten-minute break. After session 1, every student completes a take-home exercise: find terminated trials on ClinicalTrials.gov and sort the reasons they stopped into science versus operations. The instructor picks two students to present it (at most five slides) at the start of session 2.
+- After session 2, every student completes a second take-home exercise: read [Zhang et al., *Nature Medicine*, 2025](https://doi.org/10.1038/s41591-024-03434-4) on AI in drug development, choose one part of the pipeline AI could improve, and prepare five slides. Students present them over coffee at the instructor's office hour (Wednesday 2 December 2026, 10:00–12:00) or at another booked appointment.
 - Session 3 starts with three student presentations of 5–10 minutes, one per open topic offered after session 2. The topics after session 3 are optional follow-up reflection with no extra meeting. Surveys bracket the complete course; presentations and knowledge checks are ungraded.
 
 ## Session Schedule
