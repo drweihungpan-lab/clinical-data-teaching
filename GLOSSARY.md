@@ -49,4 +49,14 @@ See [roles.md](docs/teaching/roles.md) for responsibilities and outputs.
 
 - **SLN360**: the real, published Phase 1 study of an siRNA lowering Lp(a). The course's real drug-development anchor. Its target, **Lp(a)** (gene *LPA*), is the running example for target validation.
 - **EDU-LPA-001**: the invented two-arm teaching dataset. Never call its arms SLN360 doses.
-- **CardioLab Connect**: the fictional diagnostic product for Session 3.
+- **CardioLab Connect**: the fictional diagnostic product for Session 3. In Session 3's second question it gains a fictional **AI risk model** built on its Lp(a) result.
+
+## Devices and AI software (Session 3)
+
+- **IVD (in vitro diagnostic)**: a device that examines specimens taken from the body, such as blood. Regulated in the EU by the **IVDR** (classes A–D); most other devices fall under the **MDR** (classes I–III).
+- **Intended use / intended purpose**: what the manufacturer claims the product is for (what it measures or outputs, in whom, for what decision). It sets the device class and the evidence needed. *Intended use* is the US term; *intended purpose* is the EU term.
+- **Device study stages**: exploratory (feasibility or pilot), pivotal, and post-market. Don't call them phases; drug Phases I–IV do not apply to devices.
+- **SaMD (Software as a Medical Device)**: software intended for a medical purpose that is a device on its own, not part of hardware. **IMDRF risk categories** I–IV describe its risk; they are not legal classes.
+- **PCCP (Predetermined Change Control Plan)**: an FDA mechanism that lets a manufacturer describe planned changes to an AI-enabled device, such as retraining, and how they will be validated, in its marketing submission.
+- **EU AI Act**: the EU regulation on AI systems (Regulation (EU) 2024/1689). An AI medical device that needs a notified body under the MDR or IVDR is **high-risk** under it.
+- **Notified body**: an organization designated by an EU member state to assess device conformity. Not a government regulator like FDA.

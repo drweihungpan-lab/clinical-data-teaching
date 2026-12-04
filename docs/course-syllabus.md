@@ -29,7 +29,7 @@ By the end of the course, students should be able to:
 4. Describe the data processing work in each preclinical stage, from target identification and lead optimization to preclinical development and the IND/CTA gate, and which roles (bioinformatician, data scientist, nonclinical statistician) perform it.
 5. Give examples of real-world data, such as Taiwan's NHI claims database, and explain how they relate to clinical trials, including feasibility.
 6. Explain what CDISC is and the purpose of SDTM, ADaM (analysis-ready data), and TFLs without building them.
-7. Recognize the different evidence, privacy, information-security, and data-access questions raised by an EU diagnostic product, with high-level IVDR, GDPR, ISMS, and EU Data Act context.
+7. Explain how a new diagnostic device and AI software built on its measurement reach the market (classification, device study stages, Software as a Medical Device), and recognize the evidence, privacy, information-security, AI, and data-access questions they raise, with high-level IVDR, GDPR, ISMS, EU AI Act, and EU Data Act context.
 
 ## Shared Examples and Participation
 
@@ -38,7 +38,7 @@ By the end of the course, students should be able to:
 - A separate fictional **CardioLab Connect** Lp(a) blood-test product and portal anchor session 3. It is not a Silence Therapeutics product or a SLN360 companion diagnostic.
 - Each session includes a ten-minute break. After session 1, every student completes a take-home exercise: find terminated trials on ClinicalTrials.gov and sort the reasons they stopped into science versus operations. The instructor picks two students to present it (at most five slides) at the start of session 2.
 - After session 2, every student completes a second take-home exercise: read [Zhang et al., *Nature Medicine*, 2025](https://doi.org/10.1038/s41591-024-03434-4) on AI in drug development, choose one part of the pipeline AI could improve, and prepare five slides. Students present them over coffee at the instructor's office hour (Wednesday 2 December 2026, 10:00–12:00) or at another booked appointment.
-- Session 3 starts with three student presentations of 5–10 minutes, one per open topic offered after session 2. The topics after session 3 are optional follow-up reflection with no extra meeting. Surveys bracket the complete course; presentations and knowledge checks are ungraded.
+- Session 3 starts with five student AI presentations of up to 10 minutes each, picked at random from the AI take-home exercise. The topics after session 3 are optional follow-up reflection with no extra meeting. Surveys bracket the complete course; presentations and knowledge checks are ungraded.
 
 ## Session Schedule
 
@@ -109,11 +109,11 @@ Discuss overlap rather than defining professions by software. Compare SAS (propr
 
 - Contrast changing biology with measuring it; connect intended use to evidence questions using the separate fictional Lp(a) test and portal.
 - Introduce scientific validity, analytical performance, and clinical performance under the IVDR at a high level.
-- Discuss remote participation, software, and sensor-data opportunities briefly as context. Do not transfer drug phases or another jurisdiction's device classes directly to the IVD case.
+- Pose two questions to the class before teaching them: how an invented Lp(a) machine reaches the market (device classes in the US and EU, analytical then clinical evidence, three device study stages), and how an AI risk model built on the measurement does (Software as a Medical Device, IMDRF risk categories, clinical evaluation, change control). Do not transfer drug phases or another jurisdiction's device classes directly to the IVD case.
 
 #### Regulatory Frameworks and Compliance
 
-- Use a simple connecting diagram: **IVDR** (evidence for intended purpose), **GDPR** (appropriate processing of personal data), **ISMS / ISO/IEC 27001** (information-security management), and **EU Data Act** (applicable connected-product data access).
+- Use a simple connecting diagram: **IVDR or MDR** (evidence for intended purpose), **GDPR** (appropriate processing of personal data), **ISMS / ISO/IEC 27001** (information-security management), **EU AI Act** (duties for high-risk AI, including AI medical devices), and **EU Data Act** (applicable connected-product data access).
 - Keep these frameworks and the QA/RA distinction as supporting context for statistics students; no detailed legal articles, audit procedures, or certification training.
 - Retain concise FDA/EMA medicine-development, CDISC, and GCP context where it supports the workflow. EMA is not the general EU device regulator.
 - Discuss data integrity, provenance, controlled access, and appropriate collaboration; do not assume every framework applies identically to every portal or assay.

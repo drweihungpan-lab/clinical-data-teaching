@@ -20,8 +20,11 @@ For the role scenario: the site/lab establishes what happened; the data manager 
 
 1. **Coded means anonymous:** no. If linkage or other information makes people identifiable, pseudonymized data remain personal data. Involve the controller/privacy team rather than guessing.
 2. **Security means clinical performance:** no. Managing information-security risks addresses a different question from whether the test supports its intended clinical purpose.
+3. **Retraining the AI model freely after launch:** no. Retraining changes a regulated device. In the US, only changes described in an authorized Predetermined Change Control Plan (PCCP) avoid a new submission; in the EU, a significant change goes back through change assessment and, where required, the notified body. Good accuracy on the developer's own test set is also not clinical validation.
 
 ## Final integrative discussion
+
+This discussion is now a backup activity in Session 3 (Backup A), used only if time allows.
 
 A strong answer names the clinical question and evidence level, assigns responsibilities rather than only software, and distinguishes all three contexts: real published trial, invented data example, and fictional diagnostic product.
 
