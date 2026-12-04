@@ -219,7 +219,22 @@ The AI Act (Regulation (EU) 2024/1689) is horizontal: it sits on top of the MDR 
 
 Ask whether a communicating analyzer and its portal fall within relevant provisions; do not conclude merely from the word "connected." Explain why units, timestamps, and provenance matter to someone receiving an authorized export. Do not equate all patient records or all derived scores with covered product data. The Act generally applies from 12 September 2025; a later date applies to the specified design obligation. Detailed applicability and dates are in the optional [research note](../research/eu-diagnostic-frameworks.md). [Commission explanation](https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained), [Data Act](https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng)
 
-## Slide 14 — One product, five questions
+## Slide 14 — Four frameworks: everyday examples
+
+**Slide text**
+
+| Framework | What it is | Usually in scope | Usually not |
+|---|---|---|---|
+| GDPR | EU law (2018) · personal data | Lp(a) results linked to a patient ID · coded trial data from EU sites · genetic data · wearable data of EU residents | Truly anonymized summary tables, such as a baseline TFL |
+| ISMS · ISO/IEC 27001 | International standard · voluntary certification · not an EU or Japanese law | Hospital LIS and analysis server · versioned datasets and model weights · backups · vendor remote-maintenance access | Proof that a test or model works clinically |
+| EU AI Act | EU law (2024) · AI systems by risk level | High-risk: AI that flags abnormal blood cells on an IVDR class B+ analyzer, or detects arrhythmia on an ECG · Transparency: a patient chatbot must say it is AI | A fixed formula with no learning, such as calculated LDL |
+| EU Data Act | EU law (2023) · data from connected products | A hospital requests its connected analyzer's usage and error data from the maker · A patient shares glucose-sensor data with another app | Results typed in by staff · derived risk scores |
+
+**Instructor notes**
+
+GDPR, the AI Act, and the Data Act are EU regulations. An ISMS is a management system, not a law: ISO/IEC 27001 is the international standard. Students often link ISMS with Japan because Japan runs a large certification scheme (ISMS-AC); Japan's privacy law is the separate APPI. One dataset can fall under several frameworks at once: connected-analyzer data that identify a patient come under both the Data Act and GDPR, and the Data Act does not override GDPR. For contrast at the AI Act's extremes, prohibited practices such as emotion recognition in the workplace apply from February 2025, and general-purpose AI model duties from August 2025. These are teaching examples, not legal determinations; scope depends on the facts. [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng), [ISO/IEC 27001](https://www.iso.org/standard/27001), [AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Data Act](https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng)
+
+## Slide 15 — One product, five questions
 
 **Slide text**
 
