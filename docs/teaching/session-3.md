@@ -32,11 +32,11 @@ Introduce [CardioLab Connect](case-study.md#separate-fictional-diagnostic-produc
 - Scenario: an inventor builds a laboratory machine that detects Lp(a) in blood better than current tests.
 - There is no Phase I–III. The intended use sets the device class; the class sets the submission and the evidence.
 
-| FDA class | Risk | Examples | Controls | Usual route to market |
-| --- | --- | --- | --- | --- |
-| I | Lowest | Bandages, handheld surgical instruments | General controls | Often exempt from premarket notification |
-| II | Moderate | CT scanners, catheters, infusion pumps | General and special controls | 510(k): substantial equivalence to a legally marketed predicate |
-| III | Highest | Pacemakers, orthopedic implants, artificial heart valves | General controls and premarket approval | PMA: the manufacturer's own evidence of safety and effectiveness |
+| FDA class | Risk | Examples | Controls |
+| --- | --- | --- | --- |
+| I | Lowest | Bandages, handheld surgical instruments | General controls |
+| II | Moderate | CT scanners, catheters, infusion pumps | General and special controls |
+| III | Highest | Pacemakers, orthopedic implants, artificial heart valves | General controls and premarket approval |
 
 **Instructor notes**
 

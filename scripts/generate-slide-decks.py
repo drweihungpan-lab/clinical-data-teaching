@@ -1033,13 +1033,13 @@ def session3():
         ("Drug · SLN360", "Does the intervention change a planned clinical or biological outcome?", "Treatment"),
         ("Diagnostic · fictional", "Does the assay measure accurately and support its intended use?", "Measurement"),
     ], "Product context", 3, 18, "The fictional diagnostic product is not part of SLN360 or Silence Therapeutics. Evidence standards follow the product purpose and claim.", cols=2)
-    table_slide(prs, "A new device: classify before designing studies", ["FDA class", "Risk", "Examples", "Controls", "Usual route to market"], [
-        ("I", "Lowest", "Bandages, handheld surgical instruments", "General controls", "Often exempt from premarket notification"),
-        ("II", "Moderate", "CT scanners, catheters, infusion pumps", "General + special controls", "510(k): substantially equivalent to a marketed predicate"),
-        ("III", "Highest", "Pacemakers, orthopedic implants, heart valves", "General controls + premarket approval", "PMA: own evidence of safety and effectiveness"),
+    table_slide(prs, "A new device: classify before designing studies", ["FDA class", "Risk", "Examples", "Controls"], [
+        ("I", "Lowest", "Bandages, handheld surgical instruments", "General controls"),
+        ("II", "Moderate", "CT scanners, catheters, infusion pumps", "General + special controls"),
+        ("III", "Highest", "Pacemakers, orthopedic implants, heart valves", "General controls + premarket approval"),
     ], "Scenario · a better blood test", 4, 18,
        "Scenario: an inventor builds a laboratory machine that detects Lp(a) in blood better than current tests. There is no Phase I–III: intended use sets the class, and the class sets the submission and evidence. FDA has classified about 1,700 generic device types into 16 panels; regulations in 21 CFR 862–892 give the class and product code. If no predicate fits and risk is low to moderate, De Novo is the alternative; a 513(g) request asks FDA for its view. Do not assign the fictional device a class. An industry guide estimates about 47% of devices are Class I, 43% Class II, and 10% Class III.",
-       "fda_classify,sanner", widths=[1.25, 1.25, 3.3, 2.6, 3.43])
+       "fda_classify,sanner", widths=[1.6, 1.8, 4.83, 3.6])
     table_slide(prs, "FDA and EU: same idea, different classes", ["Risk", "US FDA", "EU MDR (most devices)", "EU IVDR (tests on samples)"], [
         ("Lowest", "Class I", "Class I (Is sterile · Im measuring · Ir reusable)", "Class A"),
         ("Low to medium", "Class II", "Class IIa", "Class B"),
