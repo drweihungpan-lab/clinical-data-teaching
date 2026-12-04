@@ -6,7 +6,7 @@ A six-hour, knowledge-transfer course: three two-hour sessions, no required prog
 | --- | --- | --- |
 | 1 | [Data processing in clinical trials](docs/teaching/session-1.md) | How does a development question become a clinical study? |
 | 2 | [Professional roles, biology, and clinical data](docs/teaching/session-2.md) | Who turns biology and observations into trustworthy evidence? |
-| 3 | [Diagnostics and the EU data context](docs/teaching/session-3.md) | What changes when the product measures rather than treats? |
+| 3 | [Devices, AI software, and the EU data context](docs/teaching/session-3.md) | How do a new diagnostic machine and AI software built on its measurement reach the market? |
 
 Supporting material:
 

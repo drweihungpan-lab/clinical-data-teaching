@@ -1,10 +1,10 @@
 # Open topics and short presentations
 
-After session 1, **every student** completes one take-home exercise, and the instructor picks two students to present it at the start of session 2. After session 2, **every student** also completes a second take-home exercise on AI in drug development and presents it over coffee at the instructor's office hour (or at another booked appointment). Also after session 2, choose one student per topic to give a **5–10-minute** presentation at session 3; three topics means three presentations, not three presentations by every student. All presentations are ungraded, with brief constructive feedback. The final session's topics are optional follow-up reflections; no fourth meeting is assumed.
+After session 1, **every student** completes one take-home exercise, and the instructor picks two students to present it at the start of session 2. After session 2, **every student** also completes a second take-home exercise on AI in drug development and presents it over coffee at the instructor's office hour (or at another booked appointment). Session 3 opens with **five** of these AI presentations: the instructor picks five students at random on the day, and each has up to 10 minutes including questions. The three session-2 topics below are now optional reading, not session-3 presentations. All presentations are ungraded, with brief constructive feedback. The final session's topics are optional follow-up reflections; no fourth meeting is assumed.
 
 ## Preparation and selection
 
-For the session-2 topics, volunteer before leaving. The instructor resolves clashes and ensures all three topics have a speaker; other students may read or discuss the topic without producing a presentation. No confidential information, coding, or detailed legal analysis is needed.
+For the session-3 AI presentations, every student comes prepared; the instructor picks five at random at the start of the session. No confidential information, coding, or detailed legal analysis is needed.
 
 Use at most five slides: question/context; one explanation or example; evidence/source; limitations; takeaway. Cite one or two primary sources. A good presentation states what the evidence shows, what it cannot show, and which professional role contributes. If class sessions leave no research interval, use the supplied source and prepare a short interpretation rather than a fresh literature search.
 
@@ -56,11 +56,13 @@ The instructor gives one strength and one correction or next question. Feedback 
 
 ## After session 2: topics for session 3
 
+These were offered as session-3 presentation topics. Session 3 now opens with five AI presentations instead, so the topics remain as optional reading and discussion.
+
 | Topic | Question to answer | Suggested starting point |
 | --- | --- | --- |
 | Missing laboratory result | Who investigates the observation, who assesses its analysis impact, and how is missingness communicated? | [Role demonstration](roles.md#a-missing-laboratory-result-instructor-demonstration) and [synthetic-data guide](../../data/synthetic/README.md) |
 | Genes as evidence | How did human genetics (GWAS and Mendelian randomization) support Lp(a) as a drug target, and what is one way genetic evidence can still mislead (pleiotropy, the wrong gene, a different tissue)? | [Session 2](session-2.md#slide-11--validating-a-real-target-lpa) and [Burgess et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6481553/) |
-| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-28--rwd-informs-trial-feasibility); use a hypothetical example |
+| RWD feasibility | What separates a potentially eligible patient count from a feasible recruitment estimate? | [Session 2](session-2.md#slide-30--rwd-informs-trial-feasibility); use a hypothetical example |
 
 ## After session 3
 
