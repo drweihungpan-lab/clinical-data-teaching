@@ -76,22 +76,22 @@ The rows are an approximate alignment for teaching, not an official equivalence:
 
 A claim of "better" detection needs a prespecified head-to-head comparison against the current standard test, not only good performance on its own. Statistical questions students already recognize: sample size for sensitivity and specificity, choice of reference standard, spectrum of patients, agreement (Bland–Altman plots, Deming regression), and where variation comes from. A significant-risk device study needs an approved Investigational Device Exemption (IDE) under 21 CFR 812; many IVD studies on leftover or noninvasively collected specimens are exempt when results are not used for diagnosis without confirmation, but ethics review still applies. Keep this at the level of "which question, which collaborator": RA owns the pathway decision. If the product later adds an algorithm, such as a risk score, the software itself can be a device: the IMDRF SaMD framework (N12, 2014) groups software into four risk categories (I–IV) by the seriousness of the condition and whether the output treats or diagnoses, drives, or informs clinical management. These categories are not legal classes. Slide 7 shows that the EU (IVDR) uses the same three evidence ideas. [21 CFR 812](https://www.ecfr.gov/current/title-21/part-812), [IMDRF SaMD N12](https://www.imdrf.org/documents/software-medical-device-possible-framework-risk-categorization-and-corresponding-considerations)
 
-## Slide 5 — How many phases does a device study have?
+## Slide 5 — Devices have three stages, not four phases
 
 **Slide text**
 
-| Drug | Device (FDA terms) |
-| --- | --- |
-| Phase I: safety and dose in a few people | Early feasibility: a small study, often before the design is final |
-| Phase II: first efficacy in patients | Traditional feasibility: near-final design, informs the pivotal study |
-| Phase III: confirmatory, large | Pivotal: definitive evidence for the intended use, statistically justified size |
-| Phase IV: after approval | Post-market: post-approval studies and surveillance |
+| Device stage | Purpose | Size | Drug counterpart |
+| --- | --- | --- | --- |
+| 1. Exploratory (first-in-human, feasibility or pilot) | Refine the device, procedure, intended population, and protocol | Very small, often 10 or fewer patients | Roughly Phases I–II |
+| 2. Pivotal | Definitive evidence of safety and effectiveness for the intended use | Larger, statistically justified | Phase III |
+| 3. Post-market | Rare adverse events, long-term effectiveness | Varies; interventional or observational | Phase IV |
 
-- Drug phases are a fixed sequence. Device stages are optional: a stage can be skipped, and many Class I and Class II devices reach the market with no clinical study at all.
+- Device trials are not numbered like drug phases, and the stages are not a fixed sequence: a pivotal study need not follow a pilot study.
+- Whether a trial is needed depends on class and pathway. US Class III (PMA) devices need clinical investigations; many Class I and II devices reach the market through 510(k) or an exemption without a new trial. In the EU, Class III and Class IIb implantable devices generally need clinical investigations.
 
 **Instructor notes**
 
-Answer the students' likely question directly: a device has up to three premarket clinical stages plus post-market follow-up, but none is mandatory in the way drug phases are. FDA states that a traditional feasibility study need not be preceded by an early feasibility study, and that a pivotal study may or may not be preceded by either. Devices are simpler in that respect: there is no dose-finding phase, and engineering changes between stages are expected. They are not always easier: a Class III implant can need a large pivotal trial. For a blood-test machine like the scenario, the "clinical" evidence is usually a performance study on patient specimens, not an interventional trial, which is why analytical performance comes first on Slide 4. Studies of significant-risk devices need FDA and IRB approval of an IDE before starting. [FDA: IDEs for early feasibility studies (2013)](https://www.fda.gov/media/81784/download), [FDA Early Feasibility Studies Program](https://www.fda.gov/medical-devices/investigational-device-exemption-ide/early-feasibility-studies-efs-program)
+Answer the students' question directly: yes, three general stages, and the drug-phase column is only a rough analogy. FDA subdivides the exploratory stage into early feasibility (often before the design is final) and traditional feasibility (a near-final design, used to plan the pivotal study). Devices are simpler in that there is no dose-finding phase and studies are usually smaller; design changes between stages are expected. They are not always easier: a Class III implant can need a large pivotal trial. Distinguish a clinical investigation (a new study) from a clinical evaluation (the assessment of all clinical data, which every device needs and which can use existing data). For a blood-test machine like the scenario, the clinical evidence is usually a performance study on patient specimens, not an interventional trial, which is why analytical performance comes first on Slide 4. In the US, significant-risk device studies need FDA approval of an IDE and IRB approval before starting; some IVDs and low-risk devices are exempt. In the EU, clinical investigations are governed by MDR Articles 62–82. [Greenlight Guru: medical device clinical trials (updated 2026)](https://www.greenlight.guru/blog/medical-device-clinical-trials), [FDA: IDEs for early feasibility studies (2013)](https://www.fda.gov/media/81784/download)
 
 ## Slide 6 — Intended use comes before the analysis
 
@@ -210,4 +210,4 @@ Two brief checks: (1) Is a coded test-result dataset necessarily anonymous? (2) 
 
 ## References for this session
 
-The [EU research note](../research/eu-diagnostic-frameworks.md) collects the official IVDR, GDPR, ISO, Data Act, EMA, and MDCG references and their applicability limits. Checked 2026-10-11. The FDA classification page (Slide 2), the Sanner/Gilero guide, and the EU UDI Helpdesk classification page (Slide 3) were checked 2026-12-04. This lesson teaches role awareness and evidence questions; it does not determine obligations for a real product.
+The [EU research note](../research/eu-diagnostic-frameworks.md) collects the official IVDR, GDPR, ISO, Data Act, EMA, and MDCG references and their applicability limits. Checked 2026-10-11. The FDA classification page (Slide 2), the Sanner/Gilero guide, the EU UDI Helpdesk classification page (Slide 3), and the Greenlight Guru clinical-trials article (Slide 5) were checked 2026-12-04. This lesson teaches role awareness and evidence questions; it does not determine obligations for a real product.

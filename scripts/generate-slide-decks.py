@@ -50,6 +50,7 @@ SOURCES = {
     "ide": "https://www.ecfr.gov/current/title-21/part-812",
     "imdrf_samd": "https://www.imdrf.org/documents/software-medical-device-possible-framework-risk-categorization-and-corresponding-considerations",
     "sanner": "https://www.sanner-group.com/insights/blog/a-guide-into-medical-device-classifications/",
+    "greenlight": "https://www.greenlight.guru/blog/medical-device-clinical-trials",
     "eu_udi_class": "https://webgate.ec.europa.eu/udi-helpdesk/en/other-relevant-information/medical-device-classification.html",
     "mdcg_class": "https://health.ec.europa.eu/document/download/cbb19821-a517-4e13-bf87-fdc6ddd1782e_en?filename=mdcg_2021-24_en.pdf",
     "fda_efs": "https://www.fda.gov/media/81784/download",
@@ -117,6 +118,7 @@ SOURCE_LABELS = {
     "imdrf_samd": "IMDRF SaMD N12 (2014)",
     "sanner": "Sanner/Gilero · device classification guide 2025",
     "eu_udi_class": "EU UDI Helpdesk · device classification", "mdcg_class": "MDCG 2021-24",
+    "greenlight": "Greenlight Guru · device clinical trials 2026",
     "fda_efs": "FDA · early feasibility IDE guidance 2013",
     "replication": "Begley & Ellis · Nature 2012",
     "fda_preclinical": "FDA · preclinical research", "ich_m3": "ICH M3(R2)",
@@ -1056,15 +1058,14 @@ def session3():
     ], "Scenario · a better blood test", 6, 18,
        "A claim of better detection needs a prespecified head-to-head comparison with the current standard test. A significant-risk device study needs an approved IDE (21 CFR 812); many IVD studies on leftover or noninvasively collected specimens are exempt when results are not used for diagnosis without confirmation, but ethics review still applies. If an algorithm such as a risk score is added, the software can itself be a device: IMDRF SaMD N12 groups software into four risk categories (I–IV), which are not legal classes. The IVDR slide shows the same three evidence ideas in the EU.",
        "ide,imdrf_samd", widths=[2.6, 4.4, 4.83])
-    table_slide(prs, "How many phases does a device study have?", ["Drug", "Device (FDA terms)"], [
-        ("Phase I · safety and dose in a few people", "Early feasibility · small, often before the design is final"),
-        ("Phase II · first efficacy in patients", "Traditional feasibility · near-final design, plans the pivotal study"),
-        ("Phase III · confirmatory, large", "Pivotal · definitive evidence, statistically justified size"),
-        ("Phase IV · after approval", "Post-market · post-approval studies and surveillance"),
-        ("Fixed sequence", "Optional stages · many Class I/II devices need no clinical study"),
+    table_slide(prs, "Devices have three stages, not four phases", ["Device stage", "Purpose", "Size", "Drug counterpart"], [
+        ("1 · Exploratory (first-in-human, feasibility/pilot)", "Refine device, procedure, population, protocol", "Very small · often ≤10 patients", "Roughly Phases I–II"),
+        ("2 · Pivotal", "Definitive safety + effectiveness for the intended use", "Larger · statistically justified", "Phase III"),
+        ("3 · Post-market", "Rare adverse events, long-term effectiveness", "Varies · interventional or observational", "Phase IV"),
+        ("Is a trial needed?", "US: Class III (PMA) yes; many Class I/II via 510(k) or exemption, no", "EU: Class III + IIb implantables generally yes", "Not a fixed sequence"),
     ], "Scenario · a better blood test", 7, 18,
-       "Up to three premarket clinical stages plus post-market follow-up, but none is mandatory the way drug phases are: FDA says a pivotal study may or may not be preceded by early or traditional feasibility studies. No dose-finding phase; design changes between stages are expected. Not always easier: a Class III implant can need a large pivotal trial. For a blood-test machine, clinical evidence is usually a performance study on patient specimens, not an interventional trial. Significant-risk device studies need FDA and IRB approval of an IDE.",
-       "fda_efs,ide", widths=[5.4, 6.43])
+       "Yes, three general stages; the drug column is only a rough analogy. FDA splits exploratory into early feasibility and traditional feasibility. A pivotal study need not follow a pilot. No dose-finding phase, usually smaller studies, but a Class III implant can need a large pivotal trial. A clinical investigation is a new study; a clinical evaluation assesses all clinical data and every device needs one. For the blood-test machine, clinical evidence is usually a performance study on patient specimens. US significant-risk studies need an approved IDE plus IRB approval; EU investigations follow MDR Articles 62–82.",
+       "greenlight,fda_efs", widths=[3.3, 3.5, 2.8, 2.23])
     flow_slide(prs, "Start with intended use", [
         ("What is measured?", "Analyte + specimen"),
         ("In whom?", "Population + setting"),
