@@ -9,9 +9,9 @@ Three editable widescreen PowerPoint decks are available below. Each deck contai
 To regenerate them from the repository root with Python 3.12 or later:
 
 ```sh
-python3 -m venv .venv-slides
-.venv-slides/bin/python -m pip install -r requirements-slides.txt
-.venv-slides/bin/python scripts/generate-slide-decks.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-slides.txt
+.venv/bin/python scripts/generate-slide-decks.py
 ```
 
 The script reads the committed synthetic TFL summaries and figure data. The generated PowerPoint files work without running the script. All synthetic study values are invented and visibly identified as teaching examples; the SLN360 slide cites only published public findings.

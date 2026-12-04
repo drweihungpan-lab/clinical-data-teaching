@@ -46,6 +46,14 @@ SOURCES = {
     "dataact": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng",
     "ema_device": "https://www.ema.europa.eu/en/human-regulatory-overview/medical-devices",
     "mdcg": "https://health.ec.europa.eu/system/files/2022-01/mdcg_2022-2_en.pdf",
+    "fda_classify": "https://www.fda.gov/medical-devices/overview-device-regulation/classify-your-medical-device",
+    "ide": "https://www.ecfr.gov/current/title-21/part-812",
+    "imdrf_samd": "https://www.imdrf.org/documents/software-medical-device-possible-framework-risk-categorization-and-corresponding-considerations",
+    "sanner": "https://www.sanner-group.com/insights/blog/a-guide-into-medical-device-classifications/",
+    "greenlight": "https://www.greenlight.guru/blog/medical-device-clinical-trials",
+    "eu_udi_class": "https://webgate.ec.europa.eu/udi-helpdesk/en/other-relevant-information/medical-device-classification.html",
+    "mdcg_class": "https://health.ec.europa.eu/document/download/cbb19821-a517-4e13-bf87-fdc6ddd1782e_en?filename=mdcg_2021-24_en.pdf",
+    "fda_efs": "https://www.fda.gov/media/81784/download",
     "replication": "https://www.nature.com/articles/483531a",
     "fda_preclinical": "https://www.fda.gov/patients/drug-development-process/step-2-preclinical-research",
     "ich_m3": "https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf",
@@ -106,6 +114,12 @@ SOURCE_LABELS = {
     "gdpr": "EU General Data Protection Regulation", "iso": "ISO/IEC 27001",
     "dataact": "EU Data Act", "ema_device": "EMA · medical devices",
     "mdcg": "European Commission · MDCG guidance",
+    "fda_classify": "FDA · classify your medical device", "ide": "21 CFR 812",
+    "imdrf_samd": "IMDRF SaMD N12 (2014)",
+    "sanner": "Sanner/Gilero · device classification guide 2025",
+    "eu_udi_class": "EU UDI Helpdesk · device classification", "mdcg_class": "MDCG 2021-24",
+    "greenlight": "Greenlight Guru · device clinical trials 2026",
+    "fda_efs": "FDA · early feasibility IDE guidance 2013",
     "replication": "Begley & Ellis · Nature 2012",
     "fda_preclinical": "FDA · preclinical research", "ich_m3": "ICH M3(R2)",
     "ind": "21 CFR 312.40", "eu_ctr": "EU Clinical Trials Regulation 536/2014",
@@ -1009,80 +1023,113 @@ def session3():
                   "The fictional CardioLab Connect diagnostic product is separate from the real SLN360 study.")
     agenda_slide(prs, "A map for the final two hours", [
         ("00–30", "Presentations", "Three topics · 5–10 min each"),
-        ("30–50", "Product claim", "Drug vs diagnostic"),
-        ("50–60", "Break", "Ten minutes"),
-        ("60–85", "Four frameworks", "Evidence · data · security · access"),
+        ("30–55", "Product claim", "Drug vs diagnostic · route to market"),
+        ("55–65", "Break", "Ten minutes"),
+        ("65–85", "Four frameworks", "Evidence · data · security · access"),
         ("85–100", "Scenario", "Who needs to work together?"),
         ("100–120", "Synthesis", "Survey + reflection"),
-    ], "Session 3", 2, 14)
+    ], "Session 3", 2, 18)
     cards_slide(prs, "Two products · two kinds of question", [
         ("Drug · SLN360", "Does the intervention change a planned clinical or biological outcome?", "Treatment"),
         ("Diagnostic · fictional", "Does the assay measure accurately and support its intended use?", "Measurement"),
-    ], "Product context", 3, 14, "The fictional diagnostic product is not part of SLN360 or Silence Therapeutics. Evidence standards follow the product purpose and claim.", cols=2)
+    ], "Product context", 3, 18, "The fictional diagnostic product is not part of SLN360 or Silence Therapeutics. Evidence standards follow the product purpose and claim.", cols=2)
+    table_slide(prs, "A new device: classify before designing studies", ["FDA class", "Risk", "Examples", "Controls"], [
+        ("I", "Lowest", "Bandages, handheld surgical instruments", "General controls"),
+        ("II", "Moderate", "CT scanners, catheters, infusion pumps", "General + special controls"),
+        ("III", "Highest", "Pacemakers, orthopedic implants, heart valves", "General controls + premarket approval"),
+    ], "Scenario · a better blood test", 4, 18,
+       "Scenario: an inventor builds a laboratory machine that detects Lp(a) in blood better than current tests. There is no Phase I–III: intended use sets the class, and the class sets the submission and evidence. FDA has classified about 1,700 generic device types into 16 panels; regulations in 21 CFR 862–892 give the class and product code. If no predicate fits and risk is low to moderate, De Novo is the alternative; a 513(g) request asks FDA for its view. Do not assign the fictional device a class. An industry guide estimates about 47% of devices are Class I, 43% Class II, and 10% Class III.",
+       "fda_classify,sanner", widths=[1.6, 1.8, 4.83, 3.6])
+    table_slide(prs, "FDA and EU: same idea, different classes", ["Risk", "US FDA", "EU MDR (most devices)", "EU IVDR (tests on samples)"], [
+        ("Lowest", "Class I", "Class I (Is sterile · Im measuring · Ir reusable)", "Class A"),
+        ("Low to medium", "Class II", "Class IIa", "Class B"),
+        ("Medium to high", "Class II", "Class IIb", "Class C"),
+        ("Highest", "Class III", "Class III", "Class D"),
+        ("Who decides", "FDA clears (510(k), De Novo) or approves (PMA)", "Manufacturer applies Annex VIII rules; notified body except plain class I", "Notified body except non-sterile class A"),
+    ], "Scenario · a better blood test", 5, 18,
+       "Approximate alignment for teaching, not an official equivalence: the same product can land in different classes. EU MDR class IIa refers mainly to devices in the body short term and IIb to 30 days or longer; invasiveness and duration drive the rules. The blood-test machine is an IVD, so in the EU it uses IVDR classes A–D, not MDR classes. A notified body is a designated conformity-assessment organization, not a government agency like FDA. Keep this brisk: both systems are risk-based and intended purpose decides the class.",
+       "eu_udi_class,mdcg_class,ivdr", widths=[1.9, 2.9, 3.7, 3.33])
+    table_slide(prs, "Device evidence: analytical, then clinical", ["Step", "Question", "Typical statistical work"], [
+        ("Pre-Submission", "Will FDA accept the planned studies?", "Prespecified endpoints, acceptance criteria"),
+        ("Analytical performance", "Does the machine measure accurately and reliably?", "Precision, method comparison, detection limit, linearity, interference"),
+        ("Clinical performance", "Do results work in the intended population?", "Sensitivity/specificity or agreement vs a reference standard"),
+        ("Submission", "Which route: 510(k), De Novo, or PMA?", "Study reports, prespecified analyses"),
+        ("After market", "Does performance hold in routine use?", "Complaint and adverse-event trends, change assessment"),
+    ], "Scenario · a better blood test", 6, 18,
+       "A claim of better detection needs a prespecified head-to-head comparison with the current standard test. A significant-risk device study needs an approved IDE (21 CFR 812); many IVD studies on leftover or noninvasively collected specimens are exempt when results are not used for diagnosis without confirmation, but ethics review still applies. If an algorithm such as a risk score is added, the software can itself be a device: IMDRF SaMD N12 groups software into four risk categories (I–IV), which are not legal classes. The IVDR slide shows the same three evidence ideas in the EU.",
+       "ide,imdrf_samd", widths=[2.6, 4.4, 4.83])
+    table_slide(prs, "Devices have three stages, not four phases", ["Device stage", "Purpose", "Size", "Drug counterpart"], [
+        ("1 · Exploratory (first-in-human, feasibility/pilot)", "Refine device, procedure, population, protocol", "Very small · often ≤10 patients", "Roughly Phases I–II"),
+        ("2 · Pivotal", "Definitive safety + effectiveness for the intended use", "Larger · statistically justified", "Phase III"),
+        ("3 · Post-market", "Rare adverse events, long-term effectiveness", "Varies · interventional or observational", "Phase IV"),
+        ("Is a trial needed?", "US: Class III (PMA) yes; many Class I/II via 510(k) or exemption, no", "EU: Class III + IIb implantables generally yes", "Not a fixed sequence"),
+    ], "Scenario · a better blood test", 7, 18,
+       "Yes, three general stages; the drug column is only a rough analogy. FDA splits exploratory into early feasibility and traditional feasibility. A pivotal study need not follow a pilot. No dose-finding phase, usually smaller studies, but a Class III implant can need a large pivotal trial. A clinical investigation is a new study; a clinical evaluation assesses all clinical data and every device needs one. For the blood-test machine, clinical evidence is usually a performance study on patient specimens. US significant-risk studies need an approved IDE plus IRB approval; EU investigations follow MDR Articles 62–82.",
+       "greenlight,fda_efs", widths=[3.3, 3.5, 2.8, 2.23])
     flow_slide(prs, "Start with intended use", [
         ("What is measured?", "Analyte + specimen"),
         ("In whom?", "Population + setting"),
         ("For what purpose?", "Specific clinical claim"),
         ("Who acts?", "User + decision"),
-    ], "Diagnostic evidence", 4, 14, "A numeric Lp(a) result and an individualized future-risk score imply different claims. We cannot assign a device class or software status from a vague product label.", "ivdr")
+    ], "Diagnostic evidence", 8, 18, "A numeric Lp(a) result and an individualized future-risk score imply different claims. We cannot assign a device class or software status from a vague product label.", "ivdr")
     cards_slide(prs, "IVDR evidence: three questions", [
         ("Scientific validity", "Is the analyte associated with the claimed condition or state?", "Association"),
         ("Analytical performance", "Does the test measure the analyte appropriately?", "Measurement"),
         ("Clinical performance", "Do results support the intended purpose in the intended context?", "Use"),
-    ], "EU diagnostic context", 5, 14, "A published biomarker association does not establish the performance of a new test. Evidence is tied to intended purpose; this overview does not classify the fictional device.", "ivdr,mdcg", cols=3)
+    ], "EU diagnostic context", 9, 18, "A published biomarker association does not establish the performance of a new test. Evidence is tied to intended purpose; this overview does not classify the fictional device.", "ivdr,mdcg", cols=3)
     cards_slide(prs, "Four frameworks · four practical questions", [
         ("IVDR", "Does evidence support the diagnostic intended purpose?", "Performance evidence"),
         ("GDPR", "Is this personal health data used appropriately for this purpose?", "Data processing"),
         ("ISMS", "How are information-security risks managed within scope?", "Security"),
         ("EU Data Act", "Do applicable connected-product data-access rights arise?", "Data access"),
-    ], "EU context · high level", 6, 14, "Brief context for statisticians, not detailed legal training. ISO/IEC 27001 is a reference for an ISMS; certification is not clinical-performance evidence.", "ivdr,gdpr,iso,dataact", cols=2)
+    ], "EU context · high level", 10, 18, "Brief context for statisticians, not detailed legal training. ISO/IEC 27001 is a reference for an ISMS; certification is not clinical-performance evidence.", "ivdr,gdpr,iso,dataact", cols=2)
     cards_slide(prs, "Health data: purpose before export", [
         ("Define the purpose", "A useful dataset is not permission for every new use.", "Governance"),
         ("Check the data", "Coded or pseudonymized information can remain personal data.", "Privacy"),
         ("Minimize access", "Request only what the approved analysis needs.", "Statistician's role"),
         ("Protect integrity", "Track versions, changes, provenance, and authorized access.", "ISMS connection"),
-    ], "Privacy + security", 7, 14, "Involve the controller/privacy and security owners. A portal checkbox is not blanket consent for future research. Applicable conditions depend on context.", "gdpr,iso")
+    ], "Privacy + security", 11, 18, "Involve the controller/privacy and security owners. A portal checkbox is not blanket consent for future research. Applicable conditions depend on context.", "gdpr,iso")
     flow_slide(prs, "Trace an authorized result", [
         ("Assay", "What was measured?"),
         ("Record", "Units + timestamp"),
         ("Portal", "Who can see it?"),
         ("Export", "What data + metadata?"),
         ("Analysis", "What claim can it support?"),
-    ], "Data Act + statistical work", 8, 14,
+    ], "Data Act + statistical work", 12, 18,
        "Data Act questions depend on identifying a qualifying connected product, related service, user, data holder, and covered data. GDPR remains relevant. An online portal does not automatically settle applicability.", "dataact,gdpr")
     cards_slide(prs, "Who needs to join the conversation?", [
         ("Biostatistician", "Study design, endpoints, uncertainty, interpretation.", "Evidence"),
         ("Data scientist", "Exploration and feasibility questions.", "Analysis"),
         ("Data governance / privacy", "Purpose, access, definitions, safeguards.", "Use"),
         ("QA + RA", "Reliable processes and evidence/regulatory interfaces.", "Support"),
-    ], "Cross-team roles", 9, 14, "Keep QA and RA high level. They support but do not replace statistical judgment; legal/security determinations involve their accountable specialists.", cols=2)
+    ], "Cross-team roles", 13, 18, "Keep QA and RA high level. They support but do not replace statistical judgment; legal/security determinations involve their accountable specialists.", cols=2)
     cards_slide(prs, "Instructor-led scenario · proposed research export", [
         ("Question", "A data scientist proposes using hospital Lp(a) results to estimate trial feasibility.", "RWD"),
         ("Statistics", "The biostatistician asks how eligibility and missing measurements are defined.", "Design"),
         ("Governance", "The data controller/privacy and security teams check access and purpose.", "Appropriate use"),
         ("Evidence", "The assay team clarifies what its measurement claim supports.", "Interpret carefully"),
-    ], "Instructor-led scenario", 10, 14, "Ask what facts are missing before proposing an analysis. Do not treat this fictional scenario as a legal determination or device classification.", cols=2)
+    ], "Instructor-led scenario", 14, 18, "Ask what facts are missing before proposing an analysis. Do not treat this fictional scenario as a legal determination or device classification.", cols=2)
     cards_slide(prs, "Remote and wearable data · keep the claims grounded", [
         ("Collection changes", "Remote participation adds logistics and source questions.", "Operations"),
         ("Streams are messy", "Timing, missingness, device versions, and adherence matter.", "Data quality"),
         ("Endpoints need evidence", "A stream is not automatically a validated endpoint.", "Interpretation"),
-    ], "Digital health · brief context", 11, 14, "Use this slide to retain syllabus context. Drug phases, laboratory diagnostics, wearables, and software do not share one automatic pathway.", cols=3)
+    ], "Digital health · brief context", 15, 18, "Use this slide to retain syllabus context. Drug phases, laboratory diagnostics, wearables, and software do not share one automatic pathway.", cols=3)
     cards_slide(prs, "Four questions to take back to your team", [
         ("Claim", "What exactly is the product intended to measure or support?", "Evidence"),
         ("Data", "What was collected, by whom, and with what uncertainty?", "Provenance"),
         ("Access", "Who is authorized to see and use it?", "Governance"),
         ("Conclusion", "What can the results support—and what remains unknown?", "Judgment"),
-    ], "Session 3 · synthesis", 12, 14, "Invite brief answers, then administer the post-class survey. Final open topics are optional reflections; there is no fourth session.", cols=2)
+    ], "Session 3 · synthesis", 16, 18, "Invite brief answers, then administer the post-class survey. Final open topics are optional reflections; there is no fourth session.", cols=2)
     cards_slide(prs, "Closing checks", [
         ("Coded data", "Does coded test-result data necessarily mean anonymous?", "No"),
         ("Security", "Does ISO/IEC 27001 establish clinical performance?", "No"),
         ("Biomarker", "Does biomarker change alone prove clinical benefit?", "No"),
-    ], "Session 3 · discussion", 13, 14, "Let students explain one reason for each answer. The goal is to identify the right question and collaborator, not memorize article numbers.", cols=3)
+    ], "Session 3 · discussion", 17, 18, "Let students explain one reason for each answer. The goal is to identify the right question and collaborator, not memorize article numbers.", cols=3)
     cards_slide(prs, "Optional follow-up · no fourth class", [
         ("Diagnostic claim", "How does measurement differ from individual risk prediction?", "Read"),
         ("Data reuse", "Why is a useful dataset not automatically available for a new purpose?", "Reflect"),
         ("Careers", "Which core role would you like to explore next?", "Explore"),
-    ], "Course close", 14, 14, "Offer these as optional reading/reflection, not a new graded assignment.", cols=3)
+    ], "Course close", 18, 18, "Offer these as optional reading/reflection, not a new graded assignment.", cols=3)
     prs.save(OUT / "session-3-diagnostics-eu-data.pptx")
 
 if __name__ == "__main__":
