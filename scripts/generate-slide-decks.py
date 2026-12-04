@@ -107,6 +107,10 @@ SOURCES = {
     "fda_pccp": "https://www.govinfo.gov/content/pkg/FR-2024-12-04/html/2024-28361.htm",
     "aiact": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
     "omnibus": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+    "fda_xn": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K112605",
+    "fda_xr": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K250943",
+    "cfr_5220": "https://www.ecfr.gov/current/title-21/section-864.5220",
+    "sysmex_xr": "https://www.sysmex.co.jp/en/news/2025/250626_03.html",
     "mdcg_ai": "https://health.ec.europa.eu/latest-updates/mdcg-2025-6-faq-interplay-between-medical-devices-regulation-vitro-diagnostic-medical-devices-2025-06-19_en",
 }
 SOURCE_LABELS = {
@@ -148,6 +152,8 @@ SOURCE_LABELS = {
     "mdcg_sw": "MDCG 2019-11 Rev.1 (2025)", "fda_pccp": "FDA · PCCP final guidance 2024",
     "aiact": "EU AI Act 2024/1689", "omnibus": "Digital Omnibus on AI 2026/1744",
     "mdcg_ai": "MDCG 2025-6 / AIB 2025-1",
+    "fda_xn": "FDA 510(k) K112605", "fda_xr": "FDA 510(k) K250943",
+    "cfr_5220": "21 CFR 864.5220", "sysmex_xr": "Sysmex · XR-Series FDA clearance 2025",
     "hughes2011": "Hughes et al. · Br J Pharmacol 2011",
     "zhang2025": "Zhang et al. · Nat Med 2025",
     "fda_software": "FDA · statistical software statement 2015",
@@ -1028,7 +1034,7 @@ def session2(figure):
 
 def session3():
     prs = make_prs()
-    total = 20
+    total = 21
     counter = iter(range(3, total + 1))
     n = lambda: next(counter)
     section_cover(prs, "Devices, AI software &\nthe EU data context", "From an invented machine to an AI model on its measurement: classes, evidence, privacy, security, AI, access",
@@ -1073,6 +1079,15 @@ def session3():
     ], "Question 1 · a better blood test", n(), total,
        "Approximate alignment for teaching, not an official equivalence: the same product can land in different classes. EU MDR class IIa refers mainly to devices in the body short term and IIb to 30 days or longer; invasiveness and duration drive the rules. The blood-test machine is an IVD, so in the EU it uses IVDR classes A–D, not MDR classes. A notified body is a designated conformity-assessment organization, not a government agency like FDA. Keep this brisk: both systems are risk-based and intended purpose decides the class.",
        "eu_udi_class,mdcg_class,ivdr", widths=[1.9, 2.9, 3.7, 3.33])
+    table_slide(prs, "A real example: Sysmex XN and XR blood analyzers", ["", "XN-Series", "XR-Series (successor)"], [
+        ("What it does", "Complete blood count + white-cell differential from whole blood", "Same, next generation"),
+        ("On the market", "Since the early 2010s", "Europe and Japan 2023 · US clearance June 2025"),
+        ("US FDA", "Class II · 21 CFR 864.5220 (GKZ) · 510(k) K112605", "Class II · same code · K250943, K251371 · XN-Series as predicate"),
+        ("EU IVDR", "Analyzer Class A (Rule 5) · reagents + controls classified separately", "Same logic"),
+        ("Takeaway", "FDA: the cell counter as a whole is Class II", "IVDR: instrument Class A; risk sits in reagents and assays"),
+    ], "Question 1 · a real analyzer", n(), total,
+       "Real, cleared products, used because their records are public; the course's own device case stays fictional. (1) Predicate chain: the XR-Series reached the US market by substantial equivalence to the XN-Series, not a new clinical trial; evidence was mainly analytical performance and method comparison. (2) The systems slice risk differently: FDA regulates the automated differential cell counter as one Class II device type with special controls; the IVDR classifies each product, so the instrument is Class A under Rule 5(b), a plain diluent can be Class A (Rule 5(a)), and a reagent or control tied to a measurement typically falls to Rule 6, Class B, needing a notified body. Non-sterile Class A instruments are self-declared. (3) Contrast: a test for HIV in donated blood is Class D. Check the EU declaration of conformity or EUDAMED for a product's actual class.",
+       "fda_xn,fda_xr,cfr_5220,sysmex_xr,ivdr", widths=[2.2, 4.8, 4.83])
     table_slide(prs, "Device evidence: analytical, then clinical", ["Step", "Question", "Typical statistical work"], [
         ("Pre-Submission", "Will FDA accept the planned studies?", "Prespecified endpoints, acceptance criteria"),
         ("Analytical performance", "Does the machine measure accurately and reliably?", "Precision, method comparison, detection limit, linearity, interference"),
