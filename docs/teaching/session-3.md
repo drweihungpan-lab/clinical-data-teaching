@@ -68,7 +68,25 @@ Use the US FDA pathway as a contrast with the drug trial phases from Sessions 1 
 
 The rows are an approximate alignment for teaching, not an official equivalence: the same product can land in different classes in the two systems. FDA has three classes; the EU MDR has four (I, IIa, IIb, III), with class I split into Is, Im, and Ir when the device is sterile, measures, or is a reusable surgical instrument. The EU page explains that class IIa "refer[s] mainly to devices installed within the body in the short term" and class IIb to devices installed for 30 days or longer, so invasiveness and duration drive the rules (MDR Article 51 and Annex VIII). Under the MDR, plain class I devices are self-declared by the manufacturer; Is, Im, Ir and all higher classes need a notified body. The scenario's blood-test machine is an in vitro diagnostic, so in the EU it falls under the IVDR classes A–D, not the MDR classes; only non-sterile class A IVDs are self-declared. A notified body is a designated conformity-assessment organization, not a government agency like FDA. Keep this brisk: the point is that both systems are risk-based and the intended purpose decides the class. [EU UDI Helpdesk: medical device classification](https://webgate.ec.europa.eu/udi-helpdesk/en/other-relevant-information/medical-device-classification.html), [MDCG 2021-24 classification guidance](https://health.ec.europa.eu/document/download/cbb19821-a517-4e13-bf87-fdc6ddd1782e_en?filename=mdcg_2021-24_en.pdf), [IVDR](https://eur-lex.europa.eu/eli/reg/2017/746/oj/eng)
 
-## Slide 4 — Device evidence: analytical, then clinical
+## Slide 4 — A real example: Sysmex XN and XR blood analyzers
+
+**Slide text**
+
+- Hematology analyzers count and classify blood cells: the complete blood count (CBC) with white-cell differential, from a tube of whole blood. They are IVDs.
+
+| | XN-Series | XR-Series (successor) |
+| --- | --- | --- |
+| On the market | Since the early 2010s | Europe and Japan since 2023; US clearance June 2025 |
+| US FDA | **Class II**: 21 CFR 864.5220, automated differential cell counter (product code GKZ); 510(k) K112605 | **Class II**: same regulation and product code; 510(k) K250943 (XR-10) and K251371 (XR-20), cleared against the XN-Series as predicate |
+| EU IVDR | Analyzer: **Class A** (Rule 5, an instrument made for IVD procedures); reagents, calibrators, and controls are classified separately | Same logic |
+
+- Same machine, different picture: FDA classifies the device type (the cell counter as a whole) as Class II; the IVDR puts the instrument in Class A and the risk in the reagents and assays.
+
+**Instructor notes**
+
+These are real, cleared products, used because their regulatory records are public; the course's own device case stays fictional. Point out three things. First, the 510(k) predicate chain: the XR-Series reached the US market by showing substantial equivalence to the XN-Series, not by a new clinical trial; the evidence was mainly analytical performance and method comparison against the predicate (Slide 5). Second, the two systems slice risk differently: FDA regulates the automated cell counter as one Class II device type with special controls, while the IVDR classifies each product on its own, so the instrument is Class A under Rule 5(b) and each reagent, calibrator, and control follows its own rule. A plain diluent or buffer can also be Class A (Rule 5(a)); a reagent or control tied to a specific measurement typically falls to Rule 6, Class B, which needs a notified body. Non-sterile Class A instruments are self-declared by the manufacturer. Third, the analyzer's risk is low compared with what its results drive: an Lp(a) or blood-count result informs care, but a test for HIV in donated blood is Class D because an error spreads infection. Check the manufacturer's EU declaration of conformity or EUDAMED for a product's actual class; the analyzer row states the general rule, not a certificate. [FDA 510(k) K112605 (XN-Series)](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K112605), [FDA 510(k) K250943 (XR-10)](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K250943), [21 CFR 864.5220](https://www.ecfr.gov/current/title-21/section-864.5220), [Sysmex: XR-Series FDA clearance (2025)](https://www.sysmex.co.jp/en/news/2025/250626_03.html), [IVDR Annex VIII](https://eur-lex.europa.eu/eli/reg/2017/746/oj/eng)
+
+## Slide 5 — Device evidence: analytical, then clinical
 
 **Slide text**
 
@@ -86,7 +104,7 @@ The rows are an approximate alignment for teaching, not an official equivalence:
 
 A claim of "better" detection needs a prespecified head-to-head comparison against the current standard test, not only good performance on its own. Statistical questions students already recognize: sample size for sensitivity and specificity, choice of reference standard, spectrum of patients, agreement (Bland–Altman plots, Deming regression), and where variation comes from: the sample, instrument, site, or measurement process. A known biomarker association (scientific validity) is not evidence that a new assay measures accurately. A significant-risk device study needs an approved Investigational Device Exemption (IDE) under 21 CFR 812; many IVD studies on leftover or noninvasively collected specimens are exempt when results are not used for diagnosis without confirmation, but ethics review still applies. Keep this at the level of "which question, which collaborator": RA owns the pathway decision. The IVDR evidence concepts are summarized in [MDCG 2022-2](https://health.ec.europa.eu/system/files/2022-01/mdcg_2022-2_en.pdf); performance evaluation is addressed by [IVDR Article 56 and Annex XIII](https://eur-lex.europa.eu/eli/reg/2017/746/oj/eng). [21 CFR 812](https://www.ecfr.gov/current/title-21/part-812)
 
-## Slide 5 — Devices have three stages, not four phases
+## Slide 6 — Devices have three stages, not four phases
 
 **Slide text**
 
@@ -101,9 +119,9 @@ A claim of "better" detection needs a prespecified head-to-head comparison again
 
 **Instructor notes**
 
-Answer the students' question directly: yes, three general stages, and the drug-phase column is only a rough analogy. FDA subdivides the exploratory stage into early feasibility (often before the design is final) and traditional feasibility (a near-final design, used to plan the pivotal study). Devices are simpler in that there is no dose-finding phase and studies are usually smaller; design changes between stages are expected. They are not always easier: a Class III implant can need a large pivotal trial. Distinguish a clinical investigation (a new study) from a clinical evaluation (the assessment of all clinical data, which every device needs and which can use existing data). For a blood-test machine like the scenario, the clinical evidence is usually a performance study on patient specimens, not an interventional trial, which is why analytical performance comes first on Slide 4. In the US, significant-risk device studies need FDA approval of an IDE and IRB approval before starting; some IVDs and low-risk devices are exempt. In the EU, clinical investigations are governed by MDR Articles 62–82. [Greenlight Guru: medical device clinical trials (updated 2026)](https://www.greenlight.guru/blog/medical-device-clinical-trials), [FDA: IDEs for early feasibility studies (2013)](https://www.fda.gov/media/81784/download)
+Answer the students' question directly: yes, three general stages, and the drug-phase column is only a rough analogy. FDA subdivides the exploratory stage into early feasibility (often before the design is final) and traditional feasibility (a near-final design, used to plan the pivotal study). Devices are simpler in that there is no dose-finding phase and studies are usually smaller; design changes between stages are expected. They are not always easier: a Class III implant can need a large pivotal trial. Distinguish a clinical investigation (a new study) from a clinical evaluation (the assessment of all clinical data, which every device needs and which can use existing data). For a blood-test machine like the scenario, the clinical evidence is usually a performance study on patient specimens, not an interventional trial, which is why analytical performance comes first on Slide 5. In the US, significant-risk device studies need FDA approval of an IDE and IRB approval before starting; some IVDs and low-risk devices are exempt. In the EU, clinical investigations are governed by MDR Articles 62–82. [Greenlight Guru: medical device clinical trials (updated 2026)](https://www.greenlight.guru/blog/medical-device-clinical-trials), [FDA: IDEs for early feasibility studies (2013)](https://www.fda.gov/media/81784/download)
 
-## Slide 6 — Question 2: "I built an AI model on the measurement. How does it reach patients?"
+## Slide 7 — Question 2: "I built an AI model on the measurement. How does it reach patients?"
 
 **Slide text**
 
@@ -114,7 +132,7 @@ Answer the students' question directly: yes, three general stages, and the drug-
 
 Show only the question and take two or three minutes of ideas, linking back to any AI talk that proposed a patient-level prediction. The fictional model is described in the [case study](case-study.md#separate-fictional-diagnostic-product). The machine measured Lp(a); this software makes a new claim, an individual risk prediction, so the evidence question changes. Students often assume software is unregulated, or that it inherits the machine's clearance. Neither is safe: the software's own intended purpose decides.
 
-## Slide 7 — Is the software a device, and how risky is it?
+## Slide 8 — Is the software a device, and how risky is it?
 
 **Slide text**
 
@@ -132,7 +150,7 @@ Show only the question and take two or three minutes of ideas, linking back to a
 
 Let students place the risk model in the grid: it informs or drives clinical management of a serious condition. Do not settle the answer; ask what would move it (for example, a claim that the score decides who receives a drug). In the EU, MDCG 2019-11 (Rev.1, June 2025) explains that software whose information comes only from IVD data is IVD software under the IVDR; software that also uses non-IVD inputs falls under the IVDR when its intended purpose is substantially driven by the IVD data, and otherwise under the MDR, where Rule 11 classifies decision-informing software as class IIa or higher. This model combines a lab result with blood pressure and history, so which regulation applies is a real question for RA, not a classroom answer. Rev.1 also names AI software used for medical purposes "medical device AI" (MDAI). In the US, FDA's clinical decision support guidance excludes some clinician-facing software from the device definition; for a new AI risk model with no suitable predicate, De Novo is the usual route to consider. RA owns these determinations. [IMDRF SaMD N12 (2014)](https://www.imdrf.org/documents/software-medical-device-possible-framework-risk-categorization-and-corresponding-considerations), [MDCG 2019-11 Rev.1](https://health.ec.europa.eu/latest-updates/update-mdcg-2019-11-rev1-qualification-and-classification-software-regulation-eu-2017745-and-2025-06-17_en)
 
-## Slide 8 — AI model: evidence and change control
+## Slide 9 — AI model: evidence and change control
 
 **Slide text**
 
@@ -150,7 +168,7 @@ Let students place the risk model in the grid: it informs or drives clinical man
 
 This is familiar statistical ground: separate training, tuning, and test data; validate externally on patients from other sites and periods; report calibration as well as the C-statistic; check performance across sex, age, and ancestry groups, since Lp(a) levels differ by ancestry. A high accuracy on the developer's own test set is not clinical validation. For changes, FDA's final guidance (December 2024) lets a manufacturer include a Predetermined Change Control Plan (PCCP) in its submission: a described set of planned model modifications, how they will be validated, and their impact assessment, so that each listed change does not need a new submission. In the EU, a significant change goes back through the manufacturer's change assessment and, where required, the notified body. After launch, monitor input distributions and outcome performance for drift. [IMDRF SaMD clinical evaluation (N41)](https://www.imdrf.org/docs/imdrf/final/technical/imdrf-tech-170921-samd-n41-clinical-evaluation_1.pdf), [FDA PCCP final guidance notice (2024)](https://www.govinfo.gov/content/pkg/FR-2024-12-04/html/2024-28361.htm)
 
-## Slide 9 — GDPR: useful data are not automatically usable data
+## Slide 10 — GDPR: useful data are not automatically usable data
 
 **Slide text**
 
@@ -162,7 +180,7 @@ This is familiar statistical ground: separate training, tuning, and test data; v
 
 Keep legal articles off the teaching slide. Explain that applicable lawful-processing conditions must be established with the controller/privacy team; participant consent is not blanket permission for every future use, including reusing portal results to train the Question 2 model. Pseudonymization is not the same as anonymization. The statistician can minimize requested variables and avoid exposing identities in outputs. [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng), [EDPB research guidance response](https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_replyec_questionnaireresearch_final.pdf)
 
-## Slide 10 — ISMS: protect confidentiality, integrity, availability
+## Slide 11 — ISMS: protect confidentiality, integrity, availability
 
 **Slide text**
 
@@ -175,7 +193,7 @@ Keep legal articles off the teaching slide. Explain that applicable lawful-proce
 
 Show familiar examples: controlled exports, versioned datasets and model versions, backup/recovery, and records of changes. Explain that an ISMS has a defined organizational scope. Do not teach certification, controls catalogs, or audit procedures. A certificate cannot establish that the assay or the model is clinically useful. [ISO/IEC 27001 official overview](https://www.iso.org/standard/27001)
 
-## Slide 11 — EU AI Act: an AI medical device is "high-risk"
+## Slide 12 — EU AI Act: an AI medical device is "high-risk"
 
 **Slide text**
 
@@ -188,7 +206,7 @@ Show familiar examples: controlled exports, versioned datasets and model version
 
 The AI Act (Regulation (EU) 2024/1689) is horizontal: it sits on top of the MDR and IVDR rather than replacing them. Under Article 6(1), an AI system is high-risk when it is, or is a safety component of, a product covered by the listed EU product legislation (which includes the MDR and IVDR) and that product needs third-party conformity assessment. The joint MDCG 2025-6 / AIB 2025-1 FAQ (June 2025) explains the link: devices above class I (MDR) or above non-sterile class A (IVDR) map to high-risk; self-declared devices are not high-risk on this route, though other AI Act duties such as transparency can still apply. Manufacturers can meet both sets of documentation and quality-system requirements in one technical file, and a clinical investigation or performance study can also count as AI Act real-world testing. The data-governance duty is statistical work: is the training population representative of the intended population, how was missing data handled, and was performance checked by subgroup? The original date for these product-linked duties was 2 August 2027; the 2026 Digital Omnibus amendment (Regulation (EU) 2026/1744) moved it to 2 August 2028. Check the consolidated text before quoting the date outside class. [AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Digital Omnibus on AI, Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj), [MDCG 2025-6 / AIB 2025-1 FAQ](https://health.ec.europa.eu/latest-updates/mdcg-2025-6-faq-interplay-between-medical-devices-regulation-vitro-diagnostic-medical-devices-2025-06-19_en)
 
-## Slide 12 — EU Data Act: access and interpretation
+## Slide 13 — EU Data Act: access and interpretation
 
 **Slide text**
 
@@ -200,7 +218,7 @@ The AI Act (Regulation (EU) 2024/1689) is horizontal: it sits on top of the MDR 
 
 Ask whether a communicating analyzer and its portal fall within relevant provisions; do not conclude merely from the word "connected." Explain why units, timestamps, and provenance matter to someone receiving an authorized export. Do not equate all patient records or all derived scores with covered product data. The Act generally applies from 12 September 2025; a later date applies to the specified design obligation. Detailed applicability and dates are in the optional [research note](../research/eu-diagnostic-frameworks.md). [Commission explanation](https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained), [Data Act](https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng)
 
-## Slide 13 — One product, five questions
+## Slide 14 — One product, five questions
 
 **Slide text**
 
@@ -258,4 +276,4 @@ A patient's home measurement can miss data for technical and behavioral reasons.
 
 ## References for this session
 
-The [EU research note](../research/eu-diagnostic-frameworks.md) collects the official IVDR, GDPR, ISO, Data Act, AI Act, EMA, and MDCG references and their applicability limits. Checked 2026-10-11, with the AI and software sources added 2026-12-04. The FDA classification page (Slide 2), the Sanner/Gilero guide, the EU UDI Helpdesk classification page (Slide 3), and the Greenlight Guru clinical-trials article (Slide 5) were checked 2026-12-04, as were the IMDRF, MDCG 2019-11, FDA PCCP, AI Act, Digital Omnibus, and MDCG 2025-6 sources (Slides 7, 8, and 11). This lesson teaches role awareness and evidence questions; it does not determine obligations for a real product.
+The [EU research note](../research/eu-diagnostic-frameworks.md) collects the official IVDR, GDPR, ISO, Data Act, AI Act, EMA, and MDCG references and their applicability limits. Checked 2026-10-11, with the AI and software sources added 2026-12-04. The FDA classification page (Slide 2), the Sanner/Gilero guide, the EU UDI Helpdesk classification page (Slide 3), the FDA 510(k) records and Sysmex announcements for the XN and XR analyzers (Slide 4), and the Greenlight Guru clinical-trials article (Slide 6) were checked 2026-12-04, as were the IMDRF, MDCG 2019-11, FDA PCCP, AI Act, Digital Omnibus, and MDCG 2025-6 sources (Slides 8, 9, and 12). This lesson teaches role awareness and evidence questions; it does not determine obligations for a real product.
