@@ -1034,7 +1034,7 @@ def session2(figure):
 
 def session3():
     prs = make_prs()
-    total = 21
+    total = 22
     counter = iter(range(3, total + 1))
     n = lambda: next(counter)
     section_cover(prs, "Devices, AI software &\nthe EU data context", "From an invented machine to an AI model on its measurement: classes, evidence, privacy, security, AI, access",
@@ -1157,6 +1157,14 @@ def session3():
         ("Analysis", "What claim can it support?"),
     ], "Regulations · data access", n(), total,
        "Some connected-product data have user-access and sharing rules. Data Act questions depend on identifying a qualifying connected product, related service, user, data holder, and covered data; an online portal does not automatically settle applicability, and derived scores are not automatically covered product data. Data-access rights do not erase GDPR. The Act generally applies from 12 September 2025; a later date applies to the design obligation.", "dataact,gdpr")
+    table_slide(prs, "Four frameworks · everyday examples", ["Framework", "What it is", "Usually in scope", "Usually not"], [
+        ("GDPR", "EU law (2018) · personal data", "Lp(a) results linked to a patient ID · coded trial data from EU sites · genetic data · wearable data of EU residents", "Truly anonymized summary tables, such as a baseline TFL"),
+        ("ISMS · ISO/IEC 27001", "International standard · voluntary certification · not an EU or Japanese law", "Hospital LIS and analysis server · versioned datasets and model weights · backups · vendor remote-maintenance access", "Proof that a test or model works clinically"),
+        ("EU AI Act", "EU law (2024) · AI systems by risk level", "High-risk: AI that flags abnormal blood cells on an IVDR class B+ analyzer, or detects arrhythmia on an ECG · Transparency: a patient chatbot must say it is AI", "A fixed formula with no learning, such as calculated LDL"),
+        ("EU Data Act", "EU law (2023) · data from connected products", "A hospital requests its connected analyzer's usage and error data from the maker · A patient shares glucose-sensor data with another app", "Results typed in by staff · derived risk scores"),
+    ], "Regulations · examples", n(), total,
+       "GDPR, the AI Act, and the Data Act are EU regulations. An ISMS is a management system, not a law; ISO/IEC 27001 is the international standard, and Japan runs a large certification scheme (ISMS-AC), which is why it is often associated with Japan. Japan's privacy law is the APPI, a separate law. One dataset can sit under several frameworks at once: connected-analyzer data that identify a patient fall under the Data Act and GDPR together, and the Data Act does not override GDPR. AI Act extremes for contrast: prohibited practices include emotion recognition in the workplace (since February 2025); general-purpose AI model duties apply from August 2025. These are teaching examples, not legal determinations; scope depends on the facts.",
+       "gdpr,iso,aiact,dataact", widths=[2.0, 2.6, 4.63, 2.6])
     cards_slide(prs, "One product · five questions", [
         ("IVDR or MDR", "Does evidence support the intended purpose?", "RA + study team"),
         ("GDPR", "Is personal health data used appropriately for this purpose?", "Controller / privacy"),
